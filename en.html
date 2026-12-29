@@ -339,15 +339,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js"></script>
-<script src="js/skills.js"></script>
-<script src="assets/enemies/enemies_assets.js"></script>
-<script src="js/materials.js"></script>
-<script src="js/loot.js"></script>
-<script src="js/recipes.js"></script>
-<script src="js/crafting.js"></script>
-<script src="js/dismantle.js"></script>
-<script src="js/chest.js"></script>
+<script src="js/util.js?v=20261230"></script>
+<script src="js/skills.js?v=20261230"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230"></script>
+<script src="js/materials.js?v=20261230"></script>
+<script src="js/loot.js?v=20261230"></script>
+<script src="js/recipes.js?v=20261230"></script>
+<script src="js/crafting.js?v=20261230"></script>
+<script src="js/dismantle.js?v=20261230"></script>
+<script src="js/chest.js?v=20261230"></script>
 
 <script>
 (() => {
@@ -537,7 +537,12 @@
     if (w.alwaysDoubleHit) out.push('<strong>★ Perk:</strong> Every basic attack strikes twice');
     if (w.every3rdDouble) out.push(`<strong>★ Perk:</strong> Every 3rd hit strikes twice (${w.every3rdDouble.cd}s CD)`);
     if (w.every3rdKnockback) out.push(`<strong>★ Perk:</strong> Every 3rd hit knocks back ${w.every3rdKnockback.dist}px (${w.every3rdKnockback.cd}s CD)`);
-    if (w.bleedOnHit) out.push(`<strong>★ Perk:</strong> ${Math.round(w.bleedOnHit.chance * 100)}% Bleed ${w.bleedOnHit.dur}s (${w.bleedOnHit.flatDps ? `-${w.bleedOnHit.flatDps} HP/s` : `-${Math.round(w.bleedOnHit.pctMaxHp * 100)}% Max HP/s`})`);
+    if (w.bleedOnHit) out.push(`<strong>★ Perk:</strong> ${Math.round(w.bleedOnHit.chance * 100)}% Bleed ${w.bleedOnHit.dur}s (${w.bleedOnHit.flatDps ? `-${w.bleedOnHit.flatDps} HP/s` : `-${Math.round(((w.bleedOnHit.pctMaxHp || w.bleedOnHit.maxHpPct || 0) * 100) * 10) / 10}% Max HP/s`})`);
+    if (w.burnOnHit) out.push(`<strong>★ Burn:</strong> ${Math.round(w.burnOnHit.chance * 100)}% Burn ${w.burnOnHit.dur}s (${w.burnOnHit.flatDps || 120} Mag DMG/s)`);
+    if (w.bonusVsBurn > 0) out.push(`<strong>★ Flame Hunter:</strong> +${Math.round(w.bonusVsBurn * 100)}% DMG vs Burning / Scorch-Marked enemies`);
+    if (w.fireSplashOnHit) out.push(`<strong>★ Fire Splash:</strong> ${Math.round(w.fireSplashOnHit.chance * 100)}% chance to splash r=${w.fireSplashOnHit.r || 20}px (+${Math.round((w.fireSplashOnHit.pct || 0.4) * 100)}% Mag DMG)`);
+    if (w.blazingHolyEffect) out.push('<strong>★ Blazing Holy:</strong> Skills grant allies 2% lifesteal & apply Scorch Mark (counts as burning; hits trigger +50% extra DMG)');
+    if (w.blockFireReflect > 0) out.push(`<strong>★ Magma Reflect:</strong> Reflects ${w.blockFireReflect} fire magic DMG on block/hit`);
     if (w.armorBreakOnHit) out.push(`<strong>★ Perk:</strong> ${Math.round(w.armorBreakOnHit.chance * 100)}% Armor Break (-15% DEF, ${w.armorBreakOnHit.dur}s)`);
     if (w.perfectParryChance) out.push(`<strong>★ Perk:</strong> ${Math.round(w.perfectParryChance * 100)}% Perfect Parry (Negate hit + ${w.perfectParryStun || 1}s Stun)`);
     if (w.dexSkillMultBonus > 1) out.push(`<strong>★ Perk:</strong> DEX active skill damage ×${w.dexSkillMultBonus}`);

@@ -419,15 +419,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js"></script>
-<script src="js/skills.js"></script>
-<script src="assets/enemies/enemies_assets.js"></script>
-<script src="js/materials.js"></script>
-<script src="js/loot.js"></script>
-<script src="js/recipes.js"></script>
-<script src="js/crafting.js"></script>
-<script src="js/dismantle.js"></script>
-<script src="js/chest.js"></script>
+<script src="js/util.js?v=20261230"></script>
+<script src="js/skills.js?v=20261230"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230"></script>
+<script src="js/materials.js?v=20261230"></script>
+<script src="js/loot.js?v=20261230"></script>
+<script src="js/recipes.js?v=20261230"></script>
+<script src="js/crafting.js?v=20261230"></script>
+<script src="js/dismantle.js?v=20261230"></script>
+<script src="js/chest.js?v=20261230"></script>
 
 <script>
 (() => {
@@ -622,7 +622,12 @@
     if (w.alwaysDoubleHit) out.push('<strong>★ 特效：</strong>每次普攻當作 2 次命中');
     if (w.every3rdDouble) out.push(`<strong>★ 特效：</strong>每第 3 擊當作 2 次攻擊（${w.every3rdDouble.cd}s CD）`);
     if (w.every3rdKnockback) out.push(`<strong>★ 特效：</strong>每第 3 擊擊退 ${w.every3rdKnockback.dist}px（${w.every3rdKnockback.cd}s CD）`);
-    if (w.bleedOnHit) out.push(`<strong>★ 特效：</strong>${Math.round(w.bleedOnHit.chance * 100)}% 流血 ${w.bleedOnHit.dur}s（${w.bleedOnHit.flatDps ? `每秒 -${w.bleedOnHit.flatDps} HP` : `每秒 -${Math.round(w.bleedOnHit.pctMaxHp * 100)}% 最大 HP`}）`);
+    if (w.bleedOnHit) out.push(`<strong>★ 特效：</strong>${Math.round(w.bleedOnHit.chance * 100)}% 流血 ${w.bleedOnHit.dur}s（${w.bleedOnHit.flatDps ? `每秒 -${w.bleedOnHit.flatDps} HP` : `每秒 -${Math.round(((w.bleedOnHit.pctMaxHp || w.bleedOnHit.maxHpPct || 0) * 100) * 10) / 10}% 最大 HP`}）`);
+    if (w.burnOnHit) out.push(`<strong>★ 灼燒：</strong>${Math.round(w.burnOnHit.chance * 100)}% 灼燒 ${w.burnOnHit.dur}s（每秒 ${w.burnOnHit.flatDps || 120} 魔傷）`);
+    if (w.bonusVsBurn > 0) out.push(`<strong>★ 烈焰追擊：</strong>對灼燒／灼燒印記目標傷害 +${Math.round(w.bonusVsBurn * 100)}%`);
+    if (w.fireSplashOnHit) out.push(`<strong>★ 火核爆濺：</strong>${Math.round(w.fireSplashOnHit.chance * 100)}% 觸發 r=${w.fireSplashOnHit.r || 20}px 火焰濺射（+${Math.round((w.fireSplashOnHit.pct || 0.4) * 100)}% 魔傷）`);
+    if (w.blazingHolyEffect) out.push('<strong>★ 熾焰聖光：</strong>技能令隊友攻擊附帶 2% 吸血，並對目標施加「灼燒印記」（視為灼燒；隊友／自己攻擊印記觸發額外 +50% 傷害）');
+    if (w.blockFireReflect > 0) out.push(`<strong>★ 熔岩反傷：</strong>格擋／受擊時反彈 ${w.blockFireReflect} 點火系魔法傷害`);
     if (w.armorBreakOnHit) out.push(`<strong>★ 特效：</strong>${Math.round(w.armorBreakOnHit.chance * 100)}% 破甲（DEF -15%，${w.armorBreakOnHit.dur}s）`);
     if (w.perfectParryChance) out.push(`<strong>★ 特效：</strong>${Math.round(w.perfectParryChance * 100)}% 完美格擋＋暈眩 ${w.perfectParryStun || 1}s`);
     if (w.dexSkillMultBonus > 1) out.push(`<strong>★ 特效：</strong>DEX 主動技能傷害 ×${w.dexSkillMultBonus}`);
