@@ -310,6 +310,29 @@ function renderHeroTab() {
     </div>`;
   }).join('');
 
+  const c = h.combat || {};
+  const estAtk = c.atk != null ? c.atk : Math.round((h.stats.str + h.stats.dex + h.stats.mag) * 1.1);
+  const estDef = c.def != null ? c.def : Math.round(h.stats.str * 0.4);
+  const drPct = c.drPct != null ? c.drPct : 0;
+  const critPct = c.critPct != null ? c.critPct : Math.min(80, Math.round((5 + (h.stats.dex || 5) * 0.45) * 10) / 10);
+  const dodgePct = c.dodgePct != null ? c.dodgePct : Math.min(75, Math.round(((h.stats.dex || 5) * 0.35) * 10) / 10);
+  const atkSpd = c.atkSpd != null ? c.atkSpd : 1.1;
+  const skillDmgPct = c.skillDmgPct != null ? c.skillDmgPct : 0;
+  const cdrPct = c.cdrPct != null ? c.cdrPct : Math.min(40, Math.round((h.stats.mag || 5) * 0.35));
+
+  const fullStatsHtml = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin-top:10px;">
+      <div class="stat-box"><div class="lbl">⚔️ ATK 攻擊</div><div class="val" style="font-size:15px;color:#fca5a5;">${estAtk}</div></div>
+      <div class="stat-box"><div class="lbl">🛡️ DEF 防禦</div><div class="val" style="font-size:15px;color:#93c5fd;">${estDef}</div></div>
+      <div class="stat-box"><div class="lbl">🔰 DR 減傷</div><div class="val" style="font-size:15px;color:#a5b4fc;">${drPct}%</div></div>
+      <div class="stat-box"><div class="lbl">💥 CRIT 暴擊</div><div class="val" style="font-size:15px;color:#fde047;">${critPct}%</div></div>
+      <div class="stat-box"><div class="lbl">💨 DODGE 閃避</div><div class="val" style="font-size:15px;color:#86efac;">${dodgePct}%</div></div>
+      <div class="stat-box"><div class="lbl">⏱️ 攻速</div><div class="val" style="font-size:15px;color:#e2e8f0;">${atkSpd}s</div></div>
+      <div class="stat-box"><div class="lbl">🔥 技能增傷</div><div class="val" style="font-size:15px;color:#fdba74;">+${skillDmgPct}%</div></div>
+      <div class="stat-box"><div class="lbl">❄️ 冷卻縮減</div><div class="val" style="font-size:15px;color:#67e8f9;">-${cdrPct}%</div></div>
+    </div>
+  `;
+
   el.innerHTML = `
     <div class="grid-2" style="margin-bottom:14px;">
       <div class="card">
@@ -323,6 +346,7 @@ function renderHeroTab() {
           <span class="pill" style="color:#fde047;">💰 ${gold.toLocaleString()} G</span>
           ${h.pts > 0 ? `<span class="pill" style="color:var(--green);">+${h.pts} Free Pts</span>` : ''}
           ${h.extraRaids > 0 ? `<span class="pill" style="color:var(--purple);">🎟️ Raid Scrolls: ${h.extraRaids}</span>` : ''}
+          ${h.extraRevives > 0 ? `<span class="pill" style="color:#67e8f9;">✨ Extra Revives: ${h.extraRevives}</span>` : ''}
         </div>
         ${h.online && h.maxHp ? `
           <div style="font-size:12px;color:var(--muted);">HP: ${h.hp} / ${h.maxHp} (${hpPct}%)</div>
@@ -336,6 +360,7 @@ function renderHeroTab() {
           <div class="stat-box"><div class="lbl" style="color:#60a5fa;">MAG</div><div class="val">${h.stats.mag}</div></div>
           <div class="stat-box"><div class="lbl" style="color:#fde047;">FTH</div><div class="val">${h.stats.fth}</div></div>
         </div>
+        ${fullStatsHtml}
       </div>
 
       <div class="card">
@@ -346,15 +371,12 @@ function renderHeroTab() {
       </div>
     </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <h2>🎒 Full Inventory (${invEntries.length} items)</h2>
-        <div class="item-grid">${invHtml}</div>
-      </div>
-      <div class="card">
-        <h2>⏳ Dungeon Cooldowns</h2>
-        ${cdHtml}
-      </div>
+    <div class="card">
+      <h2>
+        <span>⏳ Dungeon Cooldowns</span>
+        <button class="btn btn-primary" onclick="switchTab('bag')">🎒 前往查看完整背包素材 & 裝備 →</button>
+      </h2>
+      ${cdHtml}
     </div>
   `;
 }
