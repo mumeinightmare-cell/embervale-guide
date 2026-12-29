@@ -127,7 +127,7 @@
 
   <div class="tabs">
     <button class="tab active" data-tab="hero" onclick="switchTab('hero')">🧙 我的角色 & 狀態</button>
-    <button class="tab" data-tab="bag" onclick="switchTab('bag')">🎒 背包素材 & 武器裝備</button>
+    <button class="tab" data-tab="bag" onclick="switchTab('bag')">🎒 背包素材 & 裝備</button>
     <button class="tab" data-tab="craft" onclick="switchTab('craft')">⚒️ 可合成清單 (!craftlist)</button>
     <button class="tab" data-tab="world" onclick="switchTab('world')">🌍 線上玩家 & 副本即時狀態</button>
   </div>
@@ -359,25 +359,33 @@ function renderHeroTab() {
   `;
 }
 
-function isGearItem(id) {
-  if (!id) return false;
+function getGearCategory(id) {
+  if (!id) return 'material';
   if (typeof CRAFTING !== 'undefined') {
-    if ((CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id]) ||
-        (CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id]) ||
-        (CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id])) return true;
+    if (CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id]) return 'weapon';
+    if (CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id]) return 'armor';
+    if (CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id]) return 'accessory';
+  }
+  if (typeof CRAFT_RECIPES !== 'undefined' && CRAFT_RECIPES[id]) {
+    const k = CRAFT_RECIPES[id].kind;
+    if (k === 'weapon' || k === 'armor' || k === 'accessory') return k;
   }
   if (typeof MATERIALS !== 'undefined' && MATERIALS.LIST && MATERIALS.LIST[id]) {
     const cat = MATERIALS.LIST[id].category;
-    if (cat === 'weapon' || cat === 'armor' || cat === 'accessory') return true;
+    if (cat === 'weapon' || cat === 'armor' || cat === 'accessory') return cat;
   }
-  return false;
+  return 'material';
+}
+
+function isGearItem(id) {
+  return getGearCategory(id) !== 'material';
 }
 
 function renderBagTab() {
   const el = document.getElementById('tab-bag');
   const h = getActiveHero();
   if (!h) {
-    el.innerHTML = `<div class="card empty">請先選擇角色以查看背包素材與武器裝備。</div>`;
+    el.innerHTML = `<div class="card empty">請先選擇角色以查看背包素材與裝備。</div>`;
     return;
   }
   const inv = h.inv || {};
@@ -390,7 +398,7 @@ function renderBagTab() {
     .filter(([id, qty]) => qty > 0 && id !== 'gold' && !isGearItem(id))
     .sort((a, b) => b[1] - a[1]);
 
-  // 2) Weapons, Armors & Accessories (武器與裝備)
+  // 2) All Owned Equipment (裝備 = 武器 + 防具 + 飾品, from inv + crafted + equipped)
   const gearMap = new Map();
   for (const [id, qty] of Object.entries(inv)) {
     if (qty > 0 && isGearItem(id)) gearMap.set(id, (gearMap.get(id) || 0) + qty);
@@ -401,11 +409,12 @@ function renderBagTab() {
   for (const eid of equippedSet) {
     if (eid && isGearItem(eid) && !gearMap.has(eid)) gearMap.set(eid, 1);
   }
-  const gearEntries = [...gearMap.entries()].sort((a, b) => {
-    const eqDiff = (equippedSet.has(b[0]) ? 1 : 0) - (equippedSet.has(a[0]) ? 1 : 0);
-    if (eqDiff !== 0) return eqDiff;
-    return b[1] - a[1];
-  });
+
+  const sortGear = arr => arr.sort((a, b) => ((equippedSet.has(b[0]) ? 1 : 0) - (equippedSet.has(a[0]) ? 1 : 0)) || (b[1] - a[1]));
+  const weapons     = sortGear([...gearMap.entries()].filter(([id]) => getGearCategory(id) === 'weapon'));
+  const armors      = sortGear([...gearMap.entries()].filter(([id]) => getGearCategory(id) === 'armor'));
+  const accessories = sortGear([...gearMap.entries()].filter(([id]) => getGearCategory(id) === 'accessory'));
+  const totalGearCount = weapons.length + armors.length + accessories.length;
 
   const matHtml = matEntries.length ? matEntries.map(([id, qty]) => {
     const m = getItemMeta(id);
@@ -418,7 +427,7 @@ function renderBagTab() {
     </div>`;
   }).join('') : `<div class="empty">背包暫時未有素材或藥水。</div>`;
 
-  const gearHtml = gearEntries.length ? gearEntries.map(([id, qty]) => {
+  const renderGearGrid = (list, emptyTxt) => list.length ? `<div class="item-grid">` + list.map(([id, qty]) => {
     const m = getItemMeta(id);
     const isEq = equippedSet.has(id);
     const cmd = '!equip ' + id;
@@ -429,7 +438,7 @@ function renderBagTab() {
         <div class="item-sub">${isEq ? `<span style="color:var(--green);font-weight:700;">EQUIPPED</span>` : `<span style="color:var(--muted);">x${qty}</span>`}</div>
       </div>
     </div>`;
-  }).join('') : `<div class="empty">暫時未有武器或裝備。</div>`;
+  }).join('') + `</div>` : `<div style="color:var(--muted);font-size:13px;padding:6px 0 12px;">${emptyTxt}</div>`;
 
   el.innerHTML = `
     <div class="grid-2">
@@ -438,8 +447,13 @@ function renderBagTab() {
         <div class="item-grid">${matHtml}</div>
       </div>
       <div class="card">
-        <h2>⚔️ 武器與裝備 (${gearEntries.length} 件) <small style="font-size:11px;color:var(--muted);">點擊複製 !equip</small></h2>
-        <div class="item-grid">${gearHtml}</div>
+        <h2>🛡️ 裝備總覽 (${totalGearCount} 件) <small style="font-size:11px;color:var(--muted);">點擊複製 !equip</small></h2>
+        <div style="font-size:12px;font-weight:700;color:#fca5a5;margin:4px 0 8px;">⚔️ 武器 (${weapons.length})</div>
+        ${renderGearGrid(weapons, '暫無武器')}
+        <div style="font-size:12px;font-weight:700;color:#93c5fd;margin:14px 0 8px;">🛡️ 防具 (${armors.length})</div>
+        ${renderGearGrid(armors, '暫無防具（OBS 重新整理同步後會顯示所有背包防具）')}
+        <div style="font-size:12px;font-weight:700;color:#d8b4fe;margin:14px 0 8px;">💍 飾品 (${accessories.length})</div>
+        ${renderGearGrid(accessories, '暫無飾品')}
       </div>
     </div>
   `;
