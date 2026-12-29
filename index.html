@@ -156,7 +156,7 @@
   <div class="hero-inner">
     <div class="brand">
       <h1>⚔️ EMBERVALE — 冒險者完全攻略百科</h1>
-      <p>直播互動掛機 RPG 官方圖鑑｜自動同步最新技能、武器防具、怪物掉落、四大副本 Boss 機制與完整像素圖</p>
+      <p>直播互動掛機 RPG 官方圖鑑｜自動同步最新技能、武器防具、怪物掉落、副本與 Boss 機制及完整像素圖</p>
     </div>
     <div class="search-wrap">
       <input id="globalSearch" type="text" placeholder="🔍 搜尋技能、武器、防具、怪物、副本或指令…">
@@ -174,7 +174,7 @@
     <button class="nav-tab" data-page="skills">⚡ 技能與被動天賦</button>
     <button class="nav-tab" data-page="gear">🗡️ 武器・防具・飾品</button>
     <button class="nav-tab" data-page="items">📦 素材・藥水・分解</button>
-    <button class="nav-tab" data-page="raids">🏆 四大副本與 Boss 攻略</button>
+    <button class="nav-tab" data-page="raids">🏆 副本與 Boss 機制</button>
   </div>
 </nav>
 
@@ -199,37 +199,84 @@
       </div>
     </div>
 
-    <h3>🌱 基本新手指令（剛加入必學 4 招）</h3>
+    <h3>🌱 基本新手指令（剛加入必學 5 招）</h3>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th style="width:36%">指令</th><th>功能說明</th></tr></thead>
         <tbody>
           <tr><td><code>!join [sword|bow|staff|two-hand]</code></td><td>加入遊戲並選擇初始武器（輸入任何指令都會自動加入）</td></tr>
           <tr><td><code>!sword</code> <code>!bow</code> <code>!staff</code> <code>!two-hand</code> / <code>!equip 武器 [副手]</code></td><td>切換武器：支援單手、雙手握（<code>!equip 2h 武器</code>）、雙持同武器（<code>!equip 2 武器</code>）與<strong>左右手混搭兩把不同武器／盾</strong>（弓／雙手劍／雙刀除外）</td></tr>
-          <tr><td><code>!str 3</code> <code>!dex 3</code> <code>!mag 3</code> <code>!fth 3</code> / <code>!auto</code> / <code>!reset</code></td><td>分配屬性點數 / 開關自動配點 / 洗點重配（洗點加點唔會亂改你的技能欄）</td></tr>
+          <tr><td><code>!str 3</code> <code>!dex 3</code> <code>!mag 3</code> <code>!fth 3</code> / <code>!reset</code></td><td>分配屬性點數 / 洗點重配（洗點加點唔會亂改你的技能欄）</td></tr>
+          <tr><td><code>!auto</code></td><td><strong>新手推薦！</strong>開啟／關閉自動分配屬性點數，升級時自動幫你配點唔使手動加</td></tr>
           <tr><td><code>!fight [特定敵人名稱]</code></td><td>打怪指令：<strong>支援全地圖指定特定敵人</strong>（例：<code>!fight 哥布林弓手</code>、<code>!fight 鐵魔像</code>、<code>!fight 樹精長老</code>、<code>!fight 鮮血主教</code>、<code>!fight slime</code>，會自動帶你去對應地區並優先擊殺該目標）</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>⚙️ 進階指令（技能・地區・傳送・合成・組隊與副本）</h3>
+    <h3>⚡ 進階指令 — 技能指令</h3>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th style="width:36%">指令</th><th>功能說明</th></tr></thead>
         <tbody>
           <tr><td><code>!change_skill{1-6}_{stat}_{點數}</code></td><td>把已解鎖主動技放入第 1–6 格技能欄（例：<code>!change_skill1_str_40</code>、<code>!change_skill2_mag_50</code>）</td></tr>
-          <tr><td><code>!chop</code> <code>!mine</code> <code>!fish</code> <code>!camp</code></td><td>掛機採集：斬樹（木頭）／挖礦（礦石）／釣魚（魚）／篝火回血（5%/s）</td></tr>
-          <tr><td><code>!forest</code> / <code>!mountain</code> / <code>!swamp</code> / <code>!grove</code> / <code>!blood</code></td><td>前往各大野外地區討伐（可加 <code>top|mid|bot</code> 選路及指定怪名）；<code>!blood</code> 經北面黑色傳送門入 Lv.56–62 鮮血教團開放區（不設等級限制）</td></tr>
-          <tr><td><code>!tp &lt;地點&gt; [top|mid|bot]</code> / <code>!傳送</code></td><td>花費 Gold 按距離快速傳送（<code>距離 × 0.25G</code>，最低 10G；支援 <code>camp/forest/swamp/mine/grove/blood</code>；<code>!tp blood</code> 按到教團傳送門距離計費）</td></tr>
-          <tr><td><code>!gear</code> / <code>!inv</code> / <code>!me</code> / <code>!stats</code> (<code>!stat</code>)</td><td>查看目前 6 格裝備（副本內直接替換下方隊伍 UI）／副視窗一次睇晒全背包（5 分鐘 CD，每頁 50 件自動翻頁）／聚焦自己角色；<strong>45 分鐘冇發言會自動存檔休眠，隨時再打任何指令即刻歸隊！</strong></td></tr>
-          <tr><td><code>!craft &lt;名稱&gt; [數量|all]</code> / <code>!craftlist</code></td><td>合成藥水、素材與裝備（藥水／木系／石系 0 Gold）；<code>!craftlist</code> 會開啟 Sub 視窗<strong>前 5 秒顯示可合成、後 5 秒顯示目前不可合成＋欠料</strong></td></tr>
-          <tr><td><code>!pot basic|greater|superior</code> / <code>!藥水 1|2|3</code></td><td>切換想<strong>優先飲用</strong>嘅藥水（預設初級 10%，飲晒自動改飲下一級）；<code>!throw pot at team</code> 可改幫隊友擲藥</td></tr>
+          <tr><td><code>!skills</code></td><td>查看自己目前已裝備的 6 格技能與已解鎖天賦</td></tr>
+          <tr><td><code>!set teamheal 70%</code> / <code>!revive @玩家名</code></td><td>設定補師自動補隊友血量門檻；FTH ≥ 60 可用 <code>!revive</code> 復活同區倒地隊友（45s CD）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>🗡️ 進階指令 — 裝備與合成指令</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">指令</th><th>功能說明</th></tr></thead>
+        <tbody>
+          <tr><td><code>!saveset 1~4</code> / <code>!set1</code> ~ <code>!set4</code></td><td>儲存最多 4 套裝備配裝（武器＋副手＋頭＋身＋腿＋飾品），隨時一鍵快速切換整套裝備</td></tr>
+          <tr><td><code>!craft &lt;名稱&gt; [數量|all]</code> / <code>!craftlist</code></td><td>合成藥水、素材、武器與防具；<code>!craftlist</code> 開啟副視窗顯示可合成與欠缺素材</td></tr>
+          <tr><td><code>!pot basic|greater|superior</code> / <code>!藥水 1|2|3</code></td><td>切換想<strong>優先飲用</strong>嘅回復藥水；<code>!throw pot at team</code> 可幫隊友擲藥</td></tr>
+          <tr><td><code>!use cooling_tonic</code> / <code>!tonic</code></td><td>飲用清涼秘藥（30 分鐘 +25 DEF、火山灼燒 ×3→×1、非火山灼燒 ×0.5＆流血 -2 秒）</td></tr>
           <tr><td><code>!dismantle fish [數量|all]</code></td><td>每 <strong>5 條魚</strong> 分解成 <strong>1 個魚骨</strong>（製作魚骨系武器素材）</td></tr>
-          <tr><td><code>!trader</code> / <code>!buy</code> / <code>!sell</code> / <code>!quest</code></td><td>行去流浪商人買賣道具或接／交任務；完成任務物品收集後會自動行去交任務</td></tr>
-          <tr><td><code>!auto_upgrade_set</code> / <code>!autosell_lowertier_set</code></td><td>自動穿最高階防具套裝 / 自動賣出低階舊防具（唔會誤換或誤賣武器）</td></tr>
-          <tr><td><code>!team</code> / <code>!join group @隊長</code> / <code>!set teamheal 70%</code></td><td>建立或加入 2–6 人隊伍、設定補師自動補隊友血量門檻</td></tr>
-          <tr><td><code>!raid swamp|forest|mine|grove</code> / <code>!solo swamp|forest|mine|grove</code></td><td>發起團隊副本（2–6 人，10 分鐘 CD）或單人挑戰副本（各副本獨立 30 分鐘 CD）</td></tr>
+          <tr><td><code>!trader</code> / <code>!buy</code> / <code>!sell</code> / <code>!quest</code></td><td>行去流浪商人買賣道具或接／交任務；收齊任務物品後會自動行去交任務</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>🗺️ 進階指令 — 地區、傳送與副本指令（含 !tp）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">指令</th><th>功能說明</th></tr></thead>
+        <tbody>
+          <tr><td><code>!forest</code> / <code>!mountain</code> / <code>!swamp</code> / <code>!grove</code> / <code>!lava</code> / <code>!blood</code></td><td>前往各大野外地區討伐（支援 <code>top|mid|bot</code> 選路及指定怪名）；<code>!lava</code> 前往 Lv.48–54 黑曜火山裂谷；<code>!blood</code> 經北面黑暗傳送門進入 Lv.56–62 鮮血教團領地</td></tr>
+          <tr><td><code>!tp &lt;地點&gt; [top|mid|bot]</code> / <code>!傳送</code></td><td>花費 Gold 按距離快速傳送（<code>距離 × 0.25G</code>，最低 10G；支援 <code>camp/forest/swamp/mine/grove/lava/blood</code>；<code>!tp blood</code> 按到教團傳送門距離計費）</td></tr>
+          <tr><td><code>!chop</code> <code>!mine</code> <code>!fish</code> <code>!camp</code></td><td>掛機採集：斬樹（木頭）／挖礦（礦石）／釣魚（魚）／篝火回血（5%/s）</td></tr>
+          <tr><td><code>!summon lava_eel</code> / <code>!召喚 熔岩鰻</code></td><td>於火山裂谷消耗 1 個 <code>熔岩鰻誘餌</code> 召喚 Lv.54 熔岩鰻野王（60 秒限時、全域 5 分鐘 CD）</td></tr>
+          <tr><td><code>!team</code> / <code>!join group @隊長</code></td><td>建立或加入 2–6 人隊伍共同打怪與攻略副本</td></tr>
+          <tr><td><code>!raid swamp|forest|mine|grove</code> / <code>!solo ...</code></td><td>發起團隊副本（2–6 人，限時 5 分鐘）或單人挑戰副本（限時 6 分 30 秒，各副本獨立 CD）</td></tr>
           <tr><td><code>!heal pillar 1-5</code> / <code>!destory_root</code></td><td>副本專屬機制指令：哥布林王戰破壞回血柱 / 腐化森林副本由隊長解鎖 3 條紫色腐化樹根</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>📊 進階指令 — 角色狀態指令</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">指令</th><th>功能說明</th></tr></thead>
+        <tbody>
+          <tr><td><code>!me</code> / <code>!stats</code> (<code>!stat</code>)</td><td>將導播鏡頭聚焦自己角色並查看等級、屬性與即時戰力狀態；<strong>45 分鐘冇發言會自動存檔休眠，隨時打任何指令即刻歸隊！</strong></td></tr>
+          <tr><td><code>!gear</code> / <code>!inv</code> (<code>!bag</code>)</td><td>查看目前 6 格裝備 / 開啟副視窗一次睇晒全背包（5 分鐘 CD，亦可隨時到 <a href="panel.html">即時角色查詢網頁</a> 查看完整背包與裝備）</td></tr>
+          <tr><td><code>!respawn</code></td><td>主世界倒地後手動立即復活返回營地（副本內倒地需等待隊友 <code>!revive</code>）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>🤖 進階指令 — 自動指令</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">指令</th><th>功能說明</th></tr></thead>
+        <tbody>
+          <tr><td><code>!auto</code></td><td>開關自動分配升級屬性點數</td></tr>
+          <tr><td><code>!autorespawn</code></td><td>開關主世界倒地 8 秒後自動復活返回原任務地區</td></tr>
+          <tr><td><code>!auto_upgrade_set</code></td><td>開關自動穿戴背包內最高階防具套裝（唔會誤換武器）</td></tr>
+          <tr><td><code>!autosell_lowertier_set</code></td><td>開關自動賣出低階舊防具（唔會誤賣武器）</td></tr>
         </tbody>
       </table>
     </div>
@@ -352,7 +399,7 @@
 
   <!-- ==================== PAGE 6: RAIDS & BOSSES ==================== -->
   <section class="panel hidden" data-page-sec="raids">
-    <h2>🏆 四大副本與 Boss 機制・通關寶箱圖鑑</h2>
+    <h2>🏆 副本與 Boss 機制・通關寶箱圖鑑</h2>
     <div class="note">
       • <strong>團隊副本（<code>!raid</code>）</strong>：2–6 人組隊進入，通關後每人獨立掉落個人寶箱並於 10 秒後自動離場；全隊冷卻 <strong>10 分鐘</strong>。<br>
       • <strong>單人副本（<code>!solo</code>）</strong>：單人挑戰，<strong>各副本獨立 30 分鐘冷卻</strong>。<br>
@@ -680,7 +727,9 @@
       if (ac.firstStrikeMult > 1) fx.push(`首次攻擊傷害提升至 ${Math.round(ac.firstStrikeMult * 100)}%`);
       if (ac.regenPct) fx.push(`每秒回復 ${Math.round(ac.regenPct * 100)}% 最大 HP`);
       if (ac.lowHpShieldPct) fx.push(`血量低於 50% 時獲得 ${Math.round(ac.lowHpShieldPct * 100)}% 最大 HP 護盾 (${ac.lowHpShieldCd || 60}s CD)`);
-      accRows += `<tr><td>${imgTag(ac.icon, false)}<strong>${ac.nameZh}</strong><br><code>${id}</code></td><td><span class="badge purple">飾品 (無Lv)</span></td><td>${fx.join('｜')}</td><td><small>${ac.dropLocation || 'Boss／稀有掉落'}</small></td></tr>`;
+      if (ac.fireTerrainImmune) fx.push('免疫火系地形傷害（火山灼燒／火軌／獵犬自爆）');
+      if (ac.scorchMarkOnHit) fx.push('攻擊目標附加「灼燒印記」（視為灼燒，攻擊印記觸發額外 +50% 傷害）');
+      accRows += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(ac.icon, false)}<div><strong>${ac.nameZh}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge purple">飾品 (無Lv)</span></td><td>${fx.join('｜')}</td><td><small>${ac.dropLocation || 'Boss／稀有掉落'}</small></td></tr>`;
     }
     armorCatWrap.innerHTML += `<h3>📿 飾品圖鑑（無等級・無品質分類）</h3><div class="tbl-wrap"><table><thead><tr><th style="width:26%">飾品</th><th style="width:12%">部位</th><th style="width:34%">專屬效果</th><th>掉落位置 (Drop Location)</th></tr></thead><tbody>${accRows}</tbody></table></div>`;
   }
@@ -690,29 +739,38 @@
   for (const [id, r] of Object.entries(CRAFTING.RECIPES)) {
     if (r.kind !== 'potion' && r.kind !== 'item') continue;
     const costStr = Object.entries(r.cost || {}).map(([k, v]) => `${matLabel(k)} ×${v}`).join(' + ');
-    const eff = r.kind === 'potion'
-      ? `${r.instantHealPct ? `立即回 ${Math.round(r.instantHealPct * 100)}% ＋ ` : ''}${r.durationSec}秒回 ${Math.round(r.healPct * 100)}% 血（共用 10s CD・0 Gold）`
-      : '精煉合成素材（用於高階武器／防具）';
-    craftBody.innerHTML += `<tr><td>${imgTag(r.icon, false)}<strong>${r.nameZh}</strong> <small><code>${r.nameEn}</code></small></td><td><span class="badge">${r.kind === 'potion' ? '藥水' : '精煉素材'}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
+    let eff = '精煉合成素材（用於高階武器／防具）';
+    let tag = '精煉素材';
+    if (r.kind === 'potion') {
+      tag = '藥水';
+      eff = `${r.instantHealPct ? `立即回 ${Math.round(r.instantHealPct * 100)}% ＋ ` : ''}${r.durationSec}秒回 ${Math.round(r.healPct * 100)}% 血（共用 10s CD・0 Gold）`;
+    } else if (id === 'cooling_tonic') {
+      tag = '抗火秘藥';
+      eff = '!use cooling_tonic：30 分鐘 +25 DEF、火山灼燒 ×3→×1；非火山灼燒 ×0.5＆流血 -2 秒（最低 1 秒，出入副本不消失、死亡清除）';
+    } else if (id === 'lava_eel_bait') {
+      tag = '野王誘餌';
+      eff = '於火山裂谷輸入 !summon lava_eel 消耗 1 個，召喚 Lv.54 熔岩鰻野王（限時 60 秒・5 分鐘 CD）';
+    }
+    craftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(r.icon, false)}<div><strong>${r.nameZh}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge">${tag}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
   }
   if (CRAFTING.POTION_ITEMS) {
     for (const [id, p] of Object.entries(CRAFTING.POTION_ITEMS)) {
       if (CRAFTING.RECIPES[id]) continue;
       const eff = `${p.instantHealPct ? `立即回 ${Math.round(p.instantHealPct * 100)}% ＋ ` : ''}${p.durationSec}秒回 ${Math.round(p.healPct * 100)}% 血（共用 10s CD）`;
-      craftBody.innerHTML += `<tr><td>${imgTag(p.icon, false)}<strong>${p.nameZh}</strong> <small><code>${p.nameEn}</code></small></td><td><span class="badge red">特級藥水</span></td><td><small>（尚未開放合成配方）</small></td><td>${eff}</td></tr>`;
+      craftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(p.icon, false)}<div><strong>${p.nameZh}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge red">特級藥水</span></td><td><small>（尚未開放合成配方）</small></td><td>${eff}</td></tr>`;
     }
   }
 
   const disBody = document.getElementById('disBody');
   for (const [id, r] of Object.entries(DISMANTLE.RULES)) {
     const qtyNote = (r.inputQty && r.inputQty > 1) ? ` <span class="badge gold">每次消耗 ×${r.inputQty}</span>` : '';
-    disBody.innerHTML += `<tr><td><strong>${r.nameZh || id}</strong> <code>${id}</code>${qtyNote}</td><td><span class="badge">${r.kind}</span></td><td>${(r.outputs || []).map(fmtDrop).join('<br>')}</td></tr>`;
+    disBody.innerHTML += `<tr><td><strong>${r.nameZh || id}</strong>${qtyNote}<br><code style="white-space:nowrap;">${id}</code></td><td><span class="badge">${r.kind}</span></td><td>${(r.outputs || []).map(fmtDrop).join('<br>')}</td></tr>`;
   }
 
   const matBody = document.getElementById('matBody');
   for (const [id, m] of Object.entries(MATERIALS.LIST)) {
-    const note = m.questOnly ? '<span class="badge quest">任務限定掉落</span>' : m.category === 'alchemy' ? '<span class="badge">煉金預留素材</span>' : '—';
-    matBody.innerHTML += `<tr><td>${m.icon ? imgTag(m.icon, false) : `<span class="swatch" style="background:${m.col}"></span>`}<strong>${m.zh}</strong> <small>(${m.en})</small></td><td><code>${id}</code></td><td><span class="badge">${m.category}</span></td><td>${note}</td></tr>`;
+    const note = m.questOnly ? '<span class="badge quest">任務限定掉落</span>' : m.category === 'alchemy' ? '<span class="badge">煉金素材</span>' : '—';
+    matBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${m.icon ? imgTag(m.icon, false) : `<span class="swatch" style="background:${m.col}"></span>`}<div><strong>${m.zh}</strong><br><small style="color:#6b5c49;">${m.en}</small></div></div></td><td><code style="white-space:nowrap;">${id}</code></td><td><span class="badge">${m.category}</span></td><td>${note}</td></tr>`;
   }
 
   // ==================== 5. RAIDS & BOSSES ====================

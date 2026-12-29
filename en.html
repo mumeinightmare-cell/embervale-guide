@@ -95,7 +95,7 @@
     <button class="nav-tab" data-page="skills">⚡ Skills &amp; Passives</button>
     <button class="nav-tab" data-page="gear">🗡️ Weapons, Armors &amp; Accessories</button>
     <button class="nav-tab" data-page="items">📦 Materials, Potions &amp; Dismantle</button>
-    <button class="nav-tab" data-page="raids">🏆 4 Raids &amp; Boss Guides</button>
+    <button class="nav-tab" data-page="raids">🏆 Raids &amp; Boss Mechanics</button>
   </div>
 </nav>
 
@@ -127,30 +127,77 @@
         <tbody>
           <tr><td><code>!join [sword|bow|staff|two-hand]</code></td><td>Join the game with your starter weapon (any command also auto-joins)</td></tr>
           <tr><td><code>!sword</code> <code>!bow</code> <code>!staff</code> <code>!two-hand</code> / <code>!equip &lt;w1&gt; [w2]</code></td><td>Switch weapons: 1H, Two-Hand (<code>!equip 2h &lt;w&gt;</code>, ×1.5 ATK), Dual-Wield (<code>!equip 2 &lt;w&gt;</code>, ×2.0 ATK), or <strong>mix-and-match 2 different 1H weapons/shields</strong> (excludes bows, greatswords, daggers)</td></tr>
-          <tr><td><code>!str 3</code> <code>!dex 3</code> <code>!mag 3</code> <code>!fth 3</code> / <code>!auto</code> / <code>!reset</code></td><td>Spend stat points / toggle auto-spend / full stat respec (spending points never overwrites your skill bar)</td></tr>
+          <tr><td><code>!str 3</code> <code>!dex 3</code> <code>!mag 3</code> <code>!fth 3</code> / <code>!reset</code></td><td>Spend stat points / full stat respec (spending points never overwrites your skill bar)</td></tr>
+          <tr><td><code>!auto</code></td><td><strong>Recommended for Beginners!</strong> Toggle automatic stat point allocation on level-up</td></tr>
           <tr><td><code>!fight [specific enemy]</code></td><td>Fight &amp; prioritize <strong>any specific enemy across all regions</strong> (e.g. <code>!fight archer</code>, <code>!fight iron_golem</code>, <code>!fight elder</code>, <code>!fight bishop</code>, <code>!fight slime</code> — auto-routes to that mob's region!)</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>⚙️ Advanced Commands (Skills, Regions, Teleport, Crafting &amp; Raids)</h3>
+    <h3>⚡ Advanced — Skill Commands</h3>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th style="width:36%">Command</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>!change_skill{1-6}_{stat}_{req}</code></td><td>Equip an unlocked active skill into slots 1–6 (e.g. <code>!change_skill1_str_40</code>, <code>!change_skill2_mag_50</code>)</td></tr>
-          <tr><td><code>!chop</code> <code>!mine</code> <code>!fish</code> <code>!camp</code></td><td>Idle gathering loops: Wood / Ore / Fish / Campfire Rest (5% HP/s)</td></tr>
-          <tr><td><code>!forest</code> / <code>!mountain</code> / <code>!swamp</code> / <code>!grove</code> / <code>!blood</code></td><td>Travel to overworld regions (supports <code>top|mid|bot</code> &amp; specific mob target); <code>!blood</code> enters the Lv.56–62 Blood Cult open zone via the northern dark portal (no level lock)</td></tr>
-          <tr><td><code>!tp &lt;location&gt; [top|mid|bot]</code></td><td>Pay Gold based on distance (<code>dist × 0.25G</code>, min 10G) to teleport instantly to <code>camp/forest/swamp/mine/grove/blood</code> (<code>!tp blood</code> bills by distance to the Blood Portal)</td></tr>
-          <tr><td><code>!gear</code> / <code>!inv</code> / <code>!me</code> / <code>!stats</code> (<code>!stat</code>)</td><td>Inspect 6-slot gear (replaces bottom Raid HUD for in-raid members) / full bag Sub-Window (5m CD, 50 items/page) / focus hero. <strong>Idle >45m auto-saves &amp; rests off-screen — type any command anytime to return!</strong></td></tr>
-          <tr><td><code>!craft &lt;item&gt; [qty|all]</code> / <code>!craftlist</code></td><td>Craft potions, materials &amp; gear (Potions / Wood / Stone = 0 Gold); <code>!craftlist</code> opens a Sub-Window showing <strong>5s Craftable (READY!) → 5s Missing Mats</strong></td></tr>
-          <tr><td><code>!pot basic|greater|superior</code></td><td>Choose which potion to drink first (default Basic 10%; falls back automatically if out). Use <code>!throw pot at team</code> to heal teammates</td></tr>
+          <tr><td><code>!skills</code></td><td>Inspect your active 6-slot skill bar and unlocked passives</td></tr>
+          <tr><td><code>!set teamheal 70%</code> / <code>!revive @player</code></td><td>Set healer ally HP threshold; FTH ≥ 60 can <code>!revive</code> a downed teammate in the same zone (45s CD)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>🗡️ Advanced — Equipment &amp; Crafting Commands</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>!saveset 1~4</code> / <code>!set1</code> ~ <code>!set4</code></td><td>Save up to 4 full gear loadouts (Weapon + Offhand + Armor + Accessory) and swap with a single command</td></tr>
+          <tr><td><code>!craft &lt;item&gt; [qty|all]</code> / <code>!craftlist</code></td><td>Craft potions, materials &amp; gear; <code>!craftlist</code> opens a Sub-Window showing Craftable &amp; Missing Mats</td></tr>
+          <tr><td><code>!pot basic|greater|superior</code></td><td>Choose which potion to drink first; use <code>!throw pot at team</code> to heal teammates</td></tr>
+          <tr><td><code>!use cooling_tonic</code> / <code>!tonic</code></td><td>Drink Cooling Tonic (30m +25 DEF, Volcano burn ×3→×1, non-Volcano burn ×0.5 &amp; bleed -2s)</td></tr>
           <tr><td><code>!dismantle fish [qty|all]</code></td><td>Dismantle every <strong>5 Fish</strong> into <strong>1 Fish Bone</strong></td></tr>
           <tr><td><code>!trader</code> / <code>!buy</code> / <code>!sell</code> / <code>!quest</code></td><td>Visit the regional Wandering Trader to buy/sell or accept/turn in quests</td></tr>
-          <tr><td><code>!auto_upgrade_set</code> / <code>!autosell_lowertier_set</code></td><td>Auto-equip highest-tier armor set / auto-sell lower-tier armor sets (never touches weapons)</td></tr>
-          <tr><td><code>!team</code> / <code>!join group @leader</code> / <code>!set teamheal 70%</code></td><td>Form a 2–6 player party and set healer ally HP threshold</td></tr>
-          <tr><td><code>!raid swamp|forest|mine|grove</code> / <code>!solo ...</code></td><td>Start a 2–6p Team Raid (10m CD) or Solo Raid (independent 30m CD per dungeon)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>🗺️ Advanced — Area, Teleport &amp; Raid Commands (incl. !tp)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>!forest</code> / <code>!mountain</code> / <code>!swamp</code> / <code>!grove</code> / <code>!lava</code> / <code>!blood</code></td><td>Travel to overworld regions (supports <code>top|mid|bot</code> &amp; mob target); <code>!lava</code> goes to Lv.48–54 Volcanic Rift; <code>!blood</code> enters Lv.56–62 Blood Cult Sanctum</td></tr>
+          <tr><td><code>!tp &lt;location&gt; [top|mid|bot]</code></td><td>Pay Gold based on distance (<code>dist × 0.25G</code>, min 10G) to teleport to <code>camp/forest/swamp/mine/grove/lava/blood</code></td></tr>
+          <tr><td><code>!chop</code> <code>!mine</code> <code>!fish</code> <code>!camp</code></td><td>Idle gathering loops: Wood / Ore / Fish / Campfire Rest (5% HP/s)</td></tr>
+          <tr><td><code>!summon lava_eel</code></td><td>Consume 1 <code>lava_eel_bait</code> in Volcanic Rift to summon Lv.54 Lava Eel (60s limit, 5m global CD)</td></tr>
+          <tr><td><code>!team</code> / <code>!join group @leader</code></td><td>Form or join a 2–6 player party</td></tr>
+          <tr><td><code>!raid swamp|forest|mine|grove</code> / <code>!solo ...</code></td><td>Start a 2–6p Team Raid (5:00 limit) or Solo Raid (6:30 limit, independent CD per dungeon)</td></tr>
           <tr><td><code>!heal pillar 1-5</code> / <code>!destory_root</code></td><td>Raid mechanics: break Goblin Warlord heal pillars / leader unlocks Corrupted Forest's 3 purple roots</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>📊 Advanced — Character &amp; Status Commands</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>!me</code> / <code>!stats</code> (<code>!stat</code>)</td><td>Focus camera on your hero &amp; show full stats. <strong>Idle &gt;45m auto-saves &amp; rests off-screen — type any command anytime to return!</strong></td></tr>
+          <tr><td><code>!gear</code> / <code>!inv</code> (<code>!bag</code>)</td><td>Inspect equipped gear / full bag Sub-Window (5m CD, or view anytime on the <a href="panel.html">Live Character Panel</a>)</td></tr>
+          <tr><td><code>!respawn</code></td><td>Manually respawn at Campfire after falling in Overworld (in Raids, wait for teammate <code>!revive</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>🤖 Advanced — Automation Commands</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>!auto</code></td><td>Toggle automatic stat point spending on level-up</td></tr>
+          <tr><td><code>!autorespawn</code></td><td>Toggle auto-respawn 8s after falling in Overworld</td></tr>
+          <tr><td><code>!auto_upgrade_set</code></td><td>Toggle auto-equipping highest-tier armor set in bag (never touches weapons)</td></tr>
+          <tr><td><code>!autosell_lowertier_set</code></td><td>Toggle auto-selling lower-tier armor sets (never touches weapons)</td></tr>
         </tbody>
       </table>
     </div>
@@ -273,7 +320,7 @@
 
   <!-- PAGE 6: RAIDS & BOSSES -->
   <section class="panel hidden" data-page-sec="raids">
-    <h2>🏆 4 Raids, Boss Mechanics &amp; Chest Drop Tables</h2>
+    <h2>🏆 Raids, Boss Mechanics &amp; Chest Drop Tables</h2>
     <div class="note">
       • <strong>Team Raid (<code>!raid</code>)</strong>: 2–6 players, personal chest per member on clear (auto-TP out after 10s), <strong>10m team CD</strong>.<br>
       • <strong>Solo Raid (<code>!solo</code>)</strong>: Independent <strong>30m CD per dungeon</strong>.<br>
@@ -594,7 +641,9 @@
       if (ac.firstStrikeMult > 1) fx.push(`First hit deals ${Math.round(ac.firstStrikeMult * 100)}% DMG`);
       if (ac.regenPct) fx.push(`Regen ${Math.round(ac.regenPct * 100)}% Max HP/s`);
       if (ac.lowHpShieldPct) fx.push(`Below 50% HP: ${Math.round(ac.lowHpShieldPct * 100)}% Max HP Shield (${ac.lowHpShieldCd || 60}s CD)`);
-      accRows += `<tr><td>${imgTag(ac.icon, false)}<strong>${ac.nameEn}</strong><br><code>${id}</code></td><td><span class="badge purple">ACCESSORY</span></td><td>${fx.join(' | ')}</td><td><small>${ac.dropLocation || 'Boss / Rare Drop'}</small></td></tr>`;
+      if (ac.fireTerrainImmune) fx.push('Immune to Fire Terrain Damage');
+      if (ac.scorchMarkOnHit) fx.push('Hits apply Scorch Mark (counts as burning; hits trigger +50% extra DMG)');
+      accRows += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(ac.icon, false)}<div><strong>${ac.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge purple">ACCESSORY</span></td><td>${fx.join(' | ')}</td><td><small>${ac.dropLocation || 'Boss / Rare Drop'}</small></td></tr>`;
     }
     armorCatWrap.innerHTML += `<h3>📿 Accessories (No Level / No Rarity Scaling)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:26%">Accessory</th><th style="width:12%">Slot</th><th style="width:34%">Unique Perks</th><th>Drop Location</th></tr></thead><tbody>${accRows}</tbody></table></div>`;
   }
@@ -604,16 +653,25 @@
   for (const [id, r] of Object.entries(CRAFTING.RECIPES)) {
     if (r.kind !== 'potion' && r.kind !== 'item') continue;
     const costStr = Object.entries(r.cost || {}).map(([k, v]) => `${matLabel(k)} ×${v}`).join(' + ');
-    const eff = r.kind === 'potion'
-      ? `${r.instantHealPct ? `Instant +${Math.round(r.instantHealPct * 100)}% HP + ` : ''}+${Math.round(r.healPct * 100)}% HP over ${r.durationSec}s (Shared 10s CD · 0 Gold)`
-      : 'Refined material for high-tier crafting';
-    craftBody.innerHTML += `<tr><td>${imgTag(r.icon, false)}<strong>${r.nameEn}</strong></td><td><span class="badge">${r.kind === 'potion' ? 'Potion' : 'Refined'}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
+    let eff = 'Refined material for high-tier crafting';
+    let tag = 'Refined';
+    if (r.kind === 'potion') {
+      tag = 'Potion';
+      eff = `${r.instantHealPct ? `Instant +${Math.round(r.instantHealPct * 100)}% HP + ` : ''}+${Math.round(r.healPct * 100)}% HP over ${r.durationSec}s (Shared 10s CD · 0 Gold)`;
+    } else if (id === 'cooling_tonic') {
+      tag = 'Tonic';
+      eff = '!use cooling_tonic: 30m +25 DEF, Volcano burn ×3→×1; non-Volcano burn ×0.5 & bleed -2s (min 1s; survives raids, clears on death)';
+    } else if (id === 'lava_eel_bait') {
+      tag = 'Boss Bait';
+      eff = 'Consumed by !summon lava_eel in Volcanic Rift to summon Lv.54 Lava Eel (60s limit · 5m CD)';
+    }
+    craftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(r.icon, false)}<div><strong>${r.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge">${tag}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
   }
   if (CRAFTING.POTION_ITEMS) {
     for (const [id, p] of Object.entries(CRAFTING.POTION_ITEMS)) {
       if (CRAFTING.RECIPES[id]) continue;
       const eff = `${p.instantHealPct ? `Instant +${Math.round(p.instantHealPct * 100)}% HP + ` : ''}+${Math.round(p.healPct * 100)}% HP over ${p.durationSec}s (Shared 10s CD)`;
-      craftBody.innerHTML += `<tr><td>${imgTag(p.icon, false)}<strong>${p.nameEn}</strong></td><td><span class="badge red">Superior Potion</span></td><td><small>(Recipe not opened yet)</small></td><td>${eff}</td></tr>`;
+      craftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(p.icon, false)}<div><strong>${p.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge red">Superior Potion</span></td><td><small>(Recipe not opened yet)</small></td><td>${eff}</td></tr>`;
     }
   }
   const disBody = document.getElementById('disBody');
