@@ -408,6 +408,34 @@ function renderHeroTab() {
     </div>`;
   }).join('');
 
+  const tg = h.toggles || {};
+  const toggleBadge = (label, on, cmd) => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card2);border:1px solid ${on ? 'rgba(74,222,128,.45)' : 'var(--border)'};border-radius:8px;padding:6px 9px;font-size:12px;">
+      <span style="white-space:nowrap;">${esc(label)}</span>
+      <span style="display:flex;align-items:center;gap:5px;">
+        <span class="pill" style="padding:1px 7px;font-size:11px;color:${on ? 'var(--green)' : 'var(--muted)'};border-color:${on ? 'rgba(74,222,128,.5)' : 'var(--border)'};">${on ? 'ON' : 'OFF'}</span>
+        ${cmd ? `<button class="cmd-pill" style="padding:1px 6px;font-size:11px;" onclick="copyCmd('${esc(cmd)}')">📋</button>` : ''}
+      </span>
+    </div>`;
+  const potLbl = tg.potPref === 'superior_healing_potion' ? '特級回復藥水' : tg.potPref === 'greater_healing_potion' ? '高級回復藥' : '回復藥水';
+  const activeCmdsHtml = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:7px;">
+      ${toggleBadge('🤖 !auto 自動配點', !!tg.auto, '!auto')}
+      ${toggleBadge('♻️ !autorespawn 自動復活', !!tg.autoRespawn, '!autorespawn')}
+      ${toggleBadge('🛡️ !auto_upgrade_set 自動換裝', !!tg.autoUpgradeSet, '!auto_upgrade_set ' + (tg.autoUpgradeSet ? 'off' : 'on'))}
+      ${toggleBadge('💰 !autosell_lowertier_set 自動賣裝', !!tg.autoSellLowerTier, '!autosell_lowertier_set ' + (tg.autoSellLowerTier ? 'off' : 'on'))}
+      ${toggleBadge('🧪 !throw pot at team 擲藥隊友', !!tg.throwPotToParty, '!throw pot at team')}
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;">
+        <span style="white-space:nowrap;">💊 優先藥水 / 補隊門檻</span>
+        <span style="color:var(--gold);font-weight:700;white-space:nowrap;">${potLbl} · ${tg.teamHealPct ?? 50}%</span>
+      </div>
+      ${(tg.coolingTonicT || 0) > 0 ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card2);border:1px solid rgba(56,189,248,.5);border-radius:8px;padding:6px 9px;font-size:12px;">
+        <span style="white-space:nowrap;">❄️ 清涼秘藥 Buff</span>
+        <span style="color:#38bdf8;font-weight:700;white-space:nowrap;">${fmtSec(tg.coolingTonicT)}</span>
+      </div>` : ''}
+    </div>
+  `;
+
   el.innerHTML = `
     <div class="grid-2" style="margin-bottom:14px;">
       <div class="card">
@@ -443,6 +471,8 @@ function renderHeroTab() {
         <div class="item-grid" style="margin-bottom:12px;">${gearHtml}</div>
         <h2 style="margin-top:8px;">⚡ 6 Active Skill Slots</h2>
         <div class="item-grid">${skillsHtml}</div>
+        <h2 style="margin-top:12px;">⚙️ Activated Commands 已啟用指令狀態</h2>
+        ${activeCmdsHtml}
       </div>
     </div>
 
