@@ -370,6 +370,17 @@
         { id: 'treant_elder', en: 'Treant Elder Field Boss ×3 (Lv.47 · 5s +30% ATK & 5% Heal · >50px Root 250 DMG)', src: 'assets/enemies/treant_forest/treant_elder.png' },
       ],
     },
+    {
+      title: '🌋 Region 5: Obsidian Volcanic Rift (Lv.48 – Lv.54 · !lava · Regional ×3 Terrain Burn · !use cooling_tonic · !summon lava_eel)',
+      mobs: [
+        { id: 'fire_lizard', en: 'Fire Lizard (Lv.48–50 · Hybrid Melee/Ranged + 30% 3s Burn)', src: 'assets/enemies/volcano/fire_lizard.png' },
+        { id: 'fire_elemental', en: 'Fire Elemental (Lv.50–52 · 30% Phys Taken + 50% Phys Miss + 30% Mag DR + Phys KB Immune)', src: 'assets/enemies/volcano/fire_elemental.png' },
+        { id: 'lava_hound', en: 'Lava Hound (Lv.49–51 · 5s 2% Bleed · Death: 300 Terrain Blast + 5s Burn + 5 Lava Pups)', src: 'assets/enemies/volcano/lava_hound.png' },
+        { id: 'lava_pup', en: 'Lava Pup (Lv.48 · Spawned by Lava Hound)', src: 'assets/enemies/volcano/lava_pup.png' },
+        { id: 'flame_steed', en: 'Flame Steed Elite (Lv.53 · 3× Speed 3s Fire Trail · 5s CD 2s Lock-On 80% DR CC-Immune Charge)', src: 'assets/enemies/volcano/flame_steed.png' },
+        { id: 'lava_eel', en: 'Lava Eel Summon Boss (Lv.54 · !summon lava_eel w/ Bait · 60s Limit · 5m CD)', src: 'assets/enemies/volcano/boss_lava_eel.png' },
+      ],
+    },
   ];
 
   const regionWrap = document.getElementById('regionLootWrap');
@@ -516,6 +527,7 @@
     goblin: '★ Goblin 2pc Set: Main Stat ×1.15 & Auto-Dash 5px away when hit',
     goblin_captain: '★ Goblin Captain 3pc Set: +100 DEF & Party +5% ATK/DEF Aura',
     corrupted_treant: '★ Corrupted Treant 2pc Set: Skill cast summons 1 Sapling (max 1/player, respawns on death, no attack, 15px non-stackable +3% ATK/DEF aura)',
+    magma_scale: '★ Magma Scale 2pc Set: -40% Burn Damage taken + every 5th attack primes the next hit to inflict 3s Burn + 6s Grievous Wound',
   };
   const SLOT_ORD = { head: 1, body: 2, legs: 3, accessory: 4 };
   const allArmors = [];
@@ -530,7 +542,7 @@
     { title: '🧥 Starter Village: Leather Set (Lv.1)', setKey: null, filter: a => a.set === 'leather' },
     { title: '🦴 Starter / Swamp: Bone Set (Lv.10 – Lv.20)', setKey: 'bone', filter: a => a.set === 'bone' },
     { title: '🛡️ Ironpeak Mine: Iron Set (Lv.15)', setKey: 'iron', filter: a => a.set === 'iron' },
-    { title: '👑 Boss Helmets & Unique Pieces (Lv.17 – Lv.36)', setKey: null, sortByLvl: true, filter: a => !['leather','bone','iron','enemy_leather','goblin_captain','carapace','diamond','crystal','corrupted_treant'].includes(a.set) && a.setGroup !== 'goblin' },
+    { title: '👑 Boss Helmets & Unique Pieces (Lv.17 – Lv.36)', setKey: null, sortByLvl: true, filter: a => !['leather','bone','iron','enemy_leather','goblin_captain','carapace','diamond','crystal','corrupted_treant','magma_scale'].includes(a.set) && a.setGroup !== 'goblin' },
     { title: '🥾 Goblin Town Raid: Reinforced Leather Set (Lv.25)', setKey: 'enemy_leather', filter: a => a.set === 'enemy_leather' },
     { title: '🌲 Goblin Forest: Goblin Class Pieces (Lv.32 – Lv.36 · Shares 2pc)', setKey: 'goblin', sortByLvl: true, filter: a => a.setGroup === 'goblin' && a.set !== 'goblin_captain' },
     { title: '🕷️ Ironpeak Mine: Carapace Set (Lv.33)', setKey: 'carapace', filter: a => a.set === 'carapace' },
@@ -538,6 +550,7 @@
     { title: '🔮 Ironpeak Mine Endgame: Crystal Set (Lv.40)', setKey: 'crystal', filter: a => a.set === 'crystal' },
     { title: '👑 Goblin Forest Elite: Goblin Captain Set (Lv.42)', setKey: 'goblin_captain', extraSet: 'goblin', filter: a => a.set === 'goblin_captain' },
     { title: '🌳 Corrupted Forest Raid: Corrupted Treant Set (Lv.46)', setKey: 'corrupted_treant', filter: a => a.set === 'corrupted_treant' },
+    { title: '🌋 Obsidian Volcanic Rift: Magma Scale Set (Lv.50 · T2)', setKey: 'magma_scale', filter: a => a.set === 'magma_scale' },
   ];
   const armorCatWrap = document.getElementById('armorCatWrap');
   for (const grp of ARMOR_GROUPS) {

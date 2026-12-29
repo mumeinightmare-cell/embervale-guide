@@ -461,6 +461,17 @@
         { id: 'treant_elder', zh: '樹精長老 野王×3 (Lv.47｜5s強化+30%攻&吸5%血｜>50px纏繞250傷+刷新被動)', src: 'assets/enemies/treant_forest/treant_elder.png' },
       ],
     },
+    {
+      title: '🌋 第 5 區：黑曜火山裂谷・OBSIDIAN VOLCANIC RIFT（Lv.48 – Lv.54｜!lava / !火山｜區域灼燒×3地形傷・!use cooling_tonic 減免・!summon lava_eel 召喚野王）',
+      mobs: [
+        { id: 'fire_lizard', zh: '火蜥蜴 (Lv.48–50・近/遠雙棲＋30%灼燒3s)', src: 'assets/enemies/volcano/fire_lizard.png' },
+        { id: 'fire_elemental', zh: '火元素 (Lv.50–52・僅受30%物傷＋50%物攻Miss＋30%魔減＋免物理擊退)', src: 'assets/enemies/volcano/fire_elemental.png' },
+        { id: 'lava_hound', zh: '熔岩獵犬 (Lv.49–51・普攻5s 2%流血｜死亡300地形爆+5s灼燒+召5幼犬)', src: 'assets/enemies/volcano/lava_hound.png' },
+        { id: 'lava_pup', zh: '熔岩幼犬 (Lv.48・獵犬亡語召喚)', src: 'assets/enemies/volcano/lava_pup.png' },
+        { id: 'flame_steed', zh: '烈焰馬 精英 (Lv.53・3倍跑速留3s火軌｜5s CD 2s鎖定最遠80%減傷免控衝鋒)', src: 'assets/enemies/volcano/flame_steed.png' },
+        { id: 'lava_eel', zh: '熔岩鰻 召喚野王 (Lv.54・!summon lava_eel 消耗誘餌｜限時60秒未擊殺潛回岩漿｜5分鐘CD)', src: 'assets/enemies/volcano/boss_lava_eel.png' },
+      ],
+    },
   ];
 
   const regionWrap = document.getElementById('regionLootWrap');
@@ -601,6 +612,7 @@
     goblin: '★ 哥布林 2 件套：主屬性 ×1.15 倍 ＋ 受擊自動向後閃退 5px',
     goblin_captain: '★ 哥布林隊長 3 件套：DEF +100 ＋ 全隊 +5% 攻防光環（至解散）',
     corrupted_treant: '★ 腐化古樹 2 件套：施放技能召喚 1 隻小樹人（每名玩家上限 1 隻、死後才重召、不攻擊敵人，提供 15px 不疊加 +3% 攻防光環）',
+    magma_scale: '★ 熔岩鱗甲 2 件套：灼燒傷害減免 40% ＋ 每 5 次攻擊後，下一次攻擊附帶 3 秒灼燒＋6 秒重創（回復減半）',
   };
   const SLOT_ZH = { head: '頭盔', body: '上身', legs: '下身', accessory: '飾品' };
   const SLOT_ORD = { head: 1, body: 2, legs: 3, accessory: 4 };
@@ -616,7 +628,7 @@
     { title: '🧥 新手村：普通皮革套裝（Lv.1）', setKey: null, filter: a => a.set === 'leather' },
     { title: '🦴 新手村／沼澤：骨頭套裝（Lv.10 – Lv.20）', setKey: 'bone', filter: a => a.set === 'bone' },
     { title: '🛡️ 礦石山／進階：鐵防具套裝（Lv.15）', setKey: 'iron', filter: a => a.set === 'iron' },
-    { title: '👑 各區 Boss 專屬頭盔與單件防具（Lv.17 – Lv.36）', setKey: null, sortByLvl: true, filter: a => !['leather','bone','iron','enemy_leather','goblin_captain','carapace','diamond','crystal','corrupted_treant'].includes(a.set) && a.setGroup !== 'goblin' },
+    { title: '👑 各區 Boss 專屬頭盔與單件防具（Lv.17 – Lv.36）', setKey: null, sortByLvl: true, filter: a => !['leather','bone','iron','enemy_leather','goblin_captain','carapace','diamond','crystal','corrupted_treant','magma_scale'].includes(a.set) && a.setGroup !== 'goblin' },
     { title: '🥾 哥布林副本：強化皮革套裝（Lv.25）', setKey: 'enemy_leather', filter: a => a.set === 'enemy_leather' },
     { title: '🌲 哥布林森林：哥布林系列散件（Lv.32 – Lv.36・共享 2 件套）', setKey: 'goblin', sortByLvl: true, filter: a => a.setGroup === 'goblin' && a.set !== 'goblin_captain' },
     { title: '🕷️ 礦石山：甲殼套裝（Lv.33）', setKey: 'carapace', filter: a => a.set === 'carapace' },
@@ -624,6 +636,7 @@
     { title: '🔮 礦石山終極：水晶套裝（Lv.40）', setKey: 'crystal', filter: a => a.set === 'crystal' },
     { title: '👑 哥布林森林精英：哥布林隊長套裝（Lv.42）', setKey: 'goblin_captain', extraSet: 'goblin', filter: a => a.set === 'goblin_captain' },
     { title: '🌳 腐化森林副本：腐化古樹套裝（Lv.46）', setKey: 'corrupted_treant', filter: a => a.set === 'corrupted_treant' },
+    { title: '🌋 黑曜火山裂谷：熔岩鱗甲套裝（Lv.50・T2）', setKey: 'magma_scale', filter: a => a.set === 'magma_scale' },
   ];
   const armorCatWrap = document.getElementById('armorCatWrap');
   for (const grp of ARMOR_GROUPS) {

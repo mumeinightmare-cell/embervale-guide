@@ -229,23 +229,21 @@ const LOOT = (() => {
       ],
     },
     // Corrupted Forest Raid Mobs & Final Boss Direct Drops (separate from Clear Chest!)
+    // Note: Treants (3 total) & Flower Sprites (pack total) drop their guaranteed pack mats on pack clear in raidExtraDrops below!
     corrupted_treant: {
       gold: [45, 75],
-      drops: [
-        { id: 'corrupted_wood',   chance: 0.50, qty: [1, 2] },
-        { id: 'corrupted_branch', chance: 0.35, qty: [1, 1] },
-      ],
+      drops: [],
     },
     corrupted_flower_sprite: {
       gold: [45, 75],
-      drops: [
-        { id: 'corrupted_flower_petal', chance: 0.50, qty: [1, 2] },
-        { id: 'corrupted_thorn',        chance: 0.35, qty: [1, 1] },
-      ],
+      drops: [],
     },
     goblin_warlord: {
       gold: [60, 110],
       drops: [
+        { id: 'enemy_leather',             chance: 1.00, qty: [1, 1] }, // Guaranteed Raid Mats (outside Chest!)
+        { id: 'enemy_bone',                chance: 1.00, qty: [1, 1] },
+        { id: 'enemy_tooth',               chance: 1.00, qty: [1, 1] },
         { id: 'goblin_captain_greatsword', chance: 0.05, qty: [1, 1] },
         { id: 'goblin_blade',              chance: 0.05, qty: [1, 1] },
         { id: 'warlord_crest',             chance: 0.05, qty: [1, 1] },
@@ -254,8 +252,58 @@ const LOOT = (() => {
     withered_heart_treant: {
       gold: [120, 200],
       drops: [
-        { id: 'corrupted_heart',     chance: 0.03, qty: [1, 1] },
-        { id: 'treant_king_dewdrop', chance: 0.02, qty: [1, 1] },
+        { id: 'corrupted_wood',         chance: 1.00, qty: [1, 1] }, // Guaranteed >=1 Wood + >=1 Flower + >=1 Branch + >=1 Thorn (outside Chest!)
+        { id: 'corrupted_flower_petal', chance: 1.00, qty: [1, 1] },
+        { id: 'corrupted_branch',       chance: 1.00, qty: [1, 1] },
+        { id: 'corrupted_thorn',        chance: 1.00, qty: [1, 1] },
+        { id: 'corrupted_heart',        chance: 0.03, qty: [1, 1] },
+        { id: 'treant_king_dewdrop',    chance: 0.02, qty: [1, 1] },
+      ],
+    },
+    // Obsidian Volcanic Rift (黑曜火山裂谷, Lv.48-54)
+    fire_lizard: {
+      gold: [50, 82],
+      drops: [
+        { id: 'magma_scale',        chance: 0.55, qty: [1, 2] },
+        { id: 'fire_lizard_tongue', chance: 0.40, qty: [1, 1] },
+      ],
+    },
+    fire_elemental: {
+      gold: [58, 92],
+      drops: [
+        { id: 'flame_core',    chance: 0.45, qty: [1, 1] },
+        { id: 'magic_crystal', chance: 0.30, qty: [1, 2] },
+      ],
+    },
+    lava_hound: {
+      gold: [54, 88],
+      drops: [
+        { id: 'lava_fang',   chance: 0.50, qty: [1, 2] },
+        { id: 'magma_scale', chance: 0.35, qty: [1, 1] },
+      ],
+    },
+    lava_pup: {
+      gold: [8, 15],
+      drops: [
+        { id: 'lava_fang', chance: 0.15, qty: [1, 1] },
+      ],
+    },
+    flame_steed: {
+      gold: [140, 220],
+      drops: [
+        { id: 'flame_horseshoe', chance: 0.65, qty: [1, 1] },
+        { id: 'flame_core',      chance: 0.65, qty: [1, 2] },
+        { id: 'magma_scale',     chance: 0.80, qty: [2, 3] },
+      ],
+    },
+    lava_eel: {
+      gold: [350, 520],
+      drops: [
+        { id: 'lava_eel_heart', chance: 0.30, qty: [1, 1] },
+        { id: 'lava_eel_scale', chance: 1.00, qty: [2, 4] },
+        { id: 'lava_eel_liver', chance: 0.55, qty: [1, 2] },
+        { id: 'lava_eel_gill',  chance: 0.55, qty: [1, 2] },
+        { id: 'magma_scale',    chance: 1.00, qty: [3, 6] },
       ],
     },
   };
@@ -285,107 +333,107 @@ const LOOT = (() => {
     // Final Bosses only run dropForEnemy if they have an explicit direct boss drop table (e.g. goblin_warlord, withered_heart_treant)!
     if (enemy.isFinalBoss && !(enemy.bossId && TABLES[enemy.bossId])) return null;
     const table = getTable(enemy);
-    const recipients = (party && party.length) ? party : (killer ? [killer] : []);
+    const isRaidInst = !!enemy.inst;
+    let recipients;
+    if (isRaidInst && typeof activeHeroes === 'function') {
+      // Personal Loot for ALL heroes inside this Raid instance (no distance cutoff, no fighting over materials!)
+      recipients = activeHeroes().filter(o => o && o.inst === enemy.inst);
+      if (!recipients.length) recipients = (party && party.length) ? party : (killer ? [killer] : []);
+    } else {
+      recipients = (party && party.length) ? party : (killer ? [killer] : []);
+    }
     if (!table || !recipients.length) return null;
 
     const goldTotal = randInt(table.gold[0], table.gold[1]);
+    // Gold is always split evenly across all participating party members (both Raid & Overworld)!
     const goldEach = goldTotal > 0 ? Math.max(1, Math.round(goldTotal / recipients.length)) : 0;
     if (goldEach > 0) recipients.forEach(h => { h.inv.gold = (h.inv.gold || 0) + goldEach; });
 
     const dropped = [];
-    let floatIdx = 0;
-    // Detect if killer is in a formal Party (for round-robin & even-split loot sharing)
-    const grp = (killer && killer.group && killer.group.members && killer.group.members.length >= 2) ? killer.group : null;
-    if (grp) {
-      if (!(grp.lootReceived instanceof Set)) grp.lootReceived = new Set();
-      if (typeof grp.lootCursor !== 'number') grp.lootCursor = 0;
-    }
-
-    // Helper: pick next party member in join order who hasn't received loot yet this round;
-    // once ALL eligible members have received loot, reset the round and continue seamlessly!
-    const pickNextRecipient = pool => {
-      if (!grp || pool.length <= 1) return pool[0];
-      let unserved = pool.filter(h => !grp.lootReceived.has(h.key));
-      if (!unserved.length) {
-        // Everyone in the party has received loot this round -> reset and continue count!
-        grp.lootReceived.clear();
-        unserved = pool.slice();
+    // Helper to award qty of item d.id directly to a single receiver's hero.inv (weapons, armors, accessories & materials!)
+    const giveItemTo = (receiver, itemId, qty) => {
+      if (itemId === 'extra_raid_1' || itemId === 'extra_raid_2') {
+        const mult = itemId === 'extra_raid_2' ? 2 : 1;
+        receiver.extraRaids = (receiver.extraRaids || 0) + qty * mult;
+        return;
       }
-      // Prefer starting from the member at/after lootCursor (or killer first if fresh round)
-      const n = pool.length;
-      let chosen = unserved[0];
-      for (let off = 0; off < n; off++) {
-        const cand = pool[(grp.lootCursor + off) % n];
-        if (!grp.lootReceived.has(cand.key)) {
-          chosen = cand;
-          grp.lootCursor = (grp.lootCursor + off + 1) % n;
-          break;
-        }
+      const isAccDrop = typeof CRAFTING !== 'undefined' && CRAFTING.ACCESSORY_ITEMS && !!CRAFTING.ACCESSORY_ITEMS[itemId];
+      receiver.inv[itemId] = (receiver.inv[itemId] || 0) + qty;
+      if (isAccDrop) {
+        if (!receiver.gear) receiver.gear = { weapon: null, grip: '1h', head: null, body: null, legs: null, accessory: null, potion: null };
+        if (!receiver.gear.accessory) receiver.gear.accessory = itemId;
       }
-      grp.lootReceived.add(chosen.key);
-      return chosen;
+      if (typeof CRAFTING !== 'undefined' && CRAFTING.processAutoGear && (CRAFTING.WEAPON_ITEMS[itemId] || CRAFTING.ARMOR_ITEMS[itemId])) {
+        CRAFTING.processAutoGear(receiver);
+      }
     };
 
-    // Raid Enemy Material Drops: ALL dungeon enemies (not just Clear Chests!) drop matching Raid Materials!
+    // Raid Enemy Material Drops: EVERY Raid guarantees >=1 of each signature Raid Material (outside Clear Chests!)
     const instId = enemy.inst && enemy.inst.d ? enemy.inst.d.id : null;
     const isRaidMob = !!(instId && !enemy.isPillar && !enemy.isTreantRoot && !enemy.mineCrystalNode);
     const raidExtraDrops = [];
     if (isRaidMob) {
       if (instId === 'goblin_town' && !enemy.isFinalBoss &&
           (String(enemy.enemyId || enemy.id || enemy.type || '').toLowerCase().includes('goblin') || enemy.category === 'goblin')) {
-        // Goblin Town: every Goblin guarantees >=1 Reinforced Leather / Elite Goblin Bone / Elite Goblin Fang
         raidExtraDrops.push({ id: ['enemy_leather', 'enemy_bone', 'enemy_tooth'][Math.floor(Math.random() * 3)], chance: 1.0, qty: [1, 1] });
       } else if (instId === 'swamp_ruins') {
-        raidExtraDrops.push({ id: ['slime_gel', 'bone', 'fine_bone'][Math.floor(Math.random() * 3)], chance: enemy.isFinalBoss ? 1.0 : 0.45, qty: enemy.isFinalBoss ? [2, 3] : [1, 2] });
+        if (enemy.bossKind === 'slime_king') {
+          raidExtraDrops.push({ id: 'slime_gel', chance: 1.0, qty: [2, 3] }); // Slime King: NO fine_bone!
+        } else if (enemy.bossKind === 'skeleton_king') {
+          raidExtraDrops.push({ id: 'bone', chance: 1.0, qty: [2, 3] }, { id: 'fine_bone', chance: 1.0, qty: [1, 2] });
+        } else {
+          raidExtraDrops.push({ id: ['slime_gel', 'bone', 'fine_bone'][Math.floor(Math.random() * 3)], chance: 0.55, qty: [1, 2] });
+        }
       } else if (instId === 'mine_cavern') {
-        raidExtraDrops.push({ id: ['mithril_ore', 'crystal_core', 'scorpion_shell'][Math.floor(Math.random() * 3)], chance: enemy.isFinalBoss ? 1.0 : 0.55, qty: enemy.isFinalBoss ? [2, 3] : [1, 2] });
+        if (enemy.bossId === 'mine_boss_1') {
+          raidExtraDrops.push({ id: 'mithril_ore', chance: 1.0, qty: [3, 4] }, { id: 'crystal_core', chance: 1.0, qty: [1, 1] });
+        } else if (enemy.bossId === 'mine_boss_2') {
+          raidExtraDrops.push({ id: 'mithril_ore', chance: 1.0, qty: [3, 4] }, { id: 'scorpion_shell', chance: 1.0, qty: [1, 1] });
+        } else if (enemy.bossId === 'mine_boss_3') {
+          raidExtraDrops.push({ id: 'mithril_ore', chance: 1.0, qty: [3, 4] }, { id: 'golem_core', chance: 1.0, qty: [1, 1] });
+        } else {
+          raidExtraDrops.push({ id: 'mithril_ore', chance: 1.0, qty: [1, 1] });
+          raidExtraDrops.push({ id: ['mithril_ore', 'crystal_core', 'scorpion_shell'][Math.floor(Math.random() * 3)], chance: 0.55, qty: [1, 2] });
+        }
       } else if (instId === 'treant_sanctum') {
+        // 3 Corrupted Treants COMBINED: 100% 1-2 Corrupted Wood + 50% 1 Corrupted Branch (triggered when last Treant falls)
+        if (enemy.enemyId === 'corrupted_treant' && enemy.inst && !enemy.inst._treantPackLooted) {
+          const otherTreantsAlive = (enemy.inst.enemies || []).some(o => o !== enemy && !o.dead && o.enemyId === 'corrupted_treant');
+          if (!otherTreantsAlive) {
+            enemy.inst._treantPackLooted = true;
+            raidExtraDrops.push({ id: 'corrupted_wood', chance: 1.0, qty: [1, 2] });
+            raidExtraDrops.push({ id: 'corrupted_branch', chance: 0.50, qty: [1, 1] });
+          }
+        }
+        // All Corrupted Flower Sprites COMBINED: 100% 1-2 Corrupted Flower + 50% 1 Corrupted Thorn (triggered when last Sprite falls)
+        if (enemy.enemyId === 'corrupted_flower_sprite' && enemy.inst && !enemy.inst._flowerPackLooted) {
+          const otherSpritesAlive = (enemy.inst.enemies || []).some(o => o !== enemy && !o.dead && o.enemyId === 'corrupted_flower_sprite');
+          if (!otherSpritesAlive) {
+            enemy.inst._flowerPackLooted = true;
+            raidExtraDrops.push({ id: 'corrupted_flower_petal', chance: 1.0, qty: [1, 2] });
+            raidExtraDrops.push({ id: 'corrupted_thorn', chance: 0.50, qty: [1, 1] });
+          }
+        }
         raidExtraDrops.push({ id: ['treant_sap', 'flower_nectar', 'magic_crystal'][Math.floor(Math.random() * 3)], chance: (enemy.isFinalBoss || enemy.treantElite) ? 1.0 : 0.65, qty: enemy.isFinalBoss ? [2, 4] : [1, 2] });
       }
     }
     const dropsList = raidExtraDrops.length ? [...table.drops, ...raidExtraDrops] : table.drops;
 
-    for (const d of dropsList) {
-      if (d.forestOnly && !enemy.forestGoblin) continue; // Goblin Forest map exclusive!
-      if (Math.random() > d.chance) continue;
-      // Quest-only item: ONLY drops if at least one recipient has accepted the matching quest!
-      let pool = recipients;
-      if (d.questId) {
-        pool = recipients.filter(h => Array.isArray(h.quests) && h.quests.includes(d.questId));
-        if (!pool.length) continue;
-      }
-      const qty = randInt(d.qty[0], d.qty[1]);
-      const meta = typeof MATERIALS !== 'undefined' ? MATERIALS.get(d.id) : null;
-      const label = meta ? (meta.en || meta.zh || d.id) : d.id.toUpperCase();
-
-      // Distribute each unit 1-by-1 so e.g. 2 slime_gel in a 2-player party -> 1 each,
-      // and in a 6-player party if #1 already received loot -> auto-routes to #2..#6 continuously!
-      const isArmorDrop = typeof CRAFTING !== 'undefined' && CRAFTING.ARMOR_ITEMS && !!CRAFTING.ARMOR_ITEMS[d.id];
-      const isAccDrop   = typeof CRAFTING !== 'undefined' && CRAFTING.ACCESSORY_ITEMS && !!CRAFTING.ACCESSORY_ITEMS[d.id];
-      const perHero = new Map();
-      for (let u = 0; u < qty; u++) {
-        const receiver = grp ? pickNextRecipient(pool) : pool[Math.floor(Math.random() * pool.length)];
-        if (isArmorDrop || isAccDrop) {
-          if (!Array.isArray(receiver.crafted)) receiver.crafted = [];
-          if (!receiver.crafted.includes(d.id)) receiver.crafted.push(d.id);
-          if (isAccDrop) {
-            if (!receiver.gear) receiver.gear = { weapon: null, grip: '1h', head: null, body: null, legs: null, accessory: null, potion: null };
-            if (!receiver.gear.accessory) receiver.gear.accessory = d.id;
-          }
-        } else {
-          receiver.inv[d.id] = (receiver.inv[d.id] || 0) + 1;
-        }
-        perHero.set(receiver, (perHero.get(receiver) || 0) + 1);
-      }
-
-      for (const [receiver, got] of perHero.entries()) {
-        dropped.push({ id: d.id, qty: got, to: receiver.name, meta });
-        if (floatIdx < 4) {
-          floater(receiver.x, receiver.y - 22 - (floatIdx % 2) * 8, '+' + got + ' ' + label, meta?.col || PAL.parch2);
-          floatIdx++;
-        }
-        if (typeof CRAFTING !== 'undefined' && CRAFTING.processAutoGear && (CRAFTING.WEAPON_ITEMS[d.id] || CRAFTING.ARMOR_ITEMS[d.id])) {
-          CRAFTING.processAutoGear(receiver);
+    // PERSONAL LOOT (Both Raid & Overworld): every participating player rolls EVERY material/item drop independently!
+    for (const receiver of recipients) {
+      let heroFloats = 0;
+      for (const d of dropsList) {
+        if (d.forestOnly && !enemy.forestGoblin) continue;
+        if (d.questId && !(Array.isArray(receiver.quests) && receiver.quests.includes(d.questId))) continue;
+        if (Math.random() > d.chance) continue;
+        const qty = randInt(d.qty[0], d.qty[1]);
+        const meta = typeof MATERIALS !== 'undefined' ? MATERIALS.get(d.id) : null;
+        const label = meta ? (meta.en || meta.zh || d.id) : d.id.toUpperCase();
+        giveItemTo(receiver, d.id, qty);
+        dropped.push({ id: d.id, qty, to: receiver.name, meta });
+        if (heroFloats < 3) {
+          floater(receiver.x, receiver.y - 22 - (heroFloats % 2) * 8, '+' + qty + ' ' + label, meta?.col || PAL.parch2);
+          heroFloats++;
         }
       }
     }

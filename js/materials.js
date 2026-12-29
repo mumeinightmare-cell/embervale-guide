@@ -82,6 +82,27 @@ const MATERIALS = (() => {
     amethyst_conductor_staff: { zh: '紫晶雷核法杖', en: 'AMETHYST CONDUCTOR STAFF', category: 'weapon',    col: '#c084fc', icon: 'assets/weapons/staff/staff_amethyst_conductor.png' },
     thunder_core_necklace:    { zh: '雷核之心項鍊', en: 'THUNDER CORE NECKLACE',    category: 'accessory', col: '#6eeaff', icon: 'assets/materials/thunder_core_necklace.png' },
     purifying_stone:          { zh: '淨化石',       en: 'PURIFYING STONE',          category: 'raid',      col: '#88f3ff', icon: 'assets/materials/purifying_stone.png' },
+    // Obsidian Volcanic Rift (Lv.48-54) Materials, Consumables & Gear
+    fire_lizard_tongue:       { zh: '火蜥蜴舌頭',   en: 'FIRE LIZARD TONGUE',       category: 'alchemy',   col: '#f97316', icon: 'assets/materials/fire_lizard_tongue.png' },
+    magma_scale:              { zh: '熔岩鱗片',     en: 'MAGMA SCALE',              category: 'monster',   col: '#ea580c', icon: 'assets/materials/magma_scale.png' },
+    flame_core:               { zh: '元素火核',     en: 'FLAME CORE',               category: 'monster',   col: '#facc15', icon: 'assets/materials/flame_core.png' },
+    lava_fang:                { zh: '熔岩犬牙',     en: 'LAVA FANG',                category: 'monster',   col: '#ef4444', icon: 'assets/materials/lava_fang.png' },
+    flame_horseshoe:          { zh: '烈焰馬蹄鐵',   en: 'FLAME HORSESHOE',          category: 'monster',   col: '#fb923c', icon: 'assets/materials/flame_horseshoe.png' },
+    lava_eel_heart:           { zh: '熔岩鰻心臟',   en: 'LAVA EEL HEART',           category: 'boss',      col: '#dc2626', icon: 'assets/materials/lava_eel_heart.png' },
+    lava_eel_scale:           { zh: '熔岩鰻鱗片',   en: 'LAVA EEL SCALE',           category: 'boss',      col: '#f97316', icon: 'assets/materials/lava_eel_scale.png' },
+    lava_eel_liver:           { zh: '熔岩鰻肝',     en: 'LAVA EEL LIVER',           category: 'boss',      col: '#b91c1c', icon: 'assets/materials/lava_eel_liver.png' },
+    lava_eel_gill:            { zh: '熔岩鰻鰓',     en: 'LAVA EEL GILL',            category: 'boss',      col: '#fb7185', icon: 'assets/materials/lava_eel_gill.png' },
+    cooling_tonic:            { zh: '清涼秘藥',     en: 'COOLING TONIC',            category: 'potion',    col: '#38bdf8', icon: 'assets/materials/cooling_tonic.png' },
+    lava_eel_bait:            { zh: '熔岩鰻誘餌',   en: 'LAVA EEL BAIT',            category: 'boss',      col: '#f97316', icon: 'assets/materials/lava_eel_bait.png' },
+    lava_fang_sword:          { zh: '熔岩犬牙劍',   en: 'LAVA FANG SWORD',          category: 'weapon',    col: '#f97316', icon: 'assets/weapons/1h/1h_lava_fang.png' },
+    obsidian_flame_2h:        { zh: '烈焰黑曜大劍', en: 'OBSIDIAN FLAME GREATSWORD',category: 'weapon',    col: '#ef4444', icon: 'assets/weapons/2h/2h_obsidian_flame.png' },
+    flame_core_bow:           { zh: '火核長弓',     en: 'FLAME CORE LONGBOW',       category: 'weapon',    col: '#facc15', icon: 'assets/weapons/bow/bow_flame_core.png' },
+    blazing_holy_staff:       { zh: '熾焰聖杖',     en: 'BLAZING HOLY STAFF',       category: 'weapon',    col: '#fde047', icon: 'assets/weapons/staff/staff_blazing_holy.png' },
+    magma_scale_shield:       { zh: '熔岩鱗盾',     en: 'MAGMA SCALE SHIELD',       category: 'weapon',    col: '#ea580c', icon: 'assets/weapons/shield/shield_magma_scale.png' },
+    magma_helm:               { zh: '熔岩鱗甲頭盔', en: 'MAGMA SCALE HELM',         category: 'armor',     col: '#ea580c', icon: 'assets/armors/head/head_magma_scale.png' },
+    magma_body:               { zh: '熔岩鱗甲胸甲', en: 'MAGMA SCALE CHEST',        category: 'armor',     col: '#ea580c', icon: 'assets/armors/body/body_magma_scale.png' },
+    magma_legs:               { zh: '熔岩鱗甲護腿', en: 'MAGMA SCALE LEGS',         category: 'armor',     col: '#ea580c', icon: 'assets/armors/legs/legs_magma_scale.png' },
+    flamebringer_charm:       { zh: '烈焰使者護符', en: 'FLAMEBRINGER CHARM',       category: 'accessory', col: '#f97316', icon: 'assets/accessories/flamebringer_charm.png' },
   };
 
   function get(id) { return LIST[id] || null; }

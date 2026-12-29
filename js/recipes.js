@@ -303,6 +303,47 @@ const CRAFT_RECIPES = {
   warlord_fang_daggers: { nameZh: '酋長之牙雙匕首', nameEn: 'WARLORD FANG DAGGERS',    aliases: ['酋長之牙雙匕首', '酋長雙匕首', '酋長匕首'], kind: 'weapon', icon: 'assets/weapons/1h/1h_warlord_fang_daggers.png', cost: { goblin_blade: 2, enemy_tooth: 6, enemy_leather: 4, iron: 4, gold: 3500 } },
   warlord_fang_2h:      { nameZh: '酋長之牙雙手劍', nameEn: 'WARLORD FANG GREATSWORD', aliases: ['酋長之牙雙手劍', '酋長雙手劍'], kind: 'weapon', icon: 'assets/weapons/2h/2h_warlord_fang.png', cost: { goblin_blade: 4, enemy_bone: 8, warlord_crest: 1, mithril_ore: 6, gold: 5000 } },
 
+  // ---- Obsidian Volcanic Rift (Lv.48-54) Consumables, Magma Scale Set (T2), 5 Weapons & Flamebringer Charm ----
+  cooling_tonic: {
+    nameZh: '清涼秘藥', nameEn: 'COOLING TONIC',
+    aliases: ['清涼秘藥', '清涼藥水', 'cooling tonic', 'cooling_tonic', 'tonic'],
+    kind: 'item', icon: 'assets/materials/cooling_tonic.png',
+    cost: { fire_lizard_tongue: 15, fish: 15, worm_meat: 15, treant_sap: 15, flower_nectar: 15, gold: 2000 },
+  },
+  lava_eel_bait: {
+    nameZh: '熔岩鰻誘餌', nameEn: 'LAVA EEL BAIT',
+    aliases: ['熔岩鰻誘餌', '誘餌', 'lava eel bait', 'lava_eel_bait', 'bait'],
+    kind: 'item', icon: 'assets/materials/lava_eel_bait.png',
+    cost: { fire_lizard_tongue: 10, flame_core: 8, fish: 20, mithril_ore: 10, gold: 8000 },
+  },
+  magma_helm: {
+    nameZh: '熔岩鱗甲頭盔', nameEn: 'MAGMA SCALE HELM',
+    aliases: ['熔岩鱗甲頭盔', '熔岩頭盔', 'magma helm', 'magma scale helm'],
+    kind: 'armor', slot: 'head', set: 'magma_scale', tier: 7, gearTier: 'T2', reqLvl: 50, icon: 'assets/armors/head/head_magma_scale.png',
+    bonus: { hp: 120, def: 68 },
+    cost: { magma_scale: 20, flame_core: 5, flame_horseshoe: 1, gold: 22000 },
+  },
+  magma_body: {
+    nameZh: '熔岩鱗甲胸甲', nameEn: 'MAGMA SCALE CHEST',
+    aliases: ['熔岩鱗甲胸甲', '熔岩胸甲', 'magma body', 'magma chest', 'magma scale chest'],
+    kind: 'armor', slot: 'body', set: 'magma_scale', tier: 7, gearTier: 'T2', reqLvl: 50, icon: 'assets/armors/body/body_magma_scale.png',
+    bonus: { hp: 185, def: 92 },
+    cost: { magma_scale: 35, flame_core: 15, lava_eel_heart: 1, lava_fang: 10, gold: 32000 },
+  },
+  magma_legs: {
+    nameZh: '熔岩鱗甲護腿', nameEn: 'MAGMA SCALE LEGS',
+    aliases: ['熔岩鱗甲護腿', '熔岩護腿', 'magma legs', 'magma scale legs'],
+    kind: 'armor', slot: 'legs', set: 'magma_scale', tier: 7, gearTier: 'T2', reqLvl: 50, icon: 'assets/armors/legs/legs_magma_scale.png',
+    bonus: { hp: 145, def: 76 },
+    cost: { magma_scale: 27, flame_core: 10, flame_horseshoe: 2, gold: 26000 },
+  },
+  lava_fang_sword:    { nameZh: '熔岩犬牙劍',   nameEn: 'LAVA FANG SWORD',           aliases: ['熔岩犬牙劍', '犬牙劍', 'lava fang sword'],        kind: 'weapon', gearTier: 'T2', icon: 'assets/weapons/1h/1h_lava_fang.png',     cost: { lava_fang: 14, flame_core: 6, mithril_ingot: 4, gold: 28000 } },
+  obsidian_flame_2h:  { nameZh: '烈焰黑曜大劍', nameEn: 'OBSIDIAN FLAME GREATSWORD', aliases: ['烈焰黑曜大劍', '黑曜大劍', 'obsidian flame 2h'],  kind: 'weapon', gearTier: 'T4', icon: 'assets/weapons/2h/2h_obsidian_flame.png', cost: { magma_scale: 16, scorpion_shell: 8, flame_core: 8, goblin_blade: 2, gold: 38000 } },
+  flame_core_bow:     { nameZh: '火核長弓',     nameEn: 'FLAME CORE LONGBOW',        aliases: ['火核長弓', '火核弓', 'flame core bow'],           kind: 'weapon', gearTier: 'T2', icon: 'assets/weapons/bow/bow_flame_core.png',        cost: { flame_core: 10, lava_fang: 10, spider_silk: 16, corrupted_wood: 8, gold: 30000 } },
+  blazing_holy_staff: { nameZh: '熾焰聖杖',     nameEn: 'BLAZING HOLY STAFF',        aliases: ['熾焰聖杖', '熾焰杖', 'blazing holy staff'],       kind: 'weapon', gearTier: 'T2', icon: 'assets/weapons/staff/staff_blazing_holy.png',    cost: { flame_core: 12, flame_horseshoe: 4, magic_crystal: 16, gold: 35000 } },
+  magma_scale_shield: { nameZh: '熔岩鱗盾',     nameEn: 'MAGMA SCALE SHIELD',        aliases: ['熔岩鱗盾', '熔岩盾', 'magma scale shield'],       kind: 'weapon', gearTier: 'T2', icon: 'assets/weapons/shield/shield_magma_scale.png',    cost: { lava_fang: 6, magma_scale: 16, flame_horseshoe: 3, iron: 12, mithril_ingot: 4, gold: 30000 } },
+  flamebringer_charm: { nameZh: '烈焰使者護符', nameEn: 'FLAMEBRINGER CHARM',        aliases: ['烈焰使者護符', '烈焰護符', 'flamebringer charm'], kind: 'accessory', gearTier: 'T4', icon: 'assets/accessories/flamebringer_charm.png',    cost: { flame_horseshoe: 8, lava_eel_heart: 2, warlord_crest: 2, gold: 25000 } },
+
   // ---- Accessories & Reserved Materials (飾品／預留素材) ----
   // [RESERVED] golem_core (石魔像核心) — 已預留於合成表單，待決定專屬合成配方！
   // [RESERVED] crystal_core (水晶核心) — 除水晶套裝外，其餘用途待定！

@@ -219,6 +219,12 @@ const CRAFTING = (() => {
     warlord_fang_sword:     { nameZh: '酋長之牙短劍',   nameEn: 'WARLORD FANG SWORD',          aliases: ['酋長之牙短劍', '酋長短劍'],     baseType: 'sword',   stat: 'str', reqLvl: 40, base: 43, mult: 1.42, spd: 0.85, range: 14, def: 0, free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_warlord_fang.png', berserkEffect: true },
     warlord_fang_daggers:   { nameZh: '酋長之牙雙匕首', nameEn: 'WARLORD FANG DAGGERS',        aliases: ['酋長之牙雙匕首', '酋長雙匕首', '酋長匕首'], baseType: 'sword', stat: 'dex', reqLvl: 40, base: 36, mult: 1.30, spd: 0.81, range: 13, def: 0, free: false, dualOk: false, twoHandOk: false, alwaysDoubleHit: true, icon: 'assets/weapons/1h/1h_warlord_fang_daggers.png', berserkEffect: true },
     warlord_fang_2h:        { nameZh: '酋長之牙雙手劍', nameEn: 'WARLORD FANG GREATSWORD',     aliases: ['酋長之牙雙手劍', '酋長雙手劍'], baseType: 'twohand', stat: 'str', reqLvl: 42, base: 64, mult: 2.00, spd: 1.46, range: 25, def: 0, free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_warlord_fang.png', berserkEffect: true },
+    // ---- Obsidian Volcanic Rift (Lv.50-52) Weapons ----
+    lava_fang_sword:    { nameZh: '熔岩犬牙劍',   nameEn: 'LAVA FANG SWORD',           aliases: ['熔岩犬牙劍', '犬牙劍', 'lava fang sword'],        baseType: 'sword',   stat: 'str', reqLvl: 50, gearTier: 'T2', base: 57, mult: 1.52, spd: 0.88, range: 14, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_lava_fang.png',     bleedOnHit: { chance: 0.25, dur: 3.0, maxHpPct: 0.015 } },
+    obsidian_flame_2h:  { nameZh: '烈焰黑曜大劍', nameEn: 'OBSIDIAN FLAME GREATSWORD', aliases: ['烈焰黑曜大劍', '黑曜大劍', 'obsidian flame 2h'],  baseType: 'twohand', stat: 'str', reqLvl: 52, gearTier: 'T4', base: 78, mult: 2.25, spd: 1.55, range: 19, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_obsidian_flame.png', burnOnHit: { chance: 0.35, dur: 3.0, flatDps: 120 }, bonusVsBurn: 0.12 },
+    flame_core_bow:     { nameZh: '火核長弓',     nameEn: 'FLAME CORE LONGBOW',        aliases: ['火核長弓', '火核弓', 'flame core bow'],           baseType: 'bow',     stat: 'dex', reqLvl: 50, gearTier: 'T2', base: 59, mult: 1.50, spd: 0.92, range: 85, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_flame_core.png',        fireSplashOnHit: { chance: 0.25, r: 20, pct: 0.40 } },
+    blazing_holy_staff: { nameZh: '熾焰聖杖',     nameEn: 'BLAZING HOLY STAFF',        aliases: ['熾焰聖杖', '熾焰杖', 'blazing holy staff'],       baseType: 'staff',   stat: 'fth', reqLvl: 52, gearTier: 'T2', base: 45, mult: 1.20, spd: 1.30, range: 45, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_blazing_holy.png',    blazingHolyEffect: true },
+    magma_scale_shield: { nameZh: '熔岩鱗盾',     nameEn: 'MAGMA SCALE SHIELD',        aliases: ['熔岩鱗盾', '熔岩盾', 'magma scale shield'],       baseType: 'sword',   stat: 'str', reqLvl: 50, gearTier: 'T2', base: 44, mult: 1.15, spd: 1.02, range: 12, def: 0.25, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_magma_scale.png', blockFireReflect: 80 },
   };
 
   // ---------- Accessories (飾品 — 無等級、無品質分類) ----------
@@ -262,6 +268,14 @@ const CRAFTING = (() => {
       lowHpShieldPct: 0.05,   // Below 50% HP: grant 5% Max HP shield
       lowHpShieldCd: 60.0,    // 60s cooldown
       dropLocation: '腐化森林副本「枯灰之心樹王」擊殺直接掉落 — 2% 稀有掉落',
+    },
+    flamebringer_charm: {
+      nameZh: '烈焰使者護符', nameEn: 'FLAMEBRINGER CHARM',
+      aliases: ['烈焰使者護符', '烈焰護符', 'flamebringer charm', 'flamebringer_charm'],
+      slot: 'accessory', icon: 'assets/accessories/flamebringer_charm.png',
+      fireTerrainImmune: true,
+      scorchMarkOnHit: true,
+      dropLocation: '火山裂谷合成（烈焰馬蹄鐵×8 + 熔岩鰻心臟×2 + 酋長徽章×2 + 25,000G）',
     },
   };
 
@@ -355,6 +369,7 @@ const CRAFTING = (() => {
     goblin:           { reqPieces: 2, mainStatMult: 1.15, hitDashPx: 5, name: 'GOBLIN 2PC (MAIN STAT x1.15 & 5PX DASH ON HIT)' },
     goblin_captain:   { reqPieces: 3, flatDef: 100, teamAuraAtkDef: 0.05, name: 'CAPTAIN 3PC (+100 DEF & TEAM +5%)' },
     corrupted_treant: { reqPieces: 2, saplingAuraSet: true, name: 'CORRUPTED TREANT 2PC (SAPLING SUMMON +3% ATK/DEF 15PX AURA)' },
+    magma_scale:      { reqPieces: 2, burnRes: 0.40, magmaPrimeHits: 5, name: 'MAGMA SCALE 2PC (-40% BURN DMG & 5TH HIT PRIMES 3S BURN+6S WOUND)' },
   };
 
   // ---------- Crafting Recipes (loaded from dedicated js/recipes.js) ----------
