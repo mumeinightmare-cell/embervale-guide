@@ -108,6 +108,9 @@
     <span class="pill"><span class="dot" id="liveDot"></span><span id="onlineTxt">Connecting...</span></span>
   </div>
   <div class="nav-links">
+    <select id="channelSelect" class="btn" onchange="switchChannel(this.value)" title="選擇直播台 / Select Streamer">
+      <option value="main">📺 main</option>
+    </select>
     <a class="btn" href="index.html">📖 中文攻略圖鑑</a>
     <a class="btn" href="en.html">📖 English Guide</a>
     <button class="btn btn-primary" onclick="fetchSnapshot(true)">🔄 Refresh</button>
@@ -147,9 +150,42 @@
 const SUPABASE_URL = 'https://fdkwzsplpjytbyzhihqt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_xW_YXMmVMo6sRW-WL6lNjg_vJayq3LW';
 
+const _urlQs = new URLSearchParams(location.search);
+let currentChannel = (_urlQs.get('channel') || localStorage.getItem('embervale_panel_channel') || 'main').trim().toLowerCase() || 'main';
 let SNAP = { online: 0, total: 0, heroes: [], raids: [], events: [], updatedAt: 0 };
-let selectedKey = localStorage.getItem('embervale_panel_hero') || '';
+let selectedKey = localStorage.getItem('embervale_panel_hero_' + currentChannel) || localStorage.getItem('embervale_panel_hero') || '';
 let currentTab = 'hero';
+
+function switchChannel(ch) {
+  currentChannel = (ch || 'main').trim().toLowerCase();
+  localStorage.setItem('embervale_panel_channel', currentChannel);
+  selectedKey = localStorage.getItem('embervale_panel_hero_' + currentChannel) || '';
+  const u = new URL(location.href);
+  u.searchParams.set('channel', currentChannel);
+  history.replaceState(null, '', u.toString());
+  fetchSnapshot(true);
+}
+
+async function fetchChannels() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/live_snapshot?select=channel_id,updated_at,payload->streamerName`, {
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+    });
+    if (!res.ok) return;
+    const rows = await res.json();
+    const sel = document.getElementById('channelSelect');
+    if (!sel || !Array.isArray(rows) || !rows.length) return;
+    const opts = rows.map(r => {
+      const id = r.channel_id || 'main';
+      const label = (r.streamerName && r.streamerName !== id) ? `${r.streamerName} (${id})` : id;
+      return `<option value="${esc(id)}" ${id === currentChannel ? 'selected' : ''}>📺 ${esc(label)}</option>`;
+    });
+    if (!rows.some(r => r.channel_id === currentChannel)) {
+      opts.unshift(`<option value="${esc(currentChannel)}" selected>📺 ${esc(currentChannel)}</option>`);
+    }
+    sel.innerHTML = opts.join('');
+  } catch (_) {}
+}
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
@@ -203,6 +239,7 @@ function switchTab(t) {
 
 function pickHero(key) {
   selectedKey = key;
+  localStorage.setItem('embervale_panel_hero_' + currentChannel, key);
   localStorage.setItem('embervale_panel_hero', key);
   const h = SNAP.heroes.find(x => x.key === key);
   if (h) document.getElementById('searchInput').value = h.name;
@@ -609,7 +646,7 @@ function renderAll() {
 
 async function fetchSnapshot(manual = false) {
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/live_snapshot?channel_id=eq.main&select=updated_at,payload`, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/live_snapshot?channel_id=eq.${encodeURIComponent(currentChannel)}&select=updated_at,payload`, {
       headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -619,6 +656,9 @@ async function fetchSnapshot(manual = false) {
       if (!SNAP.updatedAt && rows[0].updated_at) SNAP.updatedAt = Math.floor(new Date(rows[0].updated_at).getTime() / 1000);
       document.getElementById('liveDot').style.background = '#4ade80';
       renderAll();
+    } else {
+      SNAP = { online: 0, total: 0, heroes: [], raids: [], events: [], updatedAt: 0 };
+      renderAll();
     }
   } catch (err) {
     document.getElementById('liveDot').style.background = '#f87171';
@@ -626,6 +666,7 @@ async function fetchSnapshot(manual = false) {
   }
 }
 
+fetchChannels();
 fetchSnapshot(false);
 setInterval(() => fetchSnapshot(false), 20000);
 </script>
