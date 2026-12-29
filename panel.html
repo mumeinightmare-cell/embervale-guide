@@ -347,14 +347,25 @@ function renderHeroTab() {
     </div>`;
   }).join('');
 
+  // Compute real live combat stats from CRAFTING if snapshot doesn't have combat yet (so Shield DR% is ALWAYS accurate!)
+  let fallbackDr = 0, fallbackDef = 0, fallbackSkillDmg = 0;
+  try {
+    if (typeof CRAFTING !== 'undefined') {
+      const wp = CRAFTING.getWeaponProfile ? CRAFTING.getWeaponProfile(h) : null;
+      const gb = CRAFTING.gearBonus ? CRAFTING.gearBonus(h) : {};
+      fallbackDr = Math.round(((wp ? (wp.defDr || wp.def || 0) : 0) + (gb.dr || 0)) * 100);
+      fallbackDef = Math.round((gb.def || 0) + (h.stats.str || 5) * 0.4);
+      fallbackSkillDmg = Math.round((gb.skillDmgBonus || 0) * 100);
+    }
+  } catch (_) {}
   const c = h.combat || {};
   const estAtk = c.atk != null ? c.atk : Math.round((h.stats.str + h.stats.dex + h.stats.mag) * 1.1);
-  const estDef = c.def != null ? c.def : Math.round(h.stats.str * 0.4);
-  const drPct = c.drPct != null ? c.drPct : 0;
+  const estDef = c.def != null ? c.def : fallbackDef;
+  const drPct = (c.drPct != null && c.drPct > 0) ? c.drPct : fallbackDr;
   const critPct = c.critPct != null ? c.critPct : Math.min(80, Math.round((5 + (h.stats.dex || 5) * 0.45) * 10) / 10);
   const dodgePct = c.dodgePct != null ? c.dodgePct : Math.min(75, Math.round(((h.stats.dex || 5) * 0.35) * 10) / 10);
   const atkSpd = c.atkSpd != null ? c.atkSpd : 1.1;
-  const skillDmgPct = c.skillDmgPct != null ? c.skillDmgPct : 0;
+  const skillDmgPct = c.skillDmgPct != null ? c.skillDmgPct : fallbackSkillDmg;
   const cdrPct = c.cdrPct != null ? c.cdrPct : Math.min(40, Math.round((h.stats.mag || 5) * 0.35));
 
   const fullStatsHtml = `
