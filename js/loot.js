@@ -306,6 +306,17 @@ const LOOT = (() => {
         { id: 'magma_scale',    chance: 1.00, qty: [3, 6] },
       ],
     },
+    // Volcano Raid (Infernal Caldera, Lv.55) Final Boss Direct Drops (separate from Clear Chest!)
+    infernal_seraph: {
+      gold: [450, 700],
+      drops: [
+        { id: 'infernal_ash',    chance: 1.00,  qty: [2, 2] }, // Guaranteed x2 per player
+        { id: 'seraph_feather',  chance: 0.10,  qty: [1, 1] }, // 10%
+        { id: 'purifying_ember', chance: 0.05,  qty: [1, 1] }, // 5%
+        { id: 'infernal_bow',    chance: 0.025, qty: [1, 1] }, // 2.5% Boss-only (NOT in loot chest!)
+        { id: 'lost_necklace',   chance: 0.005, qty: [1, 1], maxOwned: 1 }, // 0.5%, strict max 1 per player!
+      ],
+    },
   };
 
   function randInt(min, max) {
@@ -425,6 +436,10 @@ const LOOT = (() => {
       for (const d of dropsList) {
         if (d.forestOnly && !enemy.forestGoblin) continue;
         if (d.questId && !(Array.isArray(receiver.quests) && receiver.quests.includes(d.questId))) continue;
+        // Strict unique-item cap (e.g. lost_necklace: player can NEVER own more than 1!)
+        const metaCheck = typeof MATERIALS !== 'undefined' ? MATERIALS.get(d.id) : null;
+        const capOwned = d.maxOwned || (metaCheck && metaCheck.maxOwned) || 0;
+        if (capOwned > 0 && ((receiver.inv[d.id] || 0) >= capOwned || (receiver.gear && receiver.gear.accessory === d.id))) continue;
         if (Math.random() > d.chance) continue;
         const qty = randInt(d.qty[0], d.qty[1]);
         const meta = typeof MATERIALS !== 'undefined' ? MATERIALS.get(d.id) : null;

@@ -225,6 +225,7 @@ const CRAFTING = (() => {
     flame_core_bow:     { nameZh: '火核長弓',     nameEn: 'FLAME CORE LONGBOW',        aliases: ['火核長弓', '火核弓', 'flame core bow'],           baseType: 'bow',     stat: 'dex', reqLvl: 50, gearTier: 'T2', base: 59, mult: 1.50, spd: 0.92, range: 85, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_flame_core.png',        fireSplashOnHit: { chance: 0.25, r: 20, pct: 0.40 } },
     blazing_holy_staff: { nameZh: '熾焰聖杖',     nameEn: 'BLAZING HOLY STAFF',        aliases: ['熾焰聖杖', '熾焰杖', 'blazing holy staff'],       baseType: 'staff',   stat: 'fth', reqLvl: 52, gearTier: 'T2', base: 45, mult: 1.20, spd: 1.30, range: 45, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_blazing_holy.png',    blazingHolyEffect: true },
     magma_scale_shield: { nameZh: '熔岩鱗盾',     nameEn: 'MAGMA SCALE SHIELD',        aliases: ['熔岩鱗盾', '熔岩盾', 'magma scale shield'],       baseType: 'sword',   stat: 'str', reqLvl: 50, gearTier: 'T2', base: 44, mult: 1.15, spd: 1.02, range: 12, def: 0.25, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_magma_scale.png', blockFireReflect: 80 },
+    infernal_bow:       { nameZh: '煉獄弓',       nameEn: 'INFERNAL BOW',              aliases: ['煉獄弓', 'infernal bow', 'infernal_bow'],         baseType: 'bow',     stat: 'dex', reqLvl: 55, gearTier: 'T4', base: 65, mult: 1.58, spd: 0.75, range: 90, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_infernal.png', infernalBowRamp: true },
   };
 
   // ---------- Accessories (飾品 — 無等級、無品質分類) ----------
@@ -276,6 +277,14 @@ const CRAFTING = (() => {
       fireTerrainImmune: true,
       scorchMarkOnHit: true,
       dropLocation: '火山裂谷合成（烈焰馬蹄鐵×8 + 熔岩鰻心臟×2 + 酋長徽章×2 + 25,000G）',
+    },
+    seraph_cloak: {
+      nameZh: '熾天使斗篷', nameEn: 'SERAPH CLOAK',
+      aliases: ['熾天使斗篷', '煉天使斗篷', 'seraph cloak', 'seraph_cloak'],
+      slot: 'accessory', icon: 'assets/accessories/seraph_cloak.png',
+      dr: 0.08,
+      fireTerrainImmune: true,
+      dropLocation: '火山副本合成（煉天使羽毛×10 + 淨化火種×3 + 酋長徽章×3 + 元素火核×30 + 45,000G）',
     },
   };
 

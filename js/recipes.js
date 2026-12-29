@@ -342,7 +342,9 @@ const CRAFT_RECIPES = {
   flame_core_bow:     { nameZh: '火核長弓',     nameEn: 'FLAME CORE LONGBOW',        aliases: ['火核長弓', '火核弓', 'flame core bow'],           kind: 'weapon', gearTier: 'T2', icon: 'assets/weapons/bow/bow_flame_core.png',        cost: { flame_core: 10, lava_fang: 10, spider_silk: 16, corrupted_wood: 8, gold: 30000 } },
   blazing_holy_staff: { nameZh: '熾焰聖杖',     nameEn: 'BLAZING HOLY STAFF',        aliases: ['熾焰聖杖', '熾焰杖', 'blazing holy staff'],       kind: 'weapon', gearTier: 'T2', icon: 'assets/weapons/staff/staff_blazing_holy.png',    cost: { flame_core: 12, flame_horseshoe: 4, magic_crystal: 16, gold: 35000 } },
   magma_scale_shield: { nameZh: '熔岩鱗盾',     nameEn: 'MAGMA SCALE SHIELD',        aliases: ['熔岩鱗盾', '熔岩盾', 'magma scale shield'],       kind: 'weapon', gearTier: 'T2', icon: 'assets/weapons/shield/shield_magma_scale.png',    cost: { lava_fang: 6, magma_scale: 16, flame_horseshoe: 3, iron: 12, mithril_ingot: 4, gold: 30000 } },
+  // ---- Craftable Accessories (設計規則：日後大部份可合成飾品配方一律預設納入 warlord_crest 酋長徽章作為核心素材) ----
   flamebringer_charm: { nameZh: '烈焰使者護符', nameEn: 'FLAMEBRINGER CHARM',        aliases: ['烈焰使者護符', '烈焰護符', 'flamebringer charm'], kind: 'accessory', gearTier: 'T4', icon: 'assets/accessories/flamebringer_charm.png',    cost: { flame_horseshoe: 8, lava_eel_heart: 2, warlord_crest: 2, gold: 25000 } },
+  seraph_cloak:       { nameZh: '熾天使斗篷',   nameEn: 'SERAPH CLOAK',              aliases: ['熾天使斗篷', '煉天使斗篷', 'seraph cloak'],       kind: 'accessory', gearTier: 'T4', icon: 'assets/accessories/seraph_cloak.png',          cost: { seraph_feather: 10, purifying_ember: 3, warlord_crest: 3, flame_core: 30, gold: 45000 } },
 
   // ---- Accessories & Reserved Materials (飾品／預留素材) ----
   // [RESERVED] golem_core (石魔像核心) — 已預留於合成表單，待決定專屬合成配方！

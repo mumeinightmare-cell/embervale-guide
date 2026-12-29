@@ -340,7 +340,7 @@
       • <strong>Raid Mob Material Drops</strong>: Not just Clear Chests — <strong>all Raid enemies also drop matching Raid Materials</strong>!<br>• <strong>Level Sync</strong>: Only base ATK/DEF/HP scale down; <strong>all weapon/armor/set perks, race bonuses &amp; unlocked skills stay 100% active</strong>.
     </div>
     <div class="sub-tabs" id="raidSubTabs">
-      <button class="sub-tab active" data-raid="all">All 4 Raids</button>
+      <button class="sub-tab active" data-raid="all">All Raids</button>
     </div>
     <div id="raidContainer"></div>
   </section>
@@ -352,15 +352,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230b"></script>
-<script src="js/skills.js?v=20261230b"></script>
-<script src="assets/enemies/enemies_assets.js?v=20261230b"></script>
-<script src="js/materials.js?v=20261230b"></script>
-<script src="js/loot.js?v=20261230b"></script>
-<script src="js/recipes.js?v=20261230b"></script>
-<script src="js/crafting.js?v=20261230b"></script>
-<script src="js/dismantle.js?v=20261230b"></script>
-<script src="js/chest.js?v=20261230b"></script>
+<script src="js/util.js?v=20261230c"></script>
+<script src="js/skills.js?v=20261230c"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230c"></script>
+<script src="js/materials.js?v=20261230c"></script>
+<script src="js/loot.js?v=20261230c"></script>
+<script src="js/recipes.js?v=20261230c"></script>
+<script src="js/crafting.js?v=20261230c"></script>
+<script src="js/dismantle.js?v=20261230c"></script>
+<script src="js/chest.js?v=20261230c"></script>
 
 <script>
 (() => {
@@ -556,6 +556,7 @@
     if (w.fireSplashOnHit) out.push(`<strong>★ Fire Splash:</strong> ${Math.round(w.fireSplashOnHit.chance * 100)}% chance to splash r=${w.fireSplashOnHit.r || 20}px (+${Math.round((w.fireSplashOnHit.pct || 0.4) * 100)}% Mag DMG)`);
     if (w.blazingHolyEffect) out.push('<strong>★ Blazing Holy:</strong> Skills grant allies 2% lifesteal & apply Scorch Mark (counts as burning; hits trigger +50% extra DMG)');
     if (w.blockFireReflect > 0) out.push(`<strong>★ Magma Reflect:</strong> Reflects ${w.blockFireReflect} fire magic DMG on block/hit`);
+    if (w.infernalBowRamp) out.push('<strong>★ Infernal Ramp:</strong> +1% attack speed per hit (max +20%); at ≥10% splits to 3 targets (Main 100%, 2 extra 50% DMG each)');
     if (w.armorBreakOnHit) out.push(`<strong>★ Perk:</strong> ${Math.round(w.armorBreakOnHit.chance * 100)}% Armor Break (-15% DEF, ${w.armorBreakOnHit.dur}s)`);
     if (w.perfectParryChance) out.push(`<strong>★ Perk:</strong> ${Math.round(w.perfectParryChance * 100)}% Perfect Parry (Negate hit + ${w.perfectParryStun || 1}s Stun)`);
     if (w.dexSkillMultBonus > 1) out.push(`<strong>★ Perk:</strong> DEX active skill damage ×${w.dexSkillMultBonus}`);
@@ -773,6 +774,24 @@
         { who: 'Corrupted Treants', items: ['corrupted_wood', 'corrupted_branch', 'treant_sap'], qty: '×1–2', chance: 'Wood 50% / Branch 35% / Sap 65%', note: 'Corrupted Forest exclusive wood & potion materials' },
         { who: 'Corrupted Flower Sprites', items: ['corrupted_flower_petal', 'corrupted_thorn', 'flower_nectar'], qty: '×1–2', chance: 'Flower 50% / Thorn 35% / Nectar 65%', note: 'Corrupted Forest exclusive flower & potion materials' },
         { who: '👑 Final Boss: Withered Heart Treant (Separate from Chest)', items: ['corrupted_heart', 'treant_king_dewdrop'], qty: '×1', chance: 'Heart 3% / Dewdrop 2%', note: 'Corrupted Heart (Alchemy Mat), Treant King Dewdrop (Accessory: +2% Max HP/s regen + 5% Shield below 50% HP, 60s CD)' },
+      ],
+    },
+    volcano_raid: {
+      order: 5, titleEn: 'INFERNAL CALDERA (VOLCANO RAID)', cap: 'Lv.55 Sync', cmd: '!raid volcano / !solo volcano',
+      map: 'assets/dungeon/volcano_raid/volcano_raid_map.jpg',
+      bosses: [
+        { name: 'Final Boss: Lv.55 Infernal Seraph — Ignis', role: 'Colossal Stationary Boss (ATK 1,160 / DEF 600) | Immovable & KB Immune | All hits apply Weapon Seal', img: 'assets/dungeon/volcano_raid/boss_infernal_seraph.png' },
+        { name: '4 Corner Obsidian Magma Pillars (Scheme A)', role: 'Locked outside charge; 1 pillar unlocks per 20% threshold to interrupt', img: 'assets/dungeon/volcano_raid/obsidian_pillar.png' },
+        { name: 'Infernal Bat (50 HP Fixed DMG)', role: 'Bow 5 DMG / Dagger & Staff 3 DMG / Melee cannot reach | Ranged AI auto-focuses', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
+      ],
+      mechanics: [
+        '<strong>Walkable Ring &amp; 10s Countdown</strong>: Players scatter around the two dark-crimson rings on entry; Boss rises from the central caldera after 10s.',
+        '<strong>120° Cone Basic &amp; 5s Fire Pillar</strong>: Basic deals 50% Phys + 50% Fire Mag DMG + 3s <strong>Hellfire (5% Max HP/s)</strong>; every <strong>5s</strong> shoots a Fire Pillar dealing <strong>fixed 50% Max HP DMG + 3s Stun</strong>; all hits apply <strong>Weapon Seal</strong>.',
+        '<strong>80 / 60 / 40 / 20% Charge Interrupt (Max 4×)</strong>: <strong>5s Pre + 10s Charge (15s window)</strong> — Boss becomes Invincible, clears debuffs &amp; player active buffs (keeps set/weapon perks &amp; Tonic), unlocks 1 Pillar &amp; spawns Infernal Bats. Breaking the pillar triggers <strong>5s FREE DPS</strong>; failing deals <strong>fixed 95% Max HP DMG</strong> to all players!',
+      ],
+      mobDrops: [
+        { who: '👑 Boss: Infernal Seraph (Guaranteed Base)', items: ['infernal_ash'], qty: '×2', chance: '100% (Per Player)', note: 'Personal Loot' },
+        { who: '👑 Boss: Infernal Seraph (Rare Boss-Only Drops)', items: ['seraph_feather', 'purifying_ember', 'infernal_bow', 'lost_necklace'], qty: '×1', chance: 'Feather 10% / Ember 5% / Infernal Bow 2.5% / Lost Necklace 0.5%', note: 'Infernal Bow is Boss-only (not in chest); Lost Necklace strict max 1 per player' },
       ],
     },
   };

@@ -88,6 +88,22 @@ const CHEST = (() => {
         { id: 'extra_raid_2',    name: 'EXTRA RAID ×2',   qty: [1, 1], chance: 0.01, rarity: 'TICKET',    col: '#ff9d47', isRaidTicket: 2 },
       ],
     },
+    volcano_raid: {
+      gold: [350, 650],
+      xpBonusPct: 0.40,
+      rolls: 2,
+      pool: [
+        { id: 'infernal_ash',    name: 'INFERNAL ASH',    qty: [1, 2], weight: 32, rarity: 'RARE',     col: '#fb923c' },
+        { id: 'magma_scale',     name: 'MAGMA SCALE',     qty: [4, 7], weight: 26, rarity: 'UNCOMMON', col: '#ea580c' },
+        { id: 'flame_core',      name: 'FLAME CORE',      qty: [2, 4], weight: 24, rarity: 'RARE',     col: '#facc15' },
+        { id: 'flame_horseshoe', name: 'FLAME HORSESHOE', qty: [1, 2], weight: 18, rarity: 'EPIC',     col: '#fb923c' },
+      ],
+      extraDrops: [
+        { id: 'obsidian_god_core', name: 'OBSIDIAN GOD CORE', qty: [1, 1], chance: 0.50, rarity: 'EPIC',   col: '#ef4444' },
+        { id: 'extra_raid_1',      name: 'EXTRA RAID ×1',     qty: [1, 1], chance: 0.03, rarity: 'TICKET', col: '#ffe066', isRaidTicket: 1 },
+        { id: 'extra_raid_2',      name: 'EXTRA RAID ×2',     qty: [1, 1], chance: 0.01, rarity: 'TICKET', col: '#ff9d47', isRaidTicket: 2 },
+      ],
+    },
   };
 
   function randInt(min, max) {
@@ -160,23 +176,18 @@ const CHEST = (() => {
     let gotArmor = false;
     for (const it of loot.items) {
       if (it.id === 'extra_raid_1' || it.id === 'extra_raid_2') {
-        const addR = it.id === 'extra_raid_2' ? 2 : 1;
+        const addR = (it.id === 'extra_raid_2' ? 2 : 1) * (it.qty || 1);
         hero.extraRaids = (hero.extraRaids || 0) + addR;
         continue;
       }
       const isArmor = typeof CRAFTING !== 'undefined' && CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[it.id];
       const isAcc   = typeof CRAFTING !== 'undefined' && CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[it.id];
+      hero.inv[it.id] = (hero.inv[it.id] || 0) + (it.qty || 1);
       if (isArmor) {
-        if (!Array.isArray(hero.crafted)) hero.crafted = [];
-        if (!hero.crafted.includes(it.id)) hero.crafted.push(it.id);
         gotArmor = true;
       } else if (isAcc) {
-        if (!Array.isArray(hero.crafted)) hero.crafted = [];
-        if (!hero.crafted.includes(it.id)) hero.crafted.push(it.id);
         if (!hero.gear) hero.gear = { weapon: null, grip: '1h', head: null, body: null, legs: null, accessory: null, potion: null };
         if (!hero.gear.accessory) hero.gear.accessory = it.id;
-      } else {
-        hero.inv[it.id] = (hero.inv[it.id] || 0) + it.qty;
       }
     }
     if (gotArmor && typeof CRAFTING !== 'undefined' && CRAFTING.processAutoGear) CRAFTING.processAutoGear(hero);

@@ -419,7 +419,7 @@
       • <strong>副本敵人掉落 Raid 素材</strong>：唔止通關寶箱，<strong>所有副本內擊殺嘅敵人都會掉落該本對應嘅 Raid 素材</strong>！<br>• <strong>等級回調規則</strong>：入副本僅按比例回調基礎攻防與 HP，<strong>所有裝備特效、套裝效果、種族增傷與已解鎖技能 100% 保留</strong>；所有友方單位（含召喚物）同步傳送。
     </div>
     <div class="sub-tabs" id="raidSubTabs">
-      <button class="sub-tab active" data-raid="all">全部 4 個副本</button>
+      <button class="sub-tab active" data-raid="all">全部副本</button>
     </div>
     <div id="raidContainer"></div>
   </section>
@@ -432,15 +432,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230b"></script>
-<script src="js/skills.js?v=20261230b"></script>
-<script src="assets/enemies/enemies_assets.js?v=20261230b"></script>
-<script src="js/materials.js?v=20261230b"></script>
-<script src="js/loot.js?v=20261230b"></script>
-<script src="js/recipes.js?v=20261230b"></script>
-<script src="js/crafting.js?v=20261230b"></script>
-<script src="js/dismantle.js?v=20261230b"></script>
-<script src="js/chest.js?v=20261230b"></script>
+<script src="js/util.js?v=20261230c"></script>
+<script src="js/skills.js?v=20261230c"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230c"></script>
+<script src="js/materials.js?v=20261230c"></script>
+<script src="js/loot.js?v=20261230c"></script>
+<script src="js/recipes.js?v=20261230c"></script>
+<script src="js/crafting.js?v=20261230c"></script>
+<script src="js/dismantle.js?v=20261230c"></script>
+<script src="js/chest.js?v=20261230c"></script>
 
 <script>
 (() => {
@@ -641,6 +641,7 @@
     if (w.fireSplashOnHit) out.push(`<strong>★ 火核爆濺：</strong>${Math.round(w.fireSplashOnHit.chance * 100)}% 觸發 r=${w.fireSplashOnHit.r || 20}px 火焰濺射（+${Math.round((w.fireSplashOnHit.pct || 0.4) * 100)}% 魔傷）`);
     if (w.blazingHolyEffect) out.push('<strong>★ 熾焰聖光：</strong>技能令隊友攻擊附帶 2% 吸血，並對目標施加「灼燒印記」（視為灼燒；隊友／自己攻擊印記觸發額外 +50% 傷害）');
     if (w.blockFireReflect > 0) out.push(`<strong>★ 熔岩反傷：</strong>格擋／受擊時反彈 ${w.blockFireReflect} 點火系魔法傷害`);
+    if (w.infernalBowRamp) out.push('<strong>★ 煉獄連射：</strong>每次攻擊攻速 +1%（最高 +20%）；達 10% 起同時射擊 3 名目標（主目標 100%、2 名副目標各 50% 傷）');
     if (w.armorBreakOnHit) out.push(`<strong>★ 特效：</strong>${Math.round(w.armorBreakOnHit.chance * 100)}% 破甲（DEF -15%，${w.armorBreakOnHit.dur}s）`);
     if (w.perfectParryChance) out.push(`<strong>★ 特效：</strong>${Math.round(w.perfectParryChance * 100)}% 完美格擋＋暈眩 ${w.perfectParryStun || 1}s`);
     if (w.dexSkillMultBonus > 1) out.push(`<strong>★ 特效：</strong>DEX 主動技能傷害 ×${w.dexSkillMultBonus}`);
@@ -865,6 +866,25 @@
         { who: '場內小怪：腐化樹精', items: ['corrupted_wood', 'corrupted_branch', 'treant_sap'], qty: '×1–2', chance: '木材 50% / 樹枝 35% / 樹液 65%', note: '腐化森林專屬木系與藥水素材' },
         { who: '場內小怪：腐化花妖', items: ['corrupted_flower_petal', 'corrupted_thorn', 'flower_nectar'], qty: '×1–2', chance: '花朵 50% / 花刺 35% / 花蜜 65%', note: '腐化森林專屬花系與藥水素材' },
         { who: '👑 Final Boss：枯灰之心樹王（與通關寶箱分開）', items: ['corrupted_heart', 'treant_king_dewdrop'], qty: '×1', chance: '腐化之心 3% / 樹王的水滴 2%', note: '腐化之心（煉金素材）、樹王的水滴（飾品：每秒回 2% 最大 HP ＋ 血量<50% 獲 5% 護盾 60s CD）' },
+      ],
+    },
+    volcano_raid: {
+      order: 5, titleZh: '煉獄火山口（火山副本）', titleEn: 'INFERNAL CALDERA', cap: 'Lv.55 同步',
+      cmd: '!raid volcano / !solo volcano',
+      map: 'assets/dungeon/volcano_raid/volcano_raid_map.jpg',
+      bosses: [
+        { name: 'Final Boss：Lv.55 煉獄熾天使・伊格尼斯', role: '超大型固定 Boss（ATK 1,160 / DEF 600）｜不可移動免擊退｜全攻擊附加武器封印', img: 'assets/dungeon/volcano_raid/boss_infernal_seraph.png' },
+        { name: '四角黑曜熔岩柱 ×4（方案 A）', role: '非蓄力無敵；80/60/40/20% 依序解鎖 1 根柱打斷蓄力', img: 'assets/dungeon/volcano_raid/obsidian_pillar.png' },
+        { name: '煉獄蝙蝠（50 HP 固定傷）', role: '弓 5 傷／飛刀法杖聖杖 3 傷／近戰無法打中｜遠程 AI 自動優先集火', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
+      ],
+      mechanics: [
+        '<strong>環形場地與 10 秒倒數</strong>：玩家入場自動散開於兩條暗紅圓環內行走（不可踩入中央火山口或走出外圈），10 秒後超大型 Boss 登場。',
+        '<strong>普攻（內環 120° AOE）＆ 5 秒火柱</strong>：普攻為 50% 物理＋50% 火魔混合傷並附加 3 秒 <strong>地獄火（5% Max HP/s）</strong>；每 <strong>5 秒</strong>隨機射出火柱造成 <strong>固定 50% Max HP 傷＋暈 3 秒</strong>；所有命中一律施加<strong>武器封印</strong>。',
+        '<strong>80 / 60 / 40 / 20% 蓄力打斷（最多 4 次）</strong>：進入 <strong>5s Pre + 10s Charge（共 15 秒）</strong>，Boss 無敵免暈、清自身 Debuff 與玩家正面 Buff（保留套裝／武器特效／清涼秘藥），解鎖對應 1 根石柱並召喚煉獄蝙蝠；15 秒內打爆石柱即觸發 <strong>5 秒 FREE DPS</strong>，失敗全場承受 <strong>固定 95% Max HP 傷</strong>！',
+      ],
+      mobDrops: [
+        { who: '👑 Boss：煉獄熾天使（每人必掉基礎素材）', items: ['infernal_ash'], qty: '×2', chance: '100% 必掉（每人）', note: '個人獨立掉落' },
+        { who: '👑 Boss：煉獄熾天使（稀有掉落・與寶箱分開）', items: ['seraph_feather', 'purifying_ember', 'infernal_bow', 'lost_necklace'], qty: '×1', chance: '羽毛 10% / 火種 5% / 煉獄弓 2.5% / 失落的項鍊 0.5%', note: '煉獄弓僅 Boss 掉落不入寶箱；失落的項鍊每人上限最多 1 個' },
       ],
     },
   };
