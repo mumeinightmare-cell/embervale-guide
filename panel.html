@@ -154,21 +154,33 @@ function esc(s) {
 }
 
 function getItemMeta(id) {
-  if (typeof MATERIALS !== 'undefined' && MATERIALS.ITEMS && MATERIALS.ITEMS[id]) {
-    const m = MATERIALS.ITEMS[id];
-    return { name: m.name || m.zh || id, icon: m.icon || '' };
+  if (!id) return { name: 'Empty', icon: '' };
+  if (typeof CRAFTING !== 'undefined') {
+    const src = (CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id])
+      || (CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id])
+      || (CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id])
+      || (CRAFTING.POTION_ITEMS && CRAFTING.POTION_ITEMS[id]);
+    if (src) return { name: src.nameZh || src.zh || src.name || src.nameEn || id, icon: src.icon || '' };
   }
-  if (typeof CRAFTING !== 'undefined' && CRAFTING.ITEMS && CRAFTING.ITEMS[id]) {
-    const c = CRAFTING.ITEMS[id];
-    return { name: c.name || c.zh || id, icon: c.icon || '' };
+  if (typeof MATERIALS !== 'undefined' && MATERIALS.LIST && MATERIALS.LIST[id]) {
+    const m = MATERIALS.LIST[id];
+    return { name: m.zh || m.name || m.en || id, icon: m.icon || '' };
+  }
+  if (typeof CRAFT_RECIPES !== 'undefined' && CRAFT_RECIPES[id]) {
+    const r = CRAFT_RECIPES[id];
+    return { name: r.nameZh || r.nameEn || id, icon: r.icon || '' };
   }
   const basic = {
     gold: { name: 'Gold 金幣', icon: '' },
-    wood: { name: 'Wood 木材', icon: '' },
+    wood: { name: 'Wood 木材', icon: 'assets/materials/wood_club.png' },
     ore: { name: 'Ore 礦石', icon: 'assets/materials/iron.png' },
-    fish: { name: 'Fish 魚', icon: '' },
+    fish: { name: 'Fish 魚', icon: 'assets/materials/fish_bone.png' },
   };
   return basic[id] || { name: id, icon: '' };
+}
+
+function fmtEventText(s) {
+  return String(s == null ? '' : s).replace(/(\d+\.\d)\d+/g, '$1');
 }
 
 function getSkillMeta(id) {
@@ -348,50 +360,56 @@ function renderHeroTab() {
 function renderCraftTab() {
   const el = document.getElementById('tab-craft');
   const h = getActiveHero();
-  if (!h || typeof RECIPES === 'undefined' || !RECIPES.LIST) {
+  const recipeMap = (typeof CRAFT_RECIPES !== 'undefined') ? CRAFT_RECIPES : (typeof CRAFTING !== 'undefined' ? CRAFTING.RECIPES : null);
+  if (!h || !recipeMap) {
     el.innerHTML = `<div class="card empty">請先選擇角色以查看可合成清單。</div>`;
     return;
   }
   const inv = h.inv || {};
   const gold = inv.gold || 0;
   const ready = [], missing = [];
-  for (const r of RECIPES.LIST) {
-    if (r.hidden) continue;
+  for (const [rid, r] of Object.entries(recipeMap)) {
+    if (!r || r.hidden || r.disabled) continue;
     const lacks = [];
     for (const [mid, need] of Object.entries(r.cost || {})) {
+      if (mid === 'gold') continue;
       const have = inv[mid] || 0;
       if (have < need) lacks.push({ id: mid, miss: need - have });
     }
-    const goldNeed = r.gold || 0;
+    const goldNeed = (r.gold || (r.cost && r.cost.gold) || 0);
     const goldMiss = Math.max(0, goldNeed - gold);
-    if (!lacks.length && goldMiss === 0) ready.push(r);
-    else missing.push({ r, lacks, goldMiss });
+    if (!lacks.length && goldMiss === 0) ready.push({ id: rid, r, goldNeed });
+    else missing.push({ id: rid, r, lacks, goldMiss });
   }
-  const readyHtml = ready.length ? ready.map(r => {
-    const m = getItemMeta(r.out || r.id);
-    const cmd = '!craft ' + (r.cmd || r.id);
+  const readyHtml = ready.length ? ready.map(({ id, r, goldNeed }) => {
+    const m = getItemMeta(r.weaponId || r.armorId || r.accessoryId || id);
+    const icon = r.icon || m.icon || '';
+    const title = r.nameZh || m.name || id;
+    const cmd = '!craft ' + ((r.aliases && r.aliases[0]) || id);
     return `<div class="craft-row ready">
       <div style="display:flex;align-items:center;gap:10px;">
-        ${m.icon ? `<img class="pixel-icon" src="${esc(m.icon)}" alt="">` : ''}
+        ${icon ? `<img class="pixel-icon" src="${esc(icon)}" alt="">` : ''}
         <div>
-          <div style="font-weight:700;color:var(--green);">✅ ${esc(m.name)}</div>
-          <div style="font-size:12px;color:var(--muted);">Gold: ${r.gold || 0}G</div>
+          <div style="font-weight:700;color:var(--green);">✅ ${esc(title)}</div>
+          <div style="font-size:12px;color:var(--muted);">Gold: ${goldNeed.toLocaleString()}G</div>
         </div>
       </div>
       <button class="cmd-pill" onclick="copyCmd('${esc(cmd)}')">📋 ${esc(cmd)}</button>
     </div>`;
   }).join('') : `<div class="empty">目前未有素材足夠即時合成的裝備或藥水。</div>`;
 
-  const missHtml = missing.slice(0, 60).map(({ r, lacks, goldMiss }) => {
-    const m = getItemMeta(r.out || r.id);
+  const missHtml = missing.slice(0, 80).map(({ id, r, lacks, goldMiss }) => {
+    const m = getItemMeta(r.weaponId || r.armorId || r.accessoryId || id);
+    const icon = r.icon || m.icon || '';
+    const title = r.nameZh || m.name || id;
     const lackBadges = lacks.map(l => {
       const lm = getItemMeta(l.id);
       return `<span class="pill" style="color:#fca5a5;">${lm.icon ? `<img src="${esc(lm.icon)}" style="width:16px;height:16px;image-rendering:pixelated;">` : ''}${esc(lm.name)} -${l.miss}</span>`;
-    }).join(' ') + (goldMiss > 0 ? ` <span class="pill" style="color:#fde047;">-${goldMiss}G</span>` : '');
+    }).join(' ') + (goldMiss > 0 ? ` <span class="pill" style="color:#fde047;">-${goldMiss.toLocaleString()}G</span>` : '');
     return `<div class="craft-row">
       <div style="display:flex;align-items:center;gap:10px;">
-        ${m.icon ? `<img class="pixel-icon" src="${esc(m.icon)}" alt="">` : ''}
-        <div style="font-weight:700;">${esc(m.name)}</div>
+        ${icon ? `<img class="pixel-icon" src="${esc(icon)}" alt="">` : ''}
+        <div style="font-weight:700;">${esc(title)}</div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;">${lackBadges}</div>
     </div>`;
@@ -441,7 +459,7 @@ function renderWorldTab() {
         <h2>🏰 Active Raids (${(SNAP.raids || []).length})</h2>
         ${raidsHtml}
         <h2 style="margin-top:16px;">📜 Recent World Events</h2>
-        ${(SNAP.events || []).map(ev => `<div style="font-size:12px;padding:4px 0;border-bottom:1px solid #22293e;color:${esc(ev.col || '#e5e7eb')};">${esc(ev.text)}</div>`).join('') || '<div class="empty">暫無最新事件</div>'}
+        ${(SNAP.events || []).map(ev => `<div style="font-size:12px;padding:4px 0;border-bottom:1px solid #22293e;color:${esc(ev.col || '#e5e7eb')};">${esc(fmtEventText(ev.text))}</div>`).join('') || '<div class="empty">暫無最新事件</div>'}
       </div>
       <div class="card">
         <h2>👥 Players (${list.length} shown / ${SNAP.online} online)</h2>
