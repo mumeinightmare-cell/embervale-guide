@@ -1,31 +1,162 @@
 // ===== Embervale — Dismantle / Salvage System =====
-// Dismantles fish, weapons, armor, loot drops, etc. into materials from MATERIALS.LIST.
-// Rules are intentionally empty — ready to fill in one by one!
+// Dismantles fish, materials, weapons, armor & accessories into materials from MATERIALS.LIST.
+// Smart Safety Rule: Unless hero.autoSellLowerTier is ON, automatically keeps 2 copies of dual-wieldable weapons
+// and 1 copy of non-dual weapons / armors / accessories in bag!
 'use strict';
 
 const DISMANTLE = (() => {
-  // Dismantle rules (empty for now)
-  // Format per source item/equipment ID:
-  // 'source_id': {
-  //   kind: 'fish' | 'weapon' | 'armor' | 'loot',
-  //   nameZh: '...', nameEn: '...', aliases: [],
-  //   outputs: [ { id: 'material_id', chance: 1.0, qty: [1, 2] } ],
-  // }
+  // exclusive: true -> pick exactly ONE output from the weighted chance list (e.g. 5% Bone Essence vs 95% Bone Dust)
   const RULES = {
     // ---- Fish (魚) ----
     fish: {
-      kind: 'fish',
-      nameZh: '魚', nameEn: 'FISH',
+      kind: 'fish', nameZh: '魚', nameEn: 'FISH',
       aliases: ['fish', '魚', '魚肉'],
-      inputQty: 5, // Every 5 fish dismantles into 1 Fish Bone!
+      inputQty: 5,
       outputs: [{ id: 'fish_bone', chance: 1.0, qty: [1, 1] }],
     },
 
-    // ---- Weapons (武器) ----
+    // ---- Loot / Materials (素材分解) ----
+    bone: {
+      kind: 'loot', nameZh: '骨頭', nameEn: 'BONE',
+      aliases: ['bone', '骨頭', '骨'],
+      exclusive: true,
+      outputs: [
+        { id: 'bone_essence', chance: 0.05, qty: [1, 1] },
+        { id: 'bone_dust',    chance: 0.95, qty: [1, 1] },
+      ],
+    },
+    fine_bone: {
+      kind: 'loot', nameZh: '精品骨頭', nameEn: 'FINE BONE',
+      aliases: ['fine_bone', 'fine bone', '精品骨頭', '精骨'],
+      outputs: [{ id: 'bone_essence', chance: 1.0, qty: [1, 1] }],
+    },
+    mithril_ingot: {
+      kind: 'loot', nameZh: '秘銀錠', nameEn: 'MITHRIL INGOT',
+      aliases: ['mithril_ingot', 'mithril ingot', '秘銀錠'],
+      outputs: [{ id: 'mithril_dust', chance: 1.0, qty: [3, 3] }],
+    },
+    scorpion_shell: {
+      kind: 'loot', nameZh: '礦石蠍甲殼', nameEn: 'SCORPION SHELL',
+      aliases: ['scorpion_shell', 'scorpion shell', '礦石蠍甲殼', '蠍甲殼'],
+      exclusive: true,
+      outputs: [
+        { id: 'diamond',     chance: 0.30, qty: [1, 1] },
+        { id: 'mithril_ore', chance: 0.70, qty: [2, 2] },
+      ],
+    },
+    goblin_blade: {
+      kind: 'loot', nameZh: '酋長之牙', nameEn: 'WARLORD FANG',
+      aliases: ['goblin_blade', 'warlord fang', '酋長之牙'],
+      exclusive: true,
+      outputs: [
+        { id: 'diamond', chance: 0.20, qty: [2, 2] },
+        { id: 'diamond', chance: 0.80, qty: [1, 1] },
+      ],
+    },
 
-    // ---- Armor (防具) ----
+    // ---- Weapons (武器分解) ----
+    wood_club: {
+      kind: 'weapon', nameZh: '木棍', nameEn: 'WOOD CLUB',
+      aliases: ['wood_club', 'wood club', '木棍'],
+      outputs: [{ id: 'wood', chance: 1.0, qty: [3, 3] }],
+    },
+    bone_hand: {
+      kind: 'weapon', nameZh: '骨手', nameEn: 'BONE HAND',
+      aliases: ['bone_hand', 'bone hand', '骨手'],
+      exclusive: true,
+      outputs: [
+        { id: 'bone_essence', chance: 0.15, qty: [1, 1] },
+        { id: 'bone_dust',    chance: 0.85, qty: [1, 1] },
+      ],
+    },
+    lv20_bow: {
+      kind: 'weapon', nameZh: '20級弓', nameEn: 'LV20 BOW',
+      aliases: ['lv20_bow', 'lv20 bow', '20級弓'],
+      outputs: [
+        { id: 'wood',        chance: 1.0, qty: [4, 4] },
+        { id: 'spider_silk', chance: 1.0, qty: [2, 2] },
+      ],
+    },
+    goblin_staff: {
+      kind: 'weapon', nameZh: '哥布林法杖', nameEn: 'GOBLIN STAFF',
+      aliases: ['goblin_staff', 'goblin staff', '哥布林法杖'],
+      outputs: [
+        { id: 'wood',          chance: 1.0, qty: [4, 4] },
+        { id: 'magic_crystal', chance: 1.0, qty: [1, 1] },
+      ],
+    },
+    goblin_guard_shield: {
+      kind: 'weapon', nameZh: '哥布林盾衛盾', nameEn: 'GUARD SHIELD',
+      aliases: ['goblin_guard_shield', 'guard shield', '哥布林盾衛盾'],
+      outputs: [{ id: 'iron', chance: 1.0, qty: [2, 3] }],
+    },
+    mithril_staff: {
+      kind: 'weapon', nameZh: '秘銀杖', nameEn: 'MITHRIL STAFF',
+      aliases: ['mithril_staff', 'mithril staff', '秘銀杖'],
+      outputs: [{ id: 'mithril_ingot', chance: 1.0, qty: [1, 2] }],
+    },
+    amethyst_conductor_staff: {
+      kind: 'weapon', nameZh: '紫晶雷核法杖', nameEn: 'AMETHYST CONDUCTOR STAFF',
+      aliases: ['amethyst_conductor_staff', 'amethyst staff', '紫晶雷核法杖'],
+      outputs: [{ id: 'thunder_core', chance: 1.0, qty: [1, 1] }],
+    },
+    miner_pickaxe: {
+      kind: 'weapon', nameZh: '礦工十字鎬', nameEn: 'MINER PICKAXE',
+      aliases: ['miner_pickaxe', 'miner pickaxe', '礦工十字鎬', '十字鎬'],
+      outputs: [{ id: 'iron', chance: 1.0, qty: [1, 2] }],
+    },
 
-    // ---- Loot Drops (怪物掉落物) ----
+    // ---- Armors (防具分解) ----
+    goblin_guard_armor: {
+      kind: 'armor', nameZh: '哥布林盾衛重甲', nameEn: 'GUARD ARMOR',
+      aliases: ['goblin_guard_armor', 'guard armor', '哥布林盾衛重甲'],
+      outputs: [{ id: 'iron', chance: 1.0, qty: [5, 7] }],
+    },
+    goblin_archer_hat: {
+      kind: 'armor', nameZh: '哥布林弓手帽', nameEn: 'ARCHER HAT',
+      aliases: ['goblin_archer_hat', 'archer hat', '哥布林弓手帽'],
+      exclusive: true,
+      outputs: [
+        { id: 'magic_cloth', chance: 0.20, qty: [1, 1] },
+        { id: 'cloth',       chance: 0.80, qty: [2, 2] },
+      ],
+    },
+    goblin_wizard_robe: {
+      kind: 'armor', nameZh: '哥布林巫師長袍', nameEn: 'WIZARD ROBE',
+      aliases: ['goblin_wizard_robe', 'wizard robe', '哥布林巫師長袍'],
+      exclusive: true,
+      outputs: [
+        { id: 'magic_cloth', chance: 0.20, qty: [1, 2] },
+        { id: 'cloth',       chance: 0.80, qty: [2, 3] },
+      ],
+    },
+    obsidian_scorpion_helm: {
+      kind: 'armor', nameZh: '黑曜金蠍頭盔', nameEn: 'OBSIDIAN SCORPION HELM',
+      aliases: ['obsidian_scorpion_helm', 'obsidian helm', '黑曜金蠍頭盔'],
+      outputs: [{ id: 'obsidian_pearl', chance: 1.0, qty: [1, 1] }],
+    },
+    miner_helm: {
+      kind: 'armor', nameZh: '礦工安全帽', nameEn: 'MINER HELM',
+      aliases: ['miner_helm', 'miner helm', '礦工安全帽', '安全帽'],
+      outputs: [{ id: 'iron', chance: 1.0, qty: [1, 2] }],
+    },
+
+    // ---- Accessories (飾品分解) ----
+    goblin_cloak: {
+      kind: 'accessory', nameZh: '哥布林斗篷', nameEn: 'GOBLIN CLOAK',
+      aliases: ['goblin_cloak', 'goblin cloak', '哥布林斗篷'],
+      outputs: [{ id: 'camo_cloth', chance: 1.0, qty: [1, 1] }],
+    },
+    obsidian_venom_charm: {
+      kind: 'accessory', nameZh: '黑曜毒尾護符', nameEn: 'OBSIDIAN VENOM CHARM',
+      aliases: ['obsidian_venom_charm', 'venom charm', '黑曜毒尾護符'],
+      outputs: [{ id: 'obsidian_pearl', chance: 1.0, qty: [1, 1] }],
+    },
+    thunder_core_necklace: {
+      kind: 'accessory', nameZh: '雷核之心項鍊', nameEn: 'THUNDER CORE NECKLACE',
+      aliases: ['thunder_core_necklace', 'thunder necklace', '雷核之心項鍊'],
+      outputs: [{ id: 'thunder_core', chance: 1.0, qty: [1, 1] }],
+    },
   };
 
   function randInt(min, max) {
@@ -47,6 +178,18 @@ const DISMANTLE = (() => {
     return null;
   }
 
+  // Smart Keep-Safety: dual-wieldable weapons keep 2, other weapons/armors/accessories keep 1 (unless hero.autoSellLowerTier is ON)
+  function keepCountFor(hero, rule) {
+    const isEquip = rule.kind === 'weapon' || rule.kind === 'armor' || rule.kind === 'accessory';
+    if (!isEquip) return 0;
+    const isEquipped = !!(hero.gear && Object.values(hero.gear).includes(rule.id));
+    if (hero.autoSellLowerTier) return isEquipped ? 1 : 0;
+    if (rule.kind === 'weapon' && typeof CRAFTING !== 'undefined' && CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[rule.id]) {
+      return CRAFTING.WEAPON_ITEMS[rule.id].dualOk ? 2 : 1;
+    }
+    return 1;
+  }
+
   function dismantle(hero, query, count = 1) {
     const r = findRule(query);
     if (!r) {
@@ -61,18 +204,20 @@ const DISMANTLE = (() => {
     let batches = 0;
     let consumed = 0;
     if (isEquip) {
-      if (!hero.crafted || !hero.crafted.includes(r.id)) {
-        floater(hero.x, hero.y - 24, 'NOT OWNED', PAL.hp);
+      const invCnt = hero.inv[r.id] || 0;
+      const keepMin = keepCountFor(hero, r);
+      const avail = Math.max(0, invCnt - keepMin);
+      if (avail <= 0) {
+        floater(hero.x, hero.y - 24, invCnt > 0 ? ('KEEPING ' + keepMin + 'X') : 'NOT OWNED', PAL.hp);
         return false;
       }
-      hero.crafted = hero.crafted.filter(id => id !== r.id);
-      if (hero.gear) {
-        for (const slot of Object.keys(hero.gear)) {
-          if (hero.gear[slot] === r.id) hero.gear[slot] = null;
-        }
+      batches = Math.min(avail, times);
+      consumed = batches;
+      hero.inv[r.id] = invCnt - consumed;
+      if (hero.inv[r.id] <= 0) delete hero.inv[r.id];
+      if (Array.isArray(hero.crafted) && !(hero.inv[r.id] > 0)) {
+        hero.crafted = hero.crafted.filter(id => id !== r.id);
       }
-      batches = 1;
-      consumed = 1;
     } else {
       const have = hero.inv[r.id] || 0;
       const maxBatches = Math.floor(have / perBatch);
@@ -87,11 +232,25 @@ const DISMANTLE = (() => {
 
     const gained = {};
     for (let t = 0; t < batches; t++) {
-      for (const out of (r.outputs || [])) {
-        if (Math.random() > (out.chance ?? 1)) continue;
-        const q = randInt(out.qty[0], out.qty[1]);
-        gained[out.id] = (gained[out.id] || 0) + q;
-        hero.inv[out.id] = (hero.inv[out.id] || 0) + q;
+      if (r.exclusive) {
+        let roll = Math.random();
+        for (const out of (r.outputs || [])) {
+          const ch = out.chance ?? 1;
+          if (roll < ch) {
+            const q = randInt(out.qty[0], out.qty[1]);
+            gained[out.id] = (gained[out.id] || 0) + q;
+            hero.inv[out.id] = (hero.inv[out.id] || 0) + q;
+            break;
+          }
+          roll -= ch;
+        }
+      } else {
+        for (const out of (r.outputs || [])) {
+          if (Math.random() > (out.chance ?? 1)) continue;
+          const q = randInt(out.qty[0], out.qty[1]);
+          gained[out.id] = (gained[out.id] || 0) + q;
+          hero.inv[out.id] = (hero.inv[out.id] || 0) + q;
+        }
       }
     }
 
@@ -105,13 +264,14 @@ const DISMANTLE = (() => {
         floater(hero.x, hero.y - 24 - i * 8, '+' + qty + ' ' + label, meta?.col || PAL.parch1);
       });
     }
+    if (typeof save === 'function') save();
     return { consumed, gained };
   }
 
   function command(hero, cmd, arg) {
     if (cmd === 'dismantle' || cmd === 'salvage') {
       if (!arg.length) {
-        floater(hero.x, hero.y - 24, 'USE !DISMANTLE <ITEM>', PAL.parch2);
+        floater(hero.x, hero.y - 24, 'USE !DISMANTLE <ITEM> [QTY|ALL]', PAL.parch2);
         return true;
       }
       const last = arg[arg.length - 1];

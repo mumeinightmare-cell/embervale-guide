@@ -103,6 +103,23 @@ const MATERIALS = (() => {
     magma_body:               { zh: '熔岩鱗甲胸甲', en: 'MAGMA SCALE CHEST',        category: 'armor',     col: '#ea580c', icon: 'assets/armors/body/body_magma_scale.png' },
     magma_legs:               { zh: '熔岩鱗甲護腿', en: 'MAGMA SCALE LEGS',         category: 'armor',     col: '#ea580c', icon: 'assets/armors/legs/legs_magma_scale.png' },
     flamebringer_charm:       { zh: '烈焰使者護符', en: 'FLAMEBRINGER CHARM',       category: 'accessory', col: '#f97316', icon: 'assets/accessories/flamebringer_charm.png' },
+    // Volcano Raid (Infernal Caldera, Lv.55) Materials, Weapon & Accessory
+    infernal_ash:             { zh: '煉獄灰燼',     en: 'INFERNAL ASH',             category: 'raid',      col: '#fb923c', icon: 'assets/materials/infernal_ash.png' },
+    obsidian_god_core:        { zh: '黑曜神核',     en: 'OBSIDIAN GOD CORE',        category: 'raid',      col: '#ef4444', icon: 'assets/materials/obsidian_god_core.png' },
+    seraph_feather:           { zh: '煉天使羽毛',   en: 'SERAPH FEATHER',           category: 'raid',      col: '#fde047', icon: 'assets/materials/seraph_feather.png' },
+    purifying_ember:          { zh: '淨化火種',     en: 'PURIFYING EMBER',          category: 'raid',      col: '#38bdf8', icon: 'assets/materials/purifying_ember.png' },
+    lost_necklace:            { zh: '失落的項鍊',   en: 'LOST NECKLACE',            category: 'raid',      col: '#c084fc', icon: 'assets/materials/lost_necklace.png', maxOwned: 1 },
+    infernal_bow:             { zh: '煉獄弓',       en: 'INFERNAL BOW',             category: 'weapon',    col: '#ef4444', icon: 'assets/weapons/bow/bow_infernal.png' },
+    seraph_cloak:             { zh: '熾天使斗篷',   en: 'SERAPH CLOAK',             category: 'accessory', col: '#f59e0b', icon: 'assets/accessories/seraph_cloak.png' },
+    // Dismantle / Salvage Exclusive Materials
+    bone_dust:                { zh: '骨粉',         en: 'BONE DUST',                category: 'dismantle', col: '#e5ddd0', icon: 'assets/materials/bone_dust.png' },
+    bone_essence:             { zh: '骨粉精華',     en: 'BONE ESSENCE',             category: 'dismantle', col: '#fef08a', icon: 'assets/materials/bone_essence.png' },
+    cloth:                    { zh: '布料',         en: 'CLOTH',                    category: 'dismantle', col: '#d9cbb8', icon: 'assets/materials/cloth.png' },
+    magic_cloth:              { zh: '魔法布料',     en: 'MAGIC CLOTH',              category: 'dismantle', col: '#c4b5fd', icon: 'assets/materials/magic_cloth.png' },
+    camo_cloth:               { zh: '迷彩布料',     en: 'CAMO CLOTH',               category: 'dismantle', col: '#84a96c', icon: 'assets/materials/camo_cloth.png' },
+    mithril_dust:             { zh: '秘銀粉',       en: 'MITHRIL DUST',             category: 'dismantle', col: '#93c5fd', icon: 'assets/materials/mithril_dust.png' },
+    obsidian_pearl:           { zh: '黑曜珍珠',     en: 'OBSIDIAN PEARL',           category: 'dismantle', col: '#c084fc', icon: 'assets/materials/obsidian_pearl.png' },
+    thunder_core:             { zh: '雷核',         en: 'THUNDER CORE',             category: 'dismantle', col: '#38bdf8', icon: 'assets/materials/thunder_core.png' },
   };
 
   function get(id) { return LIST[id] || null; }
