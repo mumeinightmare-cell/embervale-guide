@@ -126,12 +126,14 @@
   </div>
 
   <div class="tabs">
-    <button class="tab active" data-tab="hero" onclick="switchTab('hero')">🧙 我的角色 & 背包</button>
+    <button class="tab active" data-tab="hero" onclick="switchTab('hero')">🧙 我的角色 & 狀態</button>
+    <button class="tab" data-tab="bag" onclick="switchTab('bag')">🎒 背包素材 & 武器裝備</button>
     <button class="tab" data-tab="craft" onclick="switchTab('craft')">⚒️ 可合成清單 (!craftlist)</button>
     <button class="tab" data-tab="world" onclick="switchTab('world')">🌍 線上玩家 & 副本即時狀態</button>
   </div>
 
   <div id="tab-hero"></div>
+  <div id="tab-bag" style="display:none;"></div>
   <div id="tab-craft" style="display:none;"></div>
   <div id="tab-world" style="display:none;"></div>
 </main>
@@ -193,7 +195,7 @@ function getSkillMeta(id) {
 function switchTab(t) {
   currentTab = t;
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-  ['hero', 'craft', 'world'].forEach(k => {
+  ['hero', 'bag', 'craft', 'world'].forEach(k => {
     document.getElementById('tab-' + k).style.display = (k === t) ? '' : 'none';
   });
   renderAll();
@@ -357,6 +359,92 @@ function renderHeroTab() {
   `;
 }
 
+function isGearItem(id) {
+  if (!id) return false;
+  if (typeof CRAFTING !== 'undefined') {
+    if ((CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id]) ||
+        (CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id]) ||
+        (CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id])) return true;
+  }
+  if (typeof MATERIALS !== 'undefined' && MATERIALS.LIST && MATERIALS.LIST[id]) {
+    const cat = MATERIALS.LIST[id].category;
+    if (cat === 'weapon' || cat === 'armor' || cat === 'accessory') return true;
+  }
+  return false;
+}
+
+function renderBagTab() {
+  const el = document.getElementById('tab-bag');
+  const h = getActiveHero();
+  if (!h) {
+    el.innerHTML = `<div class="card empty">請先選擇角色以查看背包素材與武器裝備。</div>`;
+    return;
+  }
+  const inv = h.inv || {};
+  const equippedSet = new Set([
+    h.gear?.weapon, h.gear?.offhand, h.gear?.head, h.gear?.body, h.gear?.legs, h.gear?.accessory
+  ].filter(Boolean));
+
+  // 1) Materials & Potions (背包素材)
+  const matEntries = Object.entries(inv)
+    .filter(([id, qty]) => qty > 0 && id !== 'gold' && !isGearItem(id))
+    .sort((a, b) => b[1] - a[1]);
+
+  // 2) Weapons, Armors & Accessories (武器與裝備)
+  const gearMap = new Map();
+  for (const [id, qty] of Object.entries(inv)) {
+    if (qty > 0 && isGearItem(id)) gearMap.set(id, (gearMap.get(id) || 0) + qty);
+  }
+  for (const cid of (h.crafted || [])) {
+    if (cid && isGearItem(cid) && !gearMap.has(cid)) gearMap.set(cid, 1);
+  }
+  for (const eid of equippedSet) {
+    if (eid && isGearItem(eid) && !gearMap.has(eid)) gearMap.set(eid, 1);
+  }
+  const gearEntries = [...gearMap.entries()].sort((a, b) => {
+    const eqDiff = (equippedSet.has(b[0]) ? 1 : 0) - (equippedSet.has(a[0]) ? 1 : 0);
+    if (eqDiff !== 0) return eqDiff;
+    return b[1] - a[1];
+  });
+
+  const matHtml = matEntries.length ? matEntries.map(([id, qty]) => {
+    const m = getItemMeta(id);
+    return `<div class="item-card">
+      ${m.icon ? `<img src="${esc(m.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;font-size:14px;">📦</div>`}
+      <div class="item-meta">
+        <div class="item-name" title="${esc(m.name)}">${esc(m.name)}</div>
+        <div class="item-sub" style="color:var(--gold);font-weight:700;">x${qty}</div>
+      </div>
+    </div>`;
+  }).join('') : `<div class="empty">背包暫時未有素材或藥水。</div>`;
+
+  const gearHtml = gearEntries.length ? gearEntries.map(([id, qty]) => {
+    const m = getItemMeta(id);
+    const isEq = equippedSet.has(id);
+    const cmd = '!equip ' + id;
+    return `<div class="item-card" style="${isEq ? 'border-color:rgba(74,222,128,0.65);' : ''}cursor:pointer;" onclick="copyCmd('${esc(cmd)}')" title="點擊複製 ${esc(cmd)}">
+      ${m.icon ? `<img src="${esc(m.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;font-size:14px;">⚔️</div>`}
+      <div class="item-meta">
+        <div class="item-name" title="${esc(m.name)}">${esc(m.name)}</div>
+        <div class="item-sub">${isEq ? `<span style="color:var(--green);font-weight:700;">EQUIPPED</span>` : `<span style="color:var(--muted);">x${qty}</span>`}</div>
+      </div>
+    </div>`;
+  }).join('') : `<div class="empty">暫時未有武器或裝備。</div>`;
+
+  el.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <h2>📦 背包素材 (${matEntries.length} 種)</h2>
+        <div class="item-grid">${matHtml}</div>
+      </div>
+      <div class="card">
+        <h2>⚔️ 武器與裝備 (${gearEntries.length} 件) <small style="font-size:11px;color:var(--muted);">點擊複製 !equip</small></h2>
+        <div class="item-grid">${gearHtml}</div>
+      </div>
+    </div>
+  `;
+}
+
 function renderCraftTab() {
   const el = document.getElementById('tab-craft');
   const h = getActiveHero();
@@ -478,6 +566,7 @@ function renderAll() {
     document.getElementById('syncInfo').textContent = 'Waiting for streamer game to push first live snapshot...';
   }
   if (currentTab === 'hero') renderHeroTab();
+  else if (currentTab === 'bag') renderBagTab();
   else if (currentTab === 'craft') renderCraftTab();
   else renderWorldTab();
 }
