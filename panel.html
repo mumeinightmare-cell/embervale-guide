@@ -381,6 +381,33 @@ function renderHeroTab() {
     </div>
   `;
 
+  const gearSets = h.gearSets || {};
+  const gearSetsHtml = [1, 2, 3, 4].map(n => {
+    const preset = gearSets[n] || gearSets[String(n)];
+    if (!preset || !preset.gear) {
+      return `<div class="craft-row" style="margin-bottom:8px;">
+        <div><strong>💾 Set #${n}</strong> <span style="color:var(--muted);font-size:12px;">(Empty)</span></div>
+        <button class="cmd-pill" onclick="copyCmd('!saveset ${n}')">📋 !saveset ${n}</button>
+      </div>`;
+    }
+    const g = preset.gear;
+    const pieces = [g.weapon || preset.weapon, g.offhand, g.head, g.body, g.legs, g.accessory].filter(Boolean);
+    const icons = pieces.map(pid => {
+      const pm = getItemMeta(pid);
+      return pm.icon ? `<img class="pixel-icon" src="${esc(pm.icon)}" title="${esc(pm.name)}" style="width:26px;height:26px;">` : `<span class="pill" style="font-size:11px;">${esc(pm.name)}</span>`;
+    }).join(' ');
+    return `<div class="craft-row ready" style="margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="color:var(--gold);">💾 Set #${n}</strong>
+        <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">${icons}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="cmd-pill" onclick="copyCmd('!set${n}')">⚡ !set${n}</button>
+        <button class="cmd-pill" style="color:var(--muted);" onclick="copyCmd('!saveset ${n}')">💾 覆蓋</button>
+      </div>
+    </div>`;
+  }).join('');
+
   el.innerHTML = `
     <div class="grid-2" style="margin-bottom:14px;">
       <div class="card">
@@ -419,12 +446,18 @@ function renderHeroTab() {
       </div>
     </div>
 
-    <div class="card">
-      <h2>
-        <span>⏳ Dungeon Cooldowns</span>
-        <button class="btn btn-primary" onclick="switchTab('bag')">🎒 前往查看完整背包素材 & 裝備 →</button>
-      </h2>
-      ${cdHtml}
+    <div class="grid-2">
+      <div class="card">
+        <h2>💾 Saved Gear Sets (!saveset 1~4 / !set1~4)</h2>
+        ${gearSetsHtml}
+      </div>
+      <div class="card">
+        <h2>
+          <span>⏳ Dungeon Cooldowns</span>
+          <button class="btn btn-primary" onclick="switchTab('bag')">🎒 完整背包素材 & 裝備 →</button>
+        </h2>
+        ${cdHtml}
+      </div>
     </div>
   `;
 }
