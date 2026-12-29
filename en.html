@@ -179,13 +179,18 @@
   <!-- PAGE 2: WORLD MAP & REGIONAL DROPS -->
   <section class="panel hidden" data-page-sec="world">
     <h2>🗺️ Embervale Continent Map (V2 16-Bit SNES)</h2>
-    <img class="map-img" src="assets/maps/world/expanded_world_live.png" alt="Embervale World Map" style="margin-bottom:14px;">
+    <img class="map-img" src="assets/maps/expanded_world_live.jpg" alt="Embervale World Map" style="margin-bottom:14px;">
+
+    <h3 style="margin-top:8px;">🩸 Blood Cult Sanctum Map (Lv.56 – Lv.62 · !blood)</h3>
+    <img class="map-img" src="assets/maps/blood_cult_map.jpg" alt="Blood Cult Sanctum Map" style="margin-bottom:14px;">
 
     <div class="grid-2" style="margin-bottom:14px;">
       <div class="card-mini"><h4>🌿 Region 1: Starter Village &amp; Swamp (Lv.1 – Lv.10)</h4><small>Campfire, Wandering Trader, gathering nodes, starter mobs, and Stone Golem. Portal: Swamp Ruins (Lv.15).</small></div>
       <div class="card-mini"><h4>⛰️ Region 2: Ironpeak Mine (Lv.15 – Lv.35)</h4><small>Command: <code>!mountain [top|mid|bot]</code>. Rich in Mithril Ore, Spider Carapace/Silk, Crystal Cores &amp; Lv.35 Ore Scorpion Boss. Portal: Ironpeak Cavern (Lv.40).</small></div>
       <div class="card-mini"><h4>🌲 Region 3: Whispering Riverwood (Lv.20 – Lv.32)</h4><small>Command: <code>!forest [top|mid|bot]</code>. 3 lanes guarded by Lv.32 Goblin Captains dropping full Goblin class gear. Portal: Goblin Town (Lv.30).</small></div>
-      <div class="card-mini"><h4>🌳 Region 4: Northern Ancient Grove (Lv.36 – Lv.47)</h4><small>Command: <code>!grove [top|mid|bot]</code>. Treants &amp; Flower Sprites drop Greater Potion mats; 3 Lv.47 Treant Elders guard top/mid/bot. Portal: Corrupted Forest (Lv.45).</small></div>
+      <div class="card-mini"><h4>🌳 Region 4: Northern Ancient Grove (Lv.36 – Lv.47)</h4><small>Command: <code>!grove [top|mid|bot]</code>. Neutral mobs (retaliate when hit); 3 Lv.47 Treant Elders guard top/mid/bot. Portal: Corrupted Forest (Lv.45).</small></div>
+      <div class="card-mini"><h4>🌋 Region 5: Obsidian Volcanic Rift (Lv.48 – Lv.54)</h4><small>Command: <code>!lava [top|mid|bot]</code> / <code>!tp lava</code>. Regional ×3 Terrain Burn (mitigate via <code>!use cooling_tonic</code>); summon Lv.54 Lava Eel via <code>!summon lava_eel</code>.</small></div>
+      <div class="card-mini"><h4>🩸 Region 6: Blood Cult Sanctum (Lv.56 – Lv.62)</h4><small>Command: <code>!blood [top|mid|bot]</code> / <code>!tp blood</code> (enter via North Dark Abyss Portal). Open endgame hunting zone with 3 Lv.61 Blood Bishops &amp; Lv.62 Arch Blood Demon.</small></div>
     </div>
 
     <h2>🎯 Category Common Drops (Inherited Automatically)</h2>
@@ -381,6 +386,18 @@
         { id: 'lava_eel', en: 'Lava Eel Summon Boss (Lv.54 · !summon lava_eel w/ Bait · 60s Limit · 5m CD)', src: 'assets/enemies/volcano/boss_lava_eel.png' },
       ],
     },
+    {
+      title: '🩸 Region 6: Blood Cult Sanctum (Lv.56 – Lv.62 · !blood · Open Endgame Hunting Zone)',
+      mobs: [
+        { id: 'blood_imp', en: 'Blood Imp (Lv.57–59 · HP 4,200 / ATK 390 / DEF 360 · 20% Phys & 30% Mag DR · Ranged 52px)', src: 'assets/enemies/blood_cult/blood_imp.png', goldText: '95 G · 2,200 XP', note: 'Demon unit (20% Phys DR + 30% Mag DR)' },
+        { id: 'blood_cultist_melee', en: 'Blood Cultist Melee (Lv.58–60 · HP 5,600 / ATK 450 / DEF 440 · 2% Lifesteal · Death Blast 100)', src: 'assets/enemies/blood_cult/blood_cultist_melee.png', goldText: '115 G · 2,550 XP', note: 'Cult unit (2% Lifesteal + 100 indiscriminate blast r=45px on death)' },
+        { id: 'blood_cultist_aoe', en: 'Blood Cultist AoE (Lv.58–60 · HP 4,400 / ATK 420 / DEF 330 · Ranged 75px AoE 36px · Death Blast 100)', src: 'assets/enemies/blood_cult/blood_cultist_aoe.png', goldText: '120 G · 2,650 XP', note: 'Cult unit (Ranged AoE + 2% Lifesteal + 100 indiscriminate blast r=45px on death)' },
+        { id: 'blood_thrall', en: 'Blood Thrall (Lv.57–59 · HP 3,900 / ATK 350 / DEF 310 · Death Blast 100 + Summons Lv.56 Blood Demon)', src: 'assets/enemies/blood_cult/blood_thrall.png', goldText: '100 G · 2,300 XP', note: 'Summons Lv.56 Blood Demon + 100 indiscriminate blast r=45px on death' },
+        { id: 'blood_demon', en: 'Blood Demon (Lv.56 · HP 5,200 / ATK 440 / DEF 410 · Summoned by Thrall · 20% Phys & 30% Mag DR)', src: 'assets/enemies/blood_cult/blood_demon.png', goldText: '85 G · 1,850 XP', note: 'Spawned when Blood Thrall dies; Demon unit (20% Phys DR + 30% Mag DR)' },
+        { id: 'blood_bishop', en: 'Blood Bishop Elite ×3 (Lv.61 · HP 18,500 / ATK 680 / DEF 650 · Every 3rd Atk 300 AoE r=25 · Death Blast 750)', src: 'assets/enemies/blood_cult/blood_bishop.png', goldText: '360 G · 7,200 XP', note: 'KB Immune · 2% Lifesteal · Every 3rd attack explodes each hit ally for 300 DMG (r=25px) · 750 indiscriminate death blast (r=55px)' },
+        { id: 'arch_blood_demon', en: 'Arch Blood Demon Boss (Lv.62 · HP 42,000 / ATK 880 / DEF 780 · AoE 45px · Death Blast 1,000)', src: 'assets/enemies/blood_cult/arch_blood_demon.png', goldText: '900 G · 18,000 XP', note: 'East Altar Boss · KB Immune · 20% Phys & 30% Mag DR · 2% Lifesteal · 1,000 indiscriminate death blast (r=65px)' },
+      ],
+    },
   ];
 
   const regionWrap = document.getElementById('regionLootWrap');
@@ -389,8 +406,8 @@
     let rows = '';
     for (const mob of reg.mobs) {
       const merged = LOOT.getTable({ enemyId: mob.id, type: mob.id });
-      const g = merged && merged.gold ? `${merged.gold[0]}–${merged.gold[1]} G` : '—';
-      const dStr = merged && merged.drops.length ? merged.drops.map(fmtDrop).join('<br>') : '<small>(No unique drops)</small>';
+      const g = mob.goldText || (merged && merged.gold ? `${merged.gold[0]}–${merged.gold[1]} G` : '—');
+      const dStr = merged && merged.drops.length ? merged.drops.map(fmtDrop).join('<br>') : (mob.note ? `<small>${mob.note}</small>` : '<small>(No unique drops)</small>');
       let spriteHtml = '';
       if (mob.src) spriteHtml = `<img class="mob-px" src="${mob.src}" alt="">`;
       else { const cid = 'ea_' + mob.id; spriteHtml = `<canvas id="${cid}" class="mob-px" width="32" height="32"></canvas>`; eaCanvases.push({ cid, id: mob.id }); }

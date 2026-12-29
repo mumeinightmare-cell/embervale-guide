@@ -46,13 +46,13 @@ const PASSIVES = [
   // STR Passives
   { id: 'str_30', stat: 'str', req: 30, n: 'TOUGHNESS',      zh: '堅韌體魄', icon: 'assets/skills/passive_str_30.png', desc: '最大 HP 永久 +15%、普攻傷害 +25%、5% 格擋（完全擋下該次攻擊）' },
   { id: 'str_60', stat: 'str', req: 60, n: 'BLOODLUST',      zh: '吸血戰意', icon: 'assets/skills/passive_str_60.png', desc: '近戰／STR 攻擊自動吸血 6%；受到敵人攻擊時觸發嘲諷（Taunt）、怪物傷害 -10% 與自身 DEF +40（3 秒內未再受擊則結束；與 STR 20/40 只取最高 DEF）' },
-  { id: 'str_90', stat: 'str', req: 90, n: 'UNBREAKABLE',    zh: '不屈戰神', icon: 'assets/skills/passive_str_90.png', desc: 'HP 低於 35% 時額外獲得 +15% 減傷與 +20% 攻擊力' },
+  { id: 'str_90', stat: 'str', req: 90, n: 'UNBREAKABLE',    zh: '不屈戰神', icon: 'assets/skills/passive_str_90.png', desc: 'HP 低於 35% 時額外獲得 +15% 減傷與 +20% 攻擊力；HP 低於 1% 時觸發鎖血 5 秒（60 秒 CD）' },
   // DEX Passives
   { id: 'dex_30', stat: 'dex', req: 30, n: 'SWIFTFOOT',      zh: '疾風步伐', icon: 'assets/skills/passive_dex_30.png', desc: '移動速度 +15%、攻擊速度加快 10%、閃避率 +10%' },
-  { id: 'dex_60', stat: 'dex', req: 60, n: 'CRITICAL EYE',   zh: '致命暴擊', icon: 'assets/skills/passive_dex_60.png', desc: '所有攻擊獲得 20% 暴擊率（1.6× 傷害）；每次受到敵人攻擊自動向後閃退 15px' },
+  { id: 'dex_60', stat: 'dex', req: 60, n: 'CRITICAL EYE',   zh: '致命暴擊', icon: 'assets/skills/passive_dex_60.png', desc: '所有攻擊獲得 20% 暴擊率（1.6× 傷害）；受到敵人攻擊時自動向後閃退 15px 並閃避下一次敵人攻擊（7 秒 CD）' },
   { id: 'dex_90', stat: 'dex', req: 90, n: 'PHANTOM REFLEX', zh: '幻影殘影', icon: 'assets/skills/passive_dex_90.png', desc: '閃避敵方攻擊成功時，立即反擊造成 100% 傷害' },
   // MAG Passives
-  { id: 'mag_30', stat: 'mag', req: 30, n: 'ELEMENTAL FLOW', zh: '元素共鳴', icon: 'assets/skills/passive_mag_30.png', desc: '所有技能冷卻時間額外 -10%' },
+  { id: 'mag_30', stat: 'mag', req: 30, n: 'ELEMENTAL FLOW', zh: '元素共鳴', icon: 'assets/skills/passive_mag_30.png', desc: '所有技能冷卻時間額外 -10%；每次技能命中均有獨立 10% 機率施加燃燒（2 秒）與 10% 機率施加冰凍（1 秒）' },
   { id: 'mag_60', stat: 'mag', req: 60, n: 'ARCANE SURGE',   zh: '魔力湧動', icon: 'assets/skills/passive_mag_60.png', desc: '每次施放技能自動回復自身 4% 最大 HP' },
   { id: 'mag_90', stat: 'mag', req: 90, n: 'ARCHMAGE',       zh: '大魔導師', icon: 'assets/skills/passive_mag_90.png', desc: '所有 MAG 技能傷害額外 +25%' },
   // FTH Passives
