@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embervale — Official Adventurer's Guide &amp; Wiki</title>
+<style>
+  :root {
+    --bg: #181a20; --paper: #e6d3a7; --paper-lt: #f5e9cb; --paper-dk: #cbb380;
+    --ink: #2b2118; --ink-soft: #6b5438; --border: #1c1714; --accent: #b04a2a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(circle at top, #282c38 0%, #16181f 65%); color: var(--ink); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; min-height: 100vh; }
+  .hero-header { background: linear-gradient(135deg, #251c16 0%, #3a291d 55%, #232733 100%); color: #fff1b8; border-bottom: 4px solid #120e0b; padding: 18px 20px 14px; box-shadow: 0 4px 18px rgba(0,0,0,0.45); }
+  .hero-inner { max-width: 1120px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .brand h1 { margin: 0; font-size: 24px; color: #ffe58f; text-shadow: 2px 2px 0 #120e0b; }
+  .brand p { margin: 3px 0 0; font-size: 13px; color: #d9c393; }
+  .search-wrap { display: flex; gap: 8px; align-items: center; flex: 1; max-width: 440px; min-width: 240px; }
+  #globalSearch { width: 100%; padding: 8px 12px; border: 2px solid #120e0b; background: #f5e9cb; color: #2b2118; font-size: 14px; font-weight: bold; outline: none; }
+  .clear-btn, .lang-btn { padding: 8px 11px; border: 2px solid #120e0b; background: #b04a2a; color: #fff1b8; font-weight: bold; cursor: pointer; text-decoration: none; white-space: nowrap; font-size: 13px; }
+  .lang-btn { background: #2b5c8f; }
+  .nav-bar { position: sticky; top: 0; z-index: 40; background: #1f222b; border-bottom: 3px solid #120e0b; padding: 8px 16px; box-shadow: 0 3px 10px rgba(0,0,0,0.35); }
+  .nav-inner { max-width: 1120px; margin: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button.nav-tab { padding: 7px 14px; border: 2px solid #120e0b; background: #d9c393; color: #2b2118; font-weight: bold; font-size: 13px; cursor: pointer; }
+  button.nav-tab.active { background: #b04a2a; color: #fff1b8; }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  button.sub-tab { padding: 5px 11px; border: 2px solid #3a2e24; background: var(--paper-lt); color: var(--ink); font-weight: bold; font-size: 12px; cursor: pointer; }
+  button.sub-tab.active { background: #3a2e24; color: #fff1b8; }
+  .wrap { max-width: 1120px; margin: 20px auto 48px; padding: 0 16px; }
+  .panel { background: var(--paper); border: 3px solid var(--border); box-shadow: 6px 6px 0 var(--border); padding: 20px 24px; margin-bottom: 20px; }
+  .panel.hidden, .hidden { display: none !important; }
+  h2 { font-size: 18px; margin: 0 0 12px; padding-bottom: 4px; border-bottom: 3px solid #9e8356; color: #2b1d12; }
+  h3 { font-size: 14px; margin: 16px 0 8px; padding: 4px 10px; background: #3a2e24; color: #fff1b8; display: inline-block; border: 1px solid #120e0b; }
+  .note { background: var(--paper-lt); border: 2px solid #9e8356; padding: 10px 14px; font-size: 13px; margin: 8px 0 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .card-mini { background: var(--paper-lt); border: 2px solid #5c3921; padding: 12px 14px; }
+  .card-mini h4 { margin: 0 0 6px; font-size: 15px; color: #3a2214; }
+  .tbl-wrap { overflow-x: auto; margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--paper-lt); border: 2px solid #3a2e24; }
+  th { text-align: left; background: var(--paper-dk); border-bottom: 2px solid #3a2e24; padding: 6px 8px; font-size: 13px; white-space: nowrap; }
+  td { border-bottom: 1px solid #bca374; padding: 6px 8px; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  code { background: #e6d3a7; padding: 1px 5px; border: 1px solid #9e8356; font-size: 12px; font-family: Consolas, monospace; color: #2b1d12; }
+  small { color: var(--ink-soft); }
+  .ico { width: 28px; height: 28px; image-rendering: pixelated; vertical-align: middle; margin-right: 6px; background: #232733; border: 1px solid #1c1714; padding: 2px; border-radius: 3px; object-fit: contain; }
+  .ico-sm { width: 20px; height: 20px; image-rendering: pixelated; vertical-align: middle; margin-right: 4px; background: #232733; border: 1px solid #1c1714; padding: 1px; border-radius: 2px; object-fit: contain; }
+  .mob-cell { display: flex; align-items: center; gap: 8px; }
+  .mob-px { width: 36px; height: 36px; image-rendering: pixelated; background: #232733; border: 2px solid #1c1714; border-radius: 4px; flex-shrink: 0; object-fit: contain; padding: 2px; }
+  .boss-px { width: 56px; height: 56px; image-rendering: pixelated; background: #1a1d26; border: 2px solid #1c1714; border-radius: 4px; flex-shrink: 0; object-fit: contain; padding: 3px; }
+  .map-img { width: 100%; height: auto; display: block; border: 3px solid #1c1714; image-rendering: pixelated; background: #141821; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border: 1px solid #1c1714; vertical-align: middle; margin-right: 6px; }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 6px; border: 1px solid #3a2e24; background: #e6d3a7; margin-right: 4px; font-weight: bold; }
+  .badge.dark { background: #232733; color: #fff1b8; border-color: #120e0b; }
+  .badge.quest { background: #8cc253; color: #1c1714; }
+  .badge.gold { background: #ffe999; color: #5c3921; }
+  .badge.purple { background: #7b3fa0; color: #fff1b8; }
+  .badge.red { background: #b5483a; color: #fff1b8; }
+  .stat-box { background: #ecdbb3; border: 2px solid #3a2e24; padding: 14px 16px; margin-bottom: 16px; }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 8px 0 12px; }
+  .pcard { background: var(--paper-lt); border: 2px solid #5c3921; padding: 8px 10px; font-size: 13px; display: flex; align-items: flex-start; gap: 8px; }
+  .ptag { display: inline-block; font-size: 11px; padding: 1px 6px; background: #3a2e24; color: #fff1b8; font-weight: bold; margin-right: 6px; }
+  .raid-card { background: #ecdbb3; border: 3px solid #2b2118; padding: 16px 18px; margin-bottom: 20px; box-shadow: 4px 4px 0 rgba(28,23,20,0.35); }
+  .raid-top { display: grid; grid-template-columns: minmax(260px, 1.15fr) 1.35fr; gap: 16px; align-items: start; margin-bottom: 12px; }
+  @media (max-width: 780px) { .raid-top { grid-template-columns: 1fr; } }
+  .boss-strip { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+  .boss-chip { display: flex; align-items: center; gap: 8px; background: var(--paper-lt); border: 2px solid #5c3921; padding: 6px 10px; flex: 1; min-width: 220px; font-size: 12.5px; }
+  .mech-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+  .mech-list li { margin-bottom: 4px; }
+  .search-hit-banner { background: #232733; color: #ffe58f; padding: 8px 14px; border: 2px solid #120e0b; margin-bottom: 14px; font-size: 13px; font-weight: bold; }
+  footer { text-align: center; color: #a8997d; font-size: 12px; padding: 14px; }
+</style>
+</head>
+<body>
+
+<header class="hero-header">
+  <div class="hero-inner">
+    <div class="brand">
+      <h1>⚔️ EMBERVALE — Official Adventurer's Guide</h1>
+      <p>Interactive Stream Idle RPG Wiki | Live-synced Skills, Gear, Monsters, 4 Raids &amp; Full Pixel Art</p>
+    </div>
+    <div class="search-wrap">
+      <input id="globalSearch" type="text" placeholder="🔍 Search skills, weapons, armors, mobs, raids...">
+      <button class="clear-btn" id="clearSearch">Clear</button>
+      <a class="lang-btn" href="panel.html" style="background:#b45309;">🔍 Live Character Panel</a>
+      <a class="lang-btn" href="index.html">繁體中文</a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-inner" id="mainNav">
+    <button class="nav-tab active" data-page="start">🏠 Getting Started &amp; Commands</button>
+    <button class="nav-tab" data-page="world">🗺️ World Map &amp; Region Drops</button>
+    <button class="nav-tab" data-page="skills">⚡ Skills &amp; Passives</button>
+    <button class="nav-tab" data-page="gear">🗡️ Weapons, Armors &amp; Accessories</button>
+    <button class="nav-tab" data-page="items">📦 Materials, Potions &amp; Dismantle</button>
+    <button class="nav-tab" data-page="raids">🏆 4 Raids &amp; Boss Guides</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="searchBanner" class="search-hit-banner hidden"></div>
+
+  <!-- PAGE 1: START & COMMANDS -->
+  <section class="panel" data-page-sec="start">
+    <h2>🏠 Beginner's Guide &amp; Core Rules</h2>
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div class="card-mini">
+        <h4>🌱 Newbie Protection (Lv.1 – Lv.14)</h4>
+        <small>Before Lv.15, heroes focus on starter mobs (ignoring Ironpeak Mine mobs) and can preview all <strong>&lt;40-stat Active Skills</strong> (excluding 30-stat Passives).</small>
+      </div>
+      <div class="card-mini">
+        <h4>📈 Leveling &amp; Over-Level Cap (Max Lv.60)</h4>
+        <small>Gain <strong>+3 Stat Points</strong> per level (single-stat cap 182). If your real level is <strong>&gt;10 levels above a region</strong>, kills grant <strong>1 EXP</strong>, while <strong>all loot &amp; gear drop rates remain 100% unchanged</strong>.</small>
+      </div>
+      <div class="card-mini">
+        <h4>🧪 Auto-Potions &amp; Free Equip</h4>
+        <small>Heroes auto-drink potions below <strong>50% HP</strong> (shared 10s CD; Basic Potion first by default — change with <code>!pot</code>). Gear has <strong>no equip level lock</strong>.</small>
+      </div>
+    </div>
+
+    <h3>🌱 Essential Starter Commands (Start Here!)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>!join [sword|bow|staff|two-hand]</code></td><td>Join the game with your starter weapon (any command also auto-joins)</td></tr>
+          <tr><td><code>!sword</code> <code>!bow</code> <code>!staff</code> <code>!two-hand</code> / <code>!equip &lt;w1&gt; [w2]</code></td><td>Switch weapons: 1H, Two-Hand (<code>!equip 2h &lt;w&gt;</code>, ×1.5 ATK), Dual-Wield (<code>!equip 2 &lt;w&gt;</code>, ×2.0 ATK), or <strong>mix-and-match 2 different 1H weapons/shields</strong> (excludes bows, greatswords, daggers)</td></tr>
+          <tr><td><code>!str 3</code> <code>!dex 3</code> <code>!mag 3</code> <code>!fth 3</code> / <code>!auto</code> / <code>!reset</code></td><td>Spend stat points / toggle auto-spend / full stat respec (spending points never overwrites your skill bar)</td></tr>
+          <tr><td><code>!fight [specific enemy]</code></td><td>Fight &amp; prioritize <strong>any specific enemy across all regions</strong> (e.g. <code>!fight archer</code>, <code>!fight iron_golem</code>, <code>!fight elder</code>, <code>!fight bishop</code>, <code>!fight slime</code> — auto-routes to that mob's region!)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>⚙️ Advanced Commands (Skills, Regions, Teleport, Crafting &amp; Raids)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>!change_skill{1-6}_{stat}_{req}</code></td><td>Equip an unlocked active skill into slots 1–6 (e.g. <code>!change_skill1_str_40</code>, <code>!change_skill2_mag_50</code>)</td></tr>
+          <tr><td><code>!chop</code> <code>!mine</code> <code>!fish</code> <code>!camp</code></td><td>Idle gathering loops: Wood / Ore / Fish / Campfire Rest (5% HP/s)</td></tr>
+          <tr><td><code>!forest</code> / <code>!mountain</code> / <code>!swamp</code> / <code>!grove</code> / <code>!blood</code></td><td>Travel to overworld regions (supports <code>top|mid|bot</code> &amp; specific mob target); <code>!blood</code> enters the Lv.56–62 Blood Cult open zone via the northern dark portal (no level lock)</td></tr>
+          <tr><td><code>!tp &lt;location&gt; [top|mid|bot]</code></td><td>Pay Gold based on distance (<code>dist × 0.25G</code>, min 10G) to teleport instantly to <code>camp/forest/swamp/mine/grove/blood</code> (<code>!tp blood</code> bills by distance to the Blood Portal)</td></tr>
+          <tr><td><code>!gear</code> / <code>!inv</code> / <code>!me</code> / <code>!stats</code> (<code>!stat</code>)</td><td>Inspect 6-slot gear (replaces bottom Raid HUD for in-raid members) / full bag Sub-Window (5m CD, 50 items/page) / focus hero. <strong>Idle >45m auto-saves &amp; rests off-screen — type any command anytime to return!</strong></td></tr>
+          <tr><td><code>!craft &lt;item&gt; [qty|all]</code> / <code>!craftlist</code></td><td>Craft potions, materials &amp; gear (Potions / Wood / Stone = 0 Gold); <code>!craftlist</code> opens a Sub-Window showing <strong>5s Craftable (READY!) → 5s Missing Mats</strong></td></tr>
+          <tr><td><code>!pot basic|greater|superior</code></td><td>Choose which potion to drink first (default Basic 10%; falls back automatically if out). Use <code>!throw pot at team</code> to heal teammates</td></tr>
+          <tr><td><code>!dismantle fish [qty|all]</code></td><td>Dismantle every <strong>5 Fish</strong> into <strong>1 Fish Bone</strong></td></tr>
+          <tr><td><code>!trader</code> / <code>!buy</code> / <code>!sell</code> / <code>!quest</code></td><td>Visit the regional Wandering Trader to buy/sell or accept/turn in quests</td></tr>
+          <tr><td><code>!auto_upgrade_set</code> / <code>!autosell_lowertier_set</code></td><td>Auto-equip highest-tier armor set / auto-sell lower-tier armor sets (never touches weapons)</td></tr>
+          <tr><td><code>!team</code> / <code>!join group @leader</code> / <code>!set teamheal 70%</code></td><td>Form a 2–6 player party and set healer ally HP threshold</td></tr>
+          <tr><td><code>!raid swamp|forest|mine|grove</code> / <code>!solo ...</code></td><td>Start a 2–6p Team Raid (10m CD) or Solo Raid (independent 30m CD per dungeon)</td></tr>
+          <tr><td><code>!heal pillar 1-5</code> / <code>!destory_root</code></td><td>Raid mechanics: break Goblin Warlord heal pillars / leader unlocks Corrupted Forest's 3 purple roots</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>📊 Player EXP, HP &amp; Defense Formulas</h3>
+    <div class="grid-2">
+      <div class="card-mini">
+        <h4>Leveling &amp; Regen (Lv.1 → Lv.60)</h4>
+        <ul class="mech-list">
+          <li><strong>XP Needed</strong>: <code>40 + 15 × lvl^2.2</code></li>
+          <li>Lv.1→2: <strong>55</strong> | Lv.10: <strong>2,417</strong> | Lv.20: <strong>10,967</strong> | Lv.30: <strong>26,716</strong> | Lv.40: <strong>50,257</strong> | Lv.50: <strong>82,044</strong> | Lv.59→60: <strong>118,448</strong></li>
+          <li><strong>HP Regen</strong>: Camp 5%/s | Idle 1.2%/s | Combat <code>0.4% + 0.04%×FTH</code>/s (FTH 60 passive adds +1.5%/s)</li>
+        </ul>
+      </div>
+      <div class="card-mini">
+        <h4>Max HP &amp; Mitigation</h4>
+        <ul class="mech-list">
+          <li><strong>MaxHP</strong>: <code>(30 + 3×STR + 2×FTH + 4×lvl + GearHP) × (STR≥30 ? 1.15 : 1)</code></li>
+          <li><strong>Armor DEF DR</strong>: <code>min(65%, DEF / (DEF + 60))</code></li>
+          <li><strong>All-In Lv.60 Bonuses (182 Stat)</strong>: STR up to 30% DR | DEX up to 30% Dodge (+10% passive) | MAG up to +30% Skill DMG &amp; -20% CD (+10% passive) | FTH 182 permanent party buff</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: WORLD MAP & REGIONAL DROPS -->
+  <section class="panel hidden" data-page-sec="world">
+    <h2>🗺️ Embervale Continent Map (V2 16-Bit SNES)</h2>
+    <img class="map-img" src="assets/maps/world/expanded_world_live.png" alt="Embervale World Map" style="margin-bottom:14px;">
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="card-mini"><h4>🌿 Region 1: Starter Village &amp; Swamp (Lv.1 – Lv.10)</h4><small>Campfire, Wandering Trader, gathering nodes, starter mobs, and Stone Golem. Portal: Swamp Ruins (Lv.15).</small></div>
+      <div class="card-mini"><h4>⛰️ Region 2: Ironpeak Mine (Lv.15 – Lv.35)</h4><small>Command: <code>!mountain [top|mid|bot]</code>. Rich in Mithril Ore, Spider Carapace/Silk, Crystal Cores &amp; Lv.35 Ore Scorpion Boss. Portal: Ironpeak Cavern (Lv.40).</small></div>
+      <div class="card-mini"><h4>🌲 Region 3: Whispering Riverwood (Lv.20 – Lv.32)</h4><small>Command: <code>!forest [top|mid|bot]</code>. 3 lanes guarded by Lv.32 Goblin Captains dropping full Goblin class gear. Portal: Goblin Town (Lv.30).</small></div>
+      <div class="card-mini"><h4>🌳 Region 4: Northern Ancient Grove (Lv.36 – Lv.47)</h4><small>Command: <code>!grove [top|mid|bot]</code>. Treants &amp; Flower Sprites drop Greater Potion mats; 3 Lv.47 Treant Elders guard top/mid/bot. Portal: Corrupted Forest (Lv.45).</small></div>
+    </div>
+
+    <h2>🎯 Category Common Drops (Inherited Automatically)</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:28%">Enemy Category</th><th>Common Drops &amp; Rates</th></tr></thead>
+        <tbody id="catLootBody"></tbody>
+      </table>
+    </div>
+
+    <h2>🐾 Regional Bestiary &amp; Drop Tables (Low → High Level)</h2>
+    <div id="regionLootWrap"></div>
+  </section>
+
+  <!-- PAGE 3: SKILLS & PASSIVES -->
+  <section class="panel hidden" data-page-sec="skills">
+    <h2>⚡ Active Skills &amp; Auto-Passives</h2>
+    <div class="note">
+      • <strong>Active Skills (10 / 20[AoE] / 40 / 50[AoE] / 70 / 80 / 100 Stat — 7 per stat)</strong>: 20 &amp; 50 are friendly-fire-free AoE. Equip via <code>!change_skill{1-6}_{stat}_{req}</code>.<br>
+      • <strong>Auto-Active Passives (30 / 60 / 90 Stat)</strong>: Always active permanently once unlocked — zero skill slots required!<br>• <strong>Dual-Stat 60 Extra Passives (6 Hybrid Combos)</strong>: Reaching <strong>60 in any two stats</strong> automatically unlocks an extra hybrid passive!
+    </div>
+    <div class="sub-tabs" id="skillSubTabs">
+      <button class="sub-tab active" data-st="all">All 4 Stats</button>
+      <button class="sub-tab" data-st="str">💪 STR</button>
+      <button class="sub-tab" data-st="dex">🏹 DEX</button>
+      <button class="sub-tab" data-st="mag">🔮 MAG</button>
+      <button class="sub-tab" data-st="fth">✨ FTH</button>
+    </div>
+    <div id="skillsContainer"></div>
+  </section>
+
+  <!-- PAGE 4: WEAPONS, ARMORS & ACCESSORIES -->
+  <section class="panel hidden" data-page-sec="gear">
+    <h2>🗡️ Weapons, Armor Sets &amp; Accessories</h2>
+    <div class="note">
+      • <strong>No Equip Level Lock</strong>: Level tags indicate stat tier &amp; dungeon sync scaling.<br>
+      • <strong>Dual-Wield &amp; Mix-and-Match</strong>: All 1H weapons &amp; shields can be dual-wielded (<code>!equip 2 &lt;w&gt;</code> ×2.0 ATK) or mixed (<code>!equip &lt;w1&gt; &lt;w2&gt;</code>, both perks active), or two-handed (<code>!equip 2h &lt;w&gt;</code> ×1.5 ATK).
+    </div>
+    <div class="sub-tabs" id="gearSubTabs">
+      <button class="sub-tab active" data-gview="all">Show All</button>
+      <button class="sub-tab" data-gview="weapons">🗡️ Weapons (Low → High Lv)</button>
+      <button class="sub-tab" data-gview="armors">🛡️ Armor Sets &amp; Accessories</button>
+    </div>
+    <div id="weaponsSection">
+      <h2>⚔️ Weapon Catalog (5 Categories, Sorted Low → High Lv)</h2>
+      <div id="weapCatWrap"></div>
+    </div>
+    <div id="armorsSection">
+      <h2>🛡️ Armor Sets &amp; Accessories (Grouped by Region &amp; Level)</h2>
+      <div id="armorCatWrap"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: MATERIALS, POTIONS & DISMANTLE -->
+  <section class="panel hidden" data-page-sec="items">
+    <h2>🧪 Potions &amp; Refined Materials (!craft &lt;name&gt; [qty|all])</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Type</th><th>Recipe Cost</th><th>Effect / Usage</th></tr></thead>
+        <tbody id="craftBody"></tbody>
+      </table>
+    </div>
+
+    <h2>♻️ Dismantle Rules (!dismantle &lt;item&gt; [qty|all])</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Source Item</th><th>Type</th><th>Output Materials</th></tr></thead>
+        <tbody id="disBody"></tbody>
+      </table>
+    </div>
+
+    <h2>📦 Full Materials Registry</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Name (with PNG)</th><th>ID</th><th>Category</th><th>Notes</th></tr></thead>
+        <tbody id="matBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PAGE 6: RAIDS & BOSSES -->
+  <section class="panel hidden" data-page-sec="raids">
+    <h2>🏆 4 Raids, Boss Mechanics &amp; Chest Drop Tables</h2>
+    <div class="note">
+      • <strong>Team Raid (<code>!raid</code>)</strong>: 2–6 players, personal chest per member on clear (auto-TP out after 10s), <strong>10m team CD</strong>.<br>
+      • <strong>Solo Raid (<code>!solo</code>)</strong>: Independent <strong>30m CD per dungeon</strong>.<br>
+      • <strong>Raid Mob Material Drops</strong>: Not just Clear Chests — <strong>all Raid enemies also drop matching Raid Materials</strong>!<br>• <strong>Level Sync</strong>: Only base ATK/DEF/HP scale down; <strong>all weapon/armor/set perks, race bonuses &amp; unlocked skills stay 100% active</strong>.
+    </div>
+    <div class="sub-tabs" id="raidSubTabs">
+      <button class="sub-tab active" data-raid="all">All 4 Raids</button>
+    </div>
+    <div id="raidContainer"></div>
+  </section>
+</main>
+
+<footer>Embervale — 16-Bit Pixel Idle RPG Stream Overlay | Live-synced Adventurer's Guide.</footer>
+
+<script>
+  const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
+  const WEAPONS = {};
+</script>
+<script src="js/util.js"></script>
+<script src="js/skills.js"></script>
+<script src="assets/enemies/enemies_assets.js"></script>
+<script src="js/materials.js"></script>
+<script src="js/loot.js"></script>
+<script src="js/recipes.js"></script>
+<script src="js/crafting.js"></script>
+<script src="js/dismantle.js"></script>
+<script src="js/chest.js"></script>
+
+<script>
+(() => {
+  const imgTag = (src, sm = false) => src ? `<img class="${sm ? 'ico-sm' : 'ico'}" src="${src}" alt="">` : '';
+  const matLabel = (id, sm = true) => {
+    const m = MATERIALS.get(id);
+    if (m) return `${m.icon ? imgTag(m.icon, sm) : `<span class="swatch" style="background:${m.col}"></span>`}<strong>${m.en}</strong>`;
+    if (id === 'fish') return '<strong>FISH</strong>';
+    if (id === 'wood') return '<strong>WOOD</strong>';
+    if (id === 'ore') return '<strong>ORE</strong>';
+    if (id === 'gold') return '<strong style="color:#a86b08">💰 GOLD</strong>';
+    return `<code>${id}</code>`;
+  };
+  const fmtDrop = d => {
+    const qty = d.qty[0] === d.qty[1] ? `×${d.qty[0]}` : `×${d.qty[0]}–${d.qty[1]}`;
+    const pct = (Math.round(d.chance * 1000) / 10) + '%';
+    const q = d.questId ? ' <span class="badge quest">Quest Only</span>' : '';
+    return `${matLabel(d.id, true)} ${qty} (${pct})${q}`;
+  };
+
+  // 1. World & Regional Drops
+  const catLootBody = document.getElementById('catLootBody');
+  const CAT_EN = { skeleton: 'All Skeletons (skeleton)', goblin: 'All Goblins (goblin)' };
+  for (const [cid, tbl] of Object.entries(LOOT.CATEGORY_TABLES)) {
+    catLootBody.innerHTML += `<tr><td><strong>${CAT_EN[cid] || cid}</strong></td><td>${tbl.drops.map(fmtDrop).join('<br>') || '—'}</td></tr>`;
+  }
+
+  const MOB_REGIONS = [
+    {
+      title: '🌿 Region 1: Starter Village & Swamp (Lv.1 – Lv.10)',
+      mobs: [
+        { id: 'slime', en: 'Slime (Lv.1)', src: 'assets/enemies/starter/slime.png' },
+        { id: 'goblin', en: 'Starter Goblin (Lv.3)', src: 'assets/enemies/starter/goblin.png' },
+        { id: 'skeleton', en: 'Skeleton (Lv.6)', src: 'assets/enemies/starter/skeleton.png' },
+        { id: 'golem', en: 'Stone Golem Boss (Lv.10)', src: 'assets/enemies/starter/golem.png' },
+      ],
+    },
+    {
+      title: '⛰️ Region 2: Ironpeak Mine (Lv.15 – Lv.35)',
+      mobs: [
+        { id: 'cave_bat', en: 'Cave Bat (Lv.15)', src: 'assets/enemies/mine/cave_bat.png' },
+        { id: 'ore_slime', en: 'Ore Slime (Lv.17)', src: 'assets/enemies/mine/ore_slime.png' },
+        { id: 'acid_slime', en: 'Acid Slime (Lv.18)', src: 'assets/enemies/mine/acid_slime.png' },
+        { id: 'cave_spider', en: 'Cave Spider (Lv.19)', src: 'assets/enemies/mine/cave_spider.png' },
+        { id: 'undead_miner', en: 'Undead Miner (Lv.22)', src: 'assets/enemies/mine/undead_miner.png' },
+        { id: 'rock_worm', en: 'Rock Worm (Lv.24)', src: 'assets/enemies/mine/rock_worm.png' },
+        { id: 'iron_golem', en: 'Iron Golem (Lv.27)', src: 'assets/enemies/mine/iron_golem.png' },
+        { id: 'crystal_golem', en: 'Crystal Golem (Lv.28)', src: 'assets/enemies/mine/crystal_golem.png' },
+        { id: 'ore_scorpion', en: 'Ore Scorpion Boss (Lv.35)', src: 'assets/enemies/mine/ore_scorpion.png' },
+      ],
+    },
+    {
+      title: '🌲 Region 3: Whispering Riverwood (Lv.20 – Lv.32)',
+      mobs: [
+        { id: 'goblin_peon', en: 'Goblin Peon (Lv.20)', kind: 'ea' },
+        { id: 'goblin_archer', en: 'Goblin Archer (Lv.22)', kind: 'ea' },
+        { id: 'goblin_wizard_fire', en: 'Goblin Wizard - Fire (Lv.24)', kind: 'ea' },
+        { id: 'goblin_wizard_water', en: 'Goblin Wizard - Water (Lv.24)', kind: 'ea' },
+        { id: 'goblin_wizard_ice', en: 'Goblin Wizard - Ice (Lv.24)', kind: 'ea' },
+        { id: 'goblin_wizard_wind', en: 'Goblin Wizard - Wind (Lv.24)', kind: 'ea' },
+        { id: 'goblin_assassin', en: 'Goblin Assassin (Lv.25)', kind: 'ea' },
+        { id: 'goblin_healer', en: 'Goblin Healer (Lv.25)', kind: 'ea' },
+        { id: 'goblin_shield', en: 'Goblin Shield Guard (Lv.26)', kind: 'ea' },
+        { id: 'goblin_captain', en: 'Goblin Captain Elite (Lv.32)', kind: 'ea' },
+      ],
+    },
+    {
+      title: '🌳 Region 4: Northern Ancient Grove (Lv.36 – Lv.47)',
+      mobs: [
+        { id: 'treant', en: 'Treant (Lv.36–41)', src: 'assets/enemies/treant_forest/treant.png' },
+        { id: 'flower_sprite', en: 'Flower Sprite (Lv.38–44 · Ranged + 25% Poison)', src: 'assets/enemies/treant_forest/flower_sprite.png' },
+        { id: 'treant_elder', en: 'Treant Elder Field Boss ×3 (Lv.47 · 5s +30% ATK & 5% Heal · >50px Root 250 DMG)', src: 'assets/enemies/treant_forest/treant_elder.png' },
+      ],
+    },
+  ];
+
+  const regionWrap = document.getElementById('regionLootWrap');
+  const eaCanvases = [];
+  for (const reg of MOB_REGIONS) {
+    let rows = '';
+    for (const mob of reg.mobs) {
+      const merged = LOOT.getTable({ enemyId: mob.id, type: mob.id });
+      const g = merged && merged.gold ? `${merged.gold[0]}–${merged.gold[1]} G` : '—';
+      const dStr = merged && merged.drops.length ? merged.drops.map(fmtDrop).join('<br>') : '<small>(No unique drops)</small>';
+      let spriteHtml = '';
+      if (mob.src) spriteHtml = `<img class="mob-px" src="${mob.src}" alt="">`;
+      else { const cid = 'ea_' + mob.id; spriteHtml = `<canvas id="${cid}" class="mob-px" width="32" height="32"></canvas>`; eaCanvases.push({ cid, id: mob.id }); }
+      rows += `<tr><td><div class="mob-cell">${spriteHtml}<div><strong>${mob.en}</strong><br><code>${mob.id}</code></div></div></td><td style="white-space:nowrap">${g}</td><td>${dStr}</td></tr>`;
+    }
+    regionWrap.innerHTML += `<h3>${reg.title}</h3><div class="tbl-wrap"><table><thead><tr><th style="width:34%">Monster</th><th style="width:12%">Gold</th><th>Drops &amp; Rates (incl. Category Drops)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  if (typeof ENEMIES_ART !== 'undefined' && ENEMIES_ART.load) {
+    ENEMIES_ART.load('assets/enemies/').then(() => {
+      for (const item of eaCanvases) {
+        const cv = document.getElementById(item.cid); if (!cv) continue;
+        const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
+        ENEMIES_ART.draw(c, item.id, 16, 30, { scale: 1.15 });
+      }
+    });
+  }
+
+  // 2. Skills & Passives
+  const SKILL_META = {
+    str: { title: '💪 STR — Strength (Melee / Tank / Taunt / Lifesteal)', col: '#c04838' },
+    dex: { title: '🏹 DEX — Dexterity (Ranged / Crit / Bleed / Dodge Counter)', col: '#3a8c4e' },
+    mag: { title: '🔮 MAG — Magic (Elemental / Wide AoE / CDR / Shield)', col: '#3b73b9' },
+    fth: { title: '✨ FTH — Faith (Healing / Team Aura / Holy / Revive)', col: '#b07d1a' },
+  };
+  const KIND_EN = { dmg: 'Single Target', aoe: 'AoE (No FF)', heal: 'Single Heal', groupheal: 'Party Heal', buff: 'ATK Buff', shield: 'Shield' };
+  const skillEffectText = sk => {
+    const parts = [`Power ${sk.pow}×`];
+    if (sk.ranged) parts.push('Ranged');
+    if (sk.aoeR) parts.push(`Radius ${sk.aoeR}px`);
+    if (sk.kb) parts.push(`KB ${sk.kb}px`);
+    if (sk.tauntDur) parts.push(`Taunt ${sk.tauntDur}s`);
+    if (sk.mobDmgDown) parts.push(`Mob DMG -${Math.round(sk.mobDmgDown * 100)}%`);
+    if (sk.defBuff) parts.push(`DEF +${sk.defBuff}`);
+    if (sk.bleed) parts.push(`Bleed ${sk.bleed}s`);
+    if (sk.channelDur) parts.push(`Channel ${sk.channelDur}s (1 spin/s; locks other skills)`);
+    if (sk.armorBreakPct) parts.push(`Armor Break -${Math.round(sk.armorBreakPct * 100)}% DEF (${sk.armorBreakDur || 2}s)`);
+    if (sk.stunDur) parts.push(`${sk.stunChance ? Math.round(sk.stunChance * 100) + '% ' : ''}Stun ${sk.stunDur}s`);
+    if (sk.freezeDur) parts.push(`Freeze ${sk.freezeDur}s`);
+    if (sk.burnDur) parts.push(`Burn ${sk.burnDur}s (MAG magic DoT)`);
+    if (sk.dashBack) parts.push(`Dash Back ${sk.dashBack}px`);
+    if (sk.aspdBonus) parts.push(`ASPD +${Math.round(sk.aspdBonus * 100)}% (${sk.aspdDur || 3}s)`);
+    if (sk.cloneDur) parts.push(`Threat -1 + Phantom Decoy (${sk.cloneDist || 20}px) taunts ${sk.cloneDur}s`);
+    if (sk.slowPct) parts.push(`Slow -${Math.round(sk.slowPct * 100)}% (${sk.debuffDur || 5}s)`);
+    if (sk.vulnPct) parts.push(`Vulnerable +${Math.round(sk.vulnPct * 100)}% (${sk.vulnDur || 5}s)`);
+    if (sk.lifesteal) parts.push(`Lifesteal ${Math.round(sk.lifesteal * 100)}%`);
+    if (sk.bonusShield) parts.push(`Shield ${sk.bonusShield}×`);
+    if (sk.healPulse) parts.push(`Heal Pulse ${sk.healPulse}×`);
+    if (sk.teamHotPct) parts.push(`Team HoT ${Math.round(sk.teamHotPct * 100)}%/s (${sk.teamHotDur || 5}s)`);
+    if (sk.selfInvulnDur) parts.push(`Self Invulnerable ${sk.selfInvulnDur}s`);
+    if (sk.kind === 'buff') parts.push(`${sk.selfOnly ? 'Self' : 'Party'} +${Math.round(sk.pow * 100)}% ATK (${sk.dur || 8}s)`);
+    return parts.join(' | ');
+  };
+  const skillsBox = document.getElementById('skillsContainer');
+  for (const st of ['str', 'dex', 'mag', 'fth']) {
+    const m = SKILL_META[st];
+    const passives = PASSIVES.filter(p => p.stat === st);
+    const extras = (typeof EXTRA_SKILLS !== 'undefined') ? Object.values(EXTRA_SKILLS).filter(e => e.stat === st) : [];
+    const actives = Object.entries(SKILLS).filter(([, s]) => s.stat === st).sort((a, b) => a[1].req - b[1].req);
+    const pHtml = passives.map(p => `<div class="pcard">${p.icon ? `<img class="ico" src="${p.icon}" alt="">` : ''}<div><div><span class="ptag">${st.toUpperCase()} ${p.req}</span><strong>${p.n}</strong></div><div style="margin-top:3px;color:#5c3921;">${p.descEn || p.desc}</div></div></div>`).join('')
+      + extras.map(ex => `<div class="pcard" style="border-color:#b07d1a;background:#fff4d2;">${ex.icon ? `<img class="ico" src="${ex.icon}" alt="">` : ''}<div><div><span class="ptag" style="background:#b07d1a;">${st.toUpperCase()} ${ex.req} BONUS</span><strong>${ex.n}</strong></div><div style="margin-top:3px;color:#5c3921;">${ex.descEn || ex.desc}</div></div></div>`).join('');
+    const aHtml = actives.map(([id, sk]) => `<tr><td><span class="badge dark" style="background:${m.col}">${st.toUpperCase()} ${sk.req}</span></td><td>${sk.icon ? `<img class="ico" src="${sk.icon}" alt="">` : ''}<strong>${sk.n}</strong></td><td><code>!change_skill1_${st}_${sk.req}</code></td><td>${KIND_EN[sk.kind] || sk.kind}</td><td>${sk.cd}s</td><td>${skillEffectText(sk)}</td></tr>`).join('');
+    skillsBox.innerHTML += `<div class="stat-box" data-st-sec="${st}"><h2 style="color:${m.col};border-color:${m.col};">${m.title}</h2><h3>🌟 Auto-Active Passives (30 / 60 / 90 Stat)</h3><div class="pgrid">${pHtml}</div><h3>⚔️ Active Skills (10 / 20 / 40 / 50 / 70 / 80 / 100 Stat)</h3><div class="tbl-wrap"><table><thead><tr><th>Req</th><th>Skill Name</th><th>Equip Example</th><th>Type</th><th>CD</th><th>Effects</th></tr></thead><tbody>${aHtml}</tbody></table></div></div>`;
+  }
+  if (typeof SKILL_SYS !== 'undefined' && SKILL_SYS.DUAL_PASSIVES && SKILL_SYS.DUAL_PASSIVES.length) {
+    const dpEn = {
+      str_dex_60: 'Every 5 hits empowers your next basic attack or active skill to 250% DMG (7s CD).',
+      str_mag_60: 'Converts 30% of basic attacks & non-MAG skill damage into Magic damage (70% Phys + 30% Mag).',
+      str_fth_60: 'Absorbs up to 300 HP damage for the lowest-HP teammate & taunts the attacker (2× per Raid / 1× in Boss; 60s Overworld CD).',
+      dex_mag_60: 'When hit, blinks 30–50px away within legal bounds + extends attack range & grants +50% Dodge for 5s (20s CD).',
+      dex_fth_60: 'Combat start: +75% Dodge & +50% Attack Speed decaying over 20s (always refreshes before Raid Boss fights).',
+      mag_fth_60: 'Refreshes a 1-hit full-block Arcane Barrier every 10s while in combat.',
+    };
+    const dpHtml = SKILL_SYS.DUAL_PASSIVES.map(dp => `<div class="pcard" style="border-color:#7b3fa0;background:#f7efff;">${dp.icon ? `<img class="ico" src="${dp.icon}" alt="">` : ''}<div><div><span class="ptag" style="background:#7b3fa0;">${dp.stats.map(s => s.toUpperCase() + ' ' + dp.req).join(' + ')}</span><strong>${dp.n}</strong></div><div style="margin-top:3px;color:#4a2b5c;">${dpEn[dp.id] || dp.desc}</div></div></div>`).join('');
+    skillsBox.innerHTML += `<div class="stat-box" data-st-sec="dual"><h2 style="color:#7b3fa0;border-color:#7b3fa0;">🌟 Dual-Stat 60 Extra Passives (6 Hybrid Combos — Auto-Active)</h2><div class="pgrid">${dpHtml}</div></div>`;
+  }
+
+  // 3. Weapons, Armors & Accessories
+  const weaponEffectDescs = w => {
+    const out = [];
+    if (w.alwaysDoubleHit) out.push('<strong>★ Perk:</strong> Every basic attack strikes twice');
+    if (w.every3rdDouble) out.push(`<strong>★ Perk:</strong> Every 3rd hit strikes twice (${w.every3rdDouble.cd}s CD)`);
+    if (w.every3rdKnockback) out.push(`<strong>★ Perk:</strong> Every 3rd hit knocks back ${w.every3rdKnockback.dist}px (${w.every3rdKnockback.cd}s CD)`);
+    if (w.bleedOnHit) out.push(`<strong>★ Perk:</strong> ${Math.round(w.bleedOnHit.chance * 100)}% Bleed ${w.bleedOnHit.dur}s (${w.bleedOnHit.flatDps ? `-${w.bleedOnHit.flatDps} HP/s` : `-${Math.round(w.bleedOnHit.pctMaxHp * 100)}% Max HP/s`})`);
+    if (w.armorBreakOnHit) out.push(`<strong>★ Perk:</strong> ${Math.round(w.armorBreakOnHit.chance * 100)}% Armor Break (-15% DEF, ${w.armorBreakOnHit.dur}s)`);
+    if (w.perfectParryChance) out.push(`<strong>★ Perk:</strong> ${Math.round(w.perfectParryChance * 100)}% Perfect Parry (Negate hit + ${w.perfectParryStun || 1}s Stun)`);
+    if (w.dexSkillMultBonus > 1) out.push(`<strong>★ Perk:</strong> DEX active skill damage ×${w.dexSkillMultBonus}`);
+    if (w.magSkillBonus > 0) out.push(`<strong>★ Perk:</strong> MAG active skill damage +${Math.round(w.magSkillBonus * 100)}%`);
+    if (w.skillHealBonus > 0) out.push(`<strong>★ Perk:</strong> Skill HP healing +${Math.round(w.skillHealBonus * 100)}%`);
+    if (w.cdrBonus > 0) out.push(`<strong>★ Perk:</strong> All skill CD -${Math.round(w.cdrBonus * 100)}%`);
+    if (w.summonEffect) out.push(`<strong>★ Perk:</strong> ${Math.round(w.summonEffect.chance * 100)}% chance on skill cast to summon Skeleton Allies`);
+    if (w.periodicSummon) out.push(`<strong>★ Perk:</strong> Summons 1 Skeleton every ${w.periodicSummon.interval}s in combat (max ${w.periodicSummon.maxAlive || 3})`);
+    if (w.corruptMagConvert > 0) out.push(`<strong>★ Corrupt:</strong> Converts ${Math.round(w.corruptMagConvert * 100)}% of attack damage into Magic damage`);
+    if (w.corruptRangeRoot) out.push(`<strong>★ Corrupt (Range):</strong> Roots target for ${w.corruptRangeRoot.dur || 2}s every ${w.corruptRangeRoot.cd || 10}s + skills apply ${Math.round((w.skillSlowPct || 0.05) * 100)}% Slow`);
+    if (w.berserkEffect) out.push('<strong>★ Berserk:</strong> +1 stack/hit (resets after 3s out of combat); 15 hits → +5% ATK (5s), 25 hits → +15% ATK (5s)');
+    return out;
+  };
+  const WEAP_CATS = [
+    { key: 'sword', title: '⚔️ 1H Swords, Daggers & Axes' },
+    { key: 'twohand', title: '🗡️ Two-Handed Greatswords' },
+    { key: 'bow', title: '🏹 Bows (DEX Ranged)' },
+    { key: 'staff', title: '🪄 Staves (MAG / FTH)' },
+    { key: 'other', title: '🛡️ Shields, Clubs & Tools' },
+  ];
+  const classifyWeapon = (id, w) => w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? 'staff' : (w.isShield || ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id)) ? 'other' : 'sword';
+  const weapBuckets = { sword: [], twohand: [], bow: [], staff: [], other: [] };
+  for (const [id, w] of Object.entries(CRAFTING.WEAPON_ITEMS)) { if (w.hidden) continue; weapBuckets[classifyWeapon(id, w)].push([id, w]); }
+  const weapCatWrap = document.getElementById('weapCatWrap');
+  for (const cat of WEAP_CATS) {
+    const list = weapBuckets[cat.key].slice().sort((a, b) => ((a[1].free ? 0 : (a[1].reqLvl || 1)) - (b[1].free ? 0 : (b[1].reqLvl || 1))) || ((a[1].base || 0) - (b[1].base || 0)));
+    if (!list.length) continue;
+    let rows = '';
+    for (const [id, w] of list) {
+      const notes = [];
+      if (w.isShield) notes.push(`${Math.round(w.def * 100)}% DR`);
+      if (w.twoHandDef) notes.push(`2H +${Math.round(w.twoHandDef * 100)}% DR`);
+      notes.push(w.dualOk ? 'Dual/Mix OK' : 'No Dual');
+      if (w.twoHandOk) notes.push('2H OK (×1.5)');
+      const fx = weaponEffectDescs(w);
+      const rec = CRAFTING.RECIPES[id];
+      const craftLine = rec ? `<br><strong>⚒️ Craft:</strong> ` + Object.entries(rec.cost || {}).map(([k, v]) => k === 'gold' ? `<span style="color:#a86b08;font-weight:bold">💰 ${v}G</span>` : `${matLabel(k)} ×${v}`).join(' + ') : '';
+      const lvlTag = w.free ? ' <span class="badge">Lv.1 Starter</span>' : (w.reqLvl ? ` <span class="badge">Lv.${w.reqLvl}</span>` : '');
+      rows += `<tr><td>${imgTag(w.icon, false)}<strong>${w.nameEn}</strong>${lvlTag}<br><code>${id}</code></td><td>${w.base}</td><td>${w.stat.toUpperCase()} ${w.mult}×</td><td>${w.spd}s</td><td>${w.range}px</td><td>${notes.join(' / ')}${fx.length ? '<br>' + fx.join('<br>') : ''}${craftLine}</td></tr>`;
+    }
+    weapCatWrap.innerHTML += `<h3>${cat.title}</h3><div class="tbl-wrap"><table><thead><tr><th>Weapon</th><th>Base ATK</th><th>Scaling</th><th>Speed</th><th>Range</th><th>Grip, Perks &amp; Craft Recipe</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  const SET_DESC_EN = {
+    bone: '★ Bone 2pc Set: Reflect 10% damage taken back to attackers',
+    iron: '★ Iron 2pc Set: Bonus +25 DEF',
+    enemy_leather: '★ Reinforced Leather 2pc Set: +5% Damage Reduction & +20% All Skill Damage',
+    carapace: '★ Carapace 2pc Set: 15% chance to Root melee attackers 1s; 30% chance to BLOCK ranged attacks (ignored by mobs > Player+10Lv)',
+    diamond: '★ Diamond 2pc Set: Bonus +60 DEF & +8% Damage Reduction',
+    crystal: '★ Crystal 3pc Set: Absorb 50% Max HP damage → Random 1 of 2: 300% Main Stat Explosion (foes + summons) OR 10s Stun ALL units incl. allies (1× per dungeon / 3m overworld CD)',
+    goblin: '★ Goblin 2pc Set: Main Stat ×1.15 & Auto-Dash 5px away when hit',
+    goblin_captain: '★ Goblin Captain 3pc Set: +100 DEF & Party +5% ATK/DEF Aura',
+    corrupted_treant: '★ Corrupted Treant 2pc Set: Skill cast summons 1 Sapling (max 1/player, respawns on death, no attack, 15px non-stackable +3% ATK/DEF aura)',
+  };
+  const SLOT_ORD = { head: 1, body: 2, legs: 3, accessory: 4 };
+  const allArmors = [];
+  for (const [id, a] of Object.entries(CRAFTING.ARMOR_ITEMS)) allArmors.push({ id, ...a, source: a.set === 'leather' ? 'Starter Trader Shop' : 'Monster / Raid Drop' });
+  for (const [id, r] of Object.entries(CRAFTING.RECIPES)) {
+    if (r.kind === 'armor') {
+      const cStr = Object.entries(r.cost || {}).map(([k, v]) => k === 'gold' ? `💰 ${v}G` : `${(MATERIALS.get(k)?.en || k.toUpperCase())}×${v}`).join(' + ');
+      allArmors.push({ id, ...r, source: 'Craft: ' + cStr });
+    }
+  }
+  const ARMOR_GROUPS = [
+    { title: '🧥 Starter Village: Leather Set (Lv.1)', setKey: null, filter: a => a.set === 'leather' },
+    { title: '🦴 Starter / Swamp: Bone Set (Lv.10 – Lv.20)', setKey: 'bone', filter: a => a.set === 'bone' },
+    { title: '🛡️ Ironpeak Mine: Iron Set (Lv.15)', setKey: 'iron', filter: a => a.set === 'iron' },
+    { title: '👑 Boss Helmets & Unique Pieces (Lv.17 – Lv.36)', setKey: null, sortByLvl: true, filter: a => !['leather','bone','iron','enemy_leather','goblin_captain','carapace','diamond','crystal','corrupted_treant'].includes(a.set) && a.setGroup !== 'goblin' },
+    { title: '🥾 Goblin Town Raid: Reinforced Leather Set (Lv.25)', setKey: 'enemy_leather', filter: a => a.set === 'enemy_leather' },
+    { title: '🌲 Goblin Forest: Goblin Class Pieces (Lv.32 – Lv.36 · Shares 2pc)', setKey: 'goblin', sortByLvl: true, filter: a => a.setGroup === 'goblin' && a.set !== 'goblin_captain' },
+    { title: '🕷️ Ironpeak Mine: Carapace Set (Lv.33)', setKey: 'carapace', filter: a => a.set === 'carapace' },
+    { title: '💎 Ironpeak Mine: Diamond Set (Lv.35)', setKey: 'diamond', filter: a => a.set === 'diamond' },
+    { title: '🔮 Ironpeak Mine Endgame: Crystal Set (Lv.40)', setKey: 'crystal', filter: a => a.set === 'crystal' },
+    { title: '👑 Goblin Forest Elite: Goblin Captain Set (Lv.42)', setKey: 'goblin_captain', extraSet: 'goblin', filter: a => a.set === 'goblin_captain' },
+    { title: '🌳 Corrupted Forest Raid: Corrupted Treant Set (Lv.46)', setKey: 'corrupted_treant', filter: a => a.set === 'corrupted_treant' },
+  ];
+  const armorCatWrap = document.getElementById('armorCatWrap');
+  for (const grp of ARMOR_GROUPS) {
+    const pieces = allArmors.filter(grp.filter).sort((a, b) => grp.sortByLvl ? ((a.reqLvl || 0) - (b.reqLvl || 0)) || ((SLOT_ORD[a.slot] || 9) - (SLOT_ORD[b.slot] || 9)) : ((SLOT_ORD[a.slot] || 9) - (SLOT_ORD[b.slot] || 9)));
+    if (!pieces.length) continue;
+    let banner = grp.setKey && SET_DESC_EN[grp.setKey] ? `<div class="note" style="margin:4px 0 6px;padding:6px 10px;"><strong>${SET_DESC_EN[grp.setKey]}</strong>${grp.extraSet && SET_DESC_EN[grp.extraSet] ? '<br><strong>' + SET_DESC_EN[grp.extraSet] + '</strong>' : ''}</div>` : '';
+    let rows = '';
+    for (const a of pieces) {
+      const b = a.bonus || {};
+      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% Skill DMG` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% Skill CD` : '', a.raceBonus ? `+${Math.round(a.raceBonus.pct * 100)}% vs ${a.raceBonus.race.toUpperCase()}` : ''].filter(Boolean).join(' / ');
+      rows += `<tr><td>${imgTag(a.icon, false)}<strong>${a.nameEn}</strong><br><code>${a.id}</code></td><td><span class="badge">${(a.slot || '').toUpperCase()}</span></td><td>${st}</td><td><small>${a.source}</small></td></tr>`;
+    }
+    armorCatWrap.innerHTML += `<h3>${grp.title}</h3>${banner}<div class="tbl-wrap"><table><thead><tr><th style="width:28%">Armor</th><th style="width:10%">Slot</th><th style="width:32%">Stats / Perks</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  if (CRAFTING.ACCESSORY_ITEMS) {
+    let accRows = '';
+    for (const [id, ac] of Object.entries(CRAFTING.ACCESSORY_ITEMS)) {
+      const fx = [];
+      if (ac.dr) fx.push(`DR +${Math.round(ac.dr * 100)}%`);
+      if (ac.healMult > 1) fx.push(`All Healing ×${ac.healMult}`);
+      if (ac.thornReflect) fx.push(`Reflect ${Math.round(ac.thornReflect * 100)}% DMG`);
+      if (ac.poisonOnHit) fx.push(`${Math.round(ac.poisonOnHit * 100)}% Poison/Bleed on hit`);
+      if (ac.cdrBonus) fx.push(`Skill CD -${Math.round(ac.cdrBonus * 100)}%`);
+      if (ac.firstStrikeMult > 1) fx.push(`First hit deals ${Math.round(ac.firstStrikeMult * 100)}% DMG`);
+      if (ac.regenPct) fx.push(`Regen ${Math.round(ac.regenPct * 100)}% Max HP/s`);
+      if (ac.lowHpShieldPct) fx.push(`Below 50% HP: ${Math.round(ac.lowHpShieldPct * 100)}% Max HP Shield (${ac.lowHpShieldCd || 60}s CD)`);
+      accRows += `<tr><td>${imgTag(ac.icon, false)}<strong>${ac.nameEn}</strong><br><code>${id}</code></td><td><span class="badge purple">ACCESSORY</span></td><td>${fx.join(' | ')}</td><td><small>${ac.dropLocation || 'Boss / Rare Drop'}</small></td></tr>`;
+    }
+    armorCatWrap.innerHTML += `<h3>📿 Accessories (No Level / No Rarity Scaling)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:26%">Accessory</th><th style="width:12%">Slot</th><th style="width:34%">Unique Perks</th><th>Drop Location</th></tr></thead><tbody>${accRows}</tbody></table></div>`;
+  }
+
+  // 4. Materials, Potions & Dismantle
+  const craftBody = document.getElementById('craftBody');
+  for (const [id, r] of Object.entries(CRAFTING.RECIPES)) {
+    if (r.kind !== 'potion' && r.kind !== 'item') continue;
+    const costStr = Object.entries(r.cost || {}).map(([k, v]) => `${matLabel(k)} ×${v}`).join(' + ');
+    const eff = r.kind === 'potion'
+      ? `${r.instantHealPct ? `Instant +${Math.round(r.instantHealPct * 100)}% HP + ` : ''}+${Math.round(r.healPct * 100)}% HP over ${r.durationSec}s (Shared 10s CD · 0 Gold)`
+      : 'Refined material for high-tier crafting';
+    craftBody.innerHTML += `<tr><td>${imgTag(r.icon, false)}<strong>${r.nameEn}</strong></td><td><span class="badge">${r.kind === 'potion' ? 'Potion' : 'Refined'}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
+  }
+  if (CRAFTING.POTION_ITEMS) {
+    for (const [id, p] of Object.entries(CRAFTING.POTION_ITEMS)) {
+      if (CRAFTING.RECIPES[id]) continue;
+      const eff = `${p.instantHealPct ? `Instant +${Math.round(p.instantHealPct * 100)}% HP + ` : ''}+${Math.round(p.healPct * 100)}% HP over ${p.durationSec}s (Shared 10s CD)`;
+      craftBody.innerHTML += `<tr><td>${imgTag(p.icon, false)}<strong>${p.nameEn}</strong></td><td><span class="badge red">Superior Potion</span></td><td><small>(Recipe not opened yet)</small></td><td>${eff}</td></tr>`;
+    }
+  }
+  const disBody = document.getElementById('disBody');
+  for (const [id, r] of Object.entries(DISMANTLE.RULES)) {
+    const qtyNote = (r.inputQty && r.inputQty > 1) ? ` <span class="badge gold">Consumes ×${r.inputQty}</span>` : '';
+    disBody.innerHTML += `<tr><td><strong>${r.nameEn || id}</strong> <code>${id}</code>${qtyNote}</td><td><span class="badge">${r.kind}</span></td><td>${(r.outputs || []).map(fmtDrop).join('<br>')}</td></tr>`;
+  }
+  const matBody = document.getElementById('matBody');
+  for (const [id, m] of Object.entries(MATERIALS.LIST)) {
+    const note = m.questOnly ? '<span class="badge quest">Quest Only</span>' : m.category === 'alchemy' ? '<span class="badge">Alchemy Reserved</span>' : '—';
+    matBody.innerHTML += `<tr><td>${m.icon ? imgTag(m.icon, false) : `<span class="swatch" style="background:${m.col}"></span>`}<strong>${m.en}</strong></td><td><code>${id}</code></td><td><span class="badge">${m.category}</span></td><td>${note}</td></tr>`;
+  }
+
+  // 5. Raids & Bosses
+  const RAID_GUIDE = {
+    swamp_ruins_kings: {
+      order: 1, titleEn: 'SWAMP RUINS', cap: 'Lv.15 Sync', cmd: '!raid swamp / !solo swamp',
+      map: 'assets/dungeon/swamp_ruins/starter_dungeon_map.png',
+      bosses: [
+        { name: 'Lv.15 Slime King', role: 'High Mag DEF · Weak to Physical | Splits into Slime adds', img: 'assets/dungeon/swamp_ruins/slime_king.png' },
+        { name: 'Lv.15 Skeleton King', role: 'High Phys DEF · Weak to Magic | Summons Skeletons', img: 'assets/dungeon/swamp_ruins/skeleton_king.png' },
+      ],
+      mechanics: [
+        '5 waves total; Wave 5 spawns <strong>Slime King &amp; Skeleton King simultaneously</strong> (unified split top HP bar).',
+        'Only dungeon bosses <strong>without knockback immunity</strong>. Bring mixed Physical + Magic DPS.',
+        'Drops Lv.17 Race-Bonus Helmets, Skeleton King Staff &amp; Slime King Necklace.',
+      ],
+      mobDrops: [
+        { who: 'Raid Slimes &amp; Skeletons', items: ['slime_gel', 'bone', 'fine_bone'], qty: '×1–2', chance: '45% (1 random)', note: 'Plus base mob drops (Bone 100%, Slime Gel 30%, etc.)' },
+        { who: 'Slime King &amp; Skeleton King', items: ['slime_gel', 'bone', 'fine_bone'], qty: '×2–3', chance: '100% Guaranteed', note: 'Guaranteed raid materials on boss kill' },
+      ],
+    },
+    goblin_warlord: {
+      order: 2, titleEn: 'GOBLIN TOWN', cap: 'Lv.30 Sync', cmd: '!raid forest / !solo forest',
+      map: 'assets/dungeon/goblin_town/goblin_town_custom.png',
+      bosses: [
+        { name: 'Lv.30 Goblin Warlord', role: 'KB Immune | AOE Basic (r=38px) | 15% DMG Absorb Full-Arena KB | 5 Heal Pillars', img: 'assets/dungeon/goblin_town/boss_goblin_warlord.png' },
+      ],
+      mechanics: [
+        '<strong>Phase 1 (4 Pillars)</strong>: Clear each Captain squad to unlock and destroy its pillar. Every goblin killed guarantees ≥1 Raid Material.',
+        '<strong>Phase 2 (Warlord Arena)</strong>: All friendlies (incl. summons) teleport together. Warlord uses <strong>AOE basic attacks</strong> and triggers an <strong>Absorb Burst Knockback</strong> on all players &amp; summons every 15% Max HP absorbed (10s CD).',
+        '<strong>Special Command <code>!heal pillar 1-5</code></strong>: Destroy numbered green heal pillars to trigger a 1.5× Weakness DPS window!',
+      ],
+      mobDrops: [
+        { who: 'All Raid Goblin Units (Non-Boss)', items: ['enemy_leather', 'enemy_bone', 'enemy_tooth'], qty: '×1', chance: '100% Guaranteed (1 random)', note: 'Every goblin killed guarantees ≥1 Reinforced Leather / Elite Bone / Elite Fang + 60% Goblin Tooth' },
+        { who: '👑 Boss: Goblin Warlord (Separate from Chest)', items: ['goblin_captain_greatsword', 'goblin_blade', 'warlord_crest'], qty: '×1', chance: '5% each (Independent)', note: 'Warlord Greatsword, Warlord Fang (crafts Short Sword / Dagger / Greatsword), Warlord Crest' },
+      ],
+    },
+    mine_cavern: {
+      order: 3, titleEn: 'IRONPEAK CAVERN', cap: 'Lv.40 Sync', cmd: '!raid mine / !solo mine',
+      map: 'assets/dungeon/mine_cavern/mine_dungeon_map.png',
+      bosses: [
+        { name: 'Boss 1: Lv.34 Dreadbore Worm', role: 'r=45px AOE Basic | Killing summons heals 5% & permanently adds +1 burrow egg', img: 'assets/dungeon/mine_cavern/boss_dreadbore_worm.png' },
+        { name: 'Boss 2: Lv.36 Obsidian Scorpion', role: '30% Phys DR / 1.45× Mag Weak | Permanent 2× Summon Reflect', img: 'assets/dungeon/mine_cavern/boss_obsidian_scorpion.png' },
+        { name: 'Boss 3: Lv.38 Amethyst Conductor', role: 'Crystal Node Shield | 1% Purifying Stone rare drop', img: 'assets/dungeon/mine_cavern/boss_amethyst_conductor.png' },
+      ],
+      mechanics: [
+        '<strong>Dreadbore Worm</strong>: Burrows at 75%/50%/30% HP for 3s, spawning (killedSummons + 3) Rock Worms; emerging deals 180 × aliveAdds AOE.',
+        '<strong>Obsidian Scorpion</strong>: Permanent 2× summon damage reflection; Molten Charge dashes farthest player → current target (400 DMG + 3s Bleed); Rockfall hazards; 50% HP permanent 20% reflect carapace.',
+        '<strong>Amethyst Conductor</strong>: Summons Crystal Nodes (auto-targeted); clear all 3 bosses for Dreadbore Axe, Obsidian Helm, Amethyst Staff &amp; 1% Purifying Stone.',
+      ],
+      mobDrops: [
+        { who: 'Cavern Trash Mobs (Rock Worms / Mine Mobs)', items: ['mithril_ore', 'crystal_core', 'scorpion_shell'], qty: '×1–2', chance: '55% (1 random)', note: 'All cavern mobs can drop Ironpeak Raid Materials' },
+        { who: 'All 3 Raid Bosses', items: ['mithril_ore', 'crystal_core', 'scorpion_shell'], qty: '×2–3', chance: '100% Guaranteed', note: 'Each boss kill guarantees raid materials' },
+      ],
+    },
+    treant_sanctum: {
+      order: 4, titleEn: 'CORRUPTED FOREST', cap: 'Lv.45 Sync', cmd: '!raid grove / !solo grove',
+      map: 'assets/dungeon/corrupted_forest/treant_dungeon_map.png',
+      bosses: [
+        { name: 'Corrupted Treant & Flower Sprites', role: '3 Green Arena Elite Squads', img: 'assets/enemies/treant_forest/corrupted_treant.png' },
+        { name: 'Purple Root Obelisks ×3', role: 'Requires Leader !destory_root to unlock', img: 'assets/dungeon/corrupted_forest/pillars/pillar_02_floating_obelisk.png' },
+        { name: 'Final Boss: Lv.50 Withered Heart Treant', role: '100% CC Immune (vulnerable to Bleed & Poison)', img: 'assets/dungeon/corrupted_forest/boss_ash_heart_treant.png' },
+      ],
+      mechanics: [
+        '<strong>Phase 1 (3 Green Arenas)</strong>: Follow the branching forest paths to clear all 3 corrupted elite squads.',
+        '<strong>Leader Command <code>!destory_root</code></strong>: If the 3 purple root pillars are NOT destroyed, the Final Boss heals <strong>8% Max HP every 10 seconds</strong>!',
+        '<strong>Rest Island → Final Boss</strong>: All friendlies teleport to the yellow sanctuary for 5s, then into the purple boss arena (boss spawns after 3s).',
+      ],
+      mobDrops: [
+        { who: 'Corrupted Treants', items: ['corrupted_wood', 'corrupted_branch', 'treant_sap'], qty: '×1–2', chance: 'Wood 50% / Branch 35% / Sap 65%', note: 'Corrupted Forest exclusive wood & potion materials' },
+        { who: 'Corrupted Flower Sprites', items: ['corrupted_flower_petal', 'corrupted_thorn', 'flower_nectar'], qty: '×1–2', chance: 'Flower 50% / Thorn 35% / Nectar 65%', note: 'Corrupted Forest exclusive flower & potion materials' },
+        { who: '👑 Final Boss: Withered Heart Treant (Separate from Chest)', items: ['corrupted_heart', 'treant_king_dewdrop'], qty: '×1', chance: 'Heart 3% / Dewdrop 2%', note: 'Corrupted Heart (Alchemy Mat), Treant King Dewdrop (Accessory: +2% Max HP/s regen + 5% Shield below 50% HP, 60s CD)' },
+      ],
+    },
+  };
+
+  function resolveChestItem(id, fallbackName, fallbackCol) {
+    const m = MATERIALS.get(id), w = CRAFTING.WEAPON_ITEMS[id], a = CRAFTING.ARMOR_ITEMS[id], acc = CRAFTING.ACCESSORY_ITEMS[id], rec = CRAFTING.RECIPES[id];
+    const icon = (w && w.icon) || (a && a.icon) || (acc && acc.icon) || (rec && rec.icon) || (m && m.icon) || '';
+    const en = (w && w.nameEn) || (a && a.nameEn) || (acc && acc.nameEn) || (rec && rec.nameEn) || (m && m.en) || fallbackName;
+    return { icon, en, col: (m && m.col) || fallbackCol || '#d9c393' };
+  }
+
+  const raidSubTabs = document.getElementById('raidSubTabs');
+  const raidContainer = document.getElementById('raidContainer');
+  const raidEntries = Object.entries(CHEST.LOOT_TABLES).sort((a, b) => ((RAID_GUIDE[a[0]] && RAID_GUIDE[a[0]].order) || 99) - ((RAID_GUIDE[b[0]] && RAID_GUIDE[b[0]].order) || 99));
+
+  for (const [bossId, tbl] of raidEntries) {
+    const g = RAID_GUIDE[bossId] || { titleEn: bossId.toUpperCase(), cap: 'Raid Chest', cmd: '!raid', map: '', bosses: [], mechanics: [] };
+    raidSubTabs.innerHTML += `<button class="sub-tab" data-raid="${bossId}">${g.titleEn} (${g.cap})</button>`;
+    const bossHtml = g.bosses.map(b => `<div class="boss-chip">${b.img ? `<img class="boss-px" src="${b.img}" alt="">` : ''}<div><strong>${b.name}</strong><br><small>${b.role}</small></div></div>`).join('');
+    const mechHtml = g.mechanics.length ? `<ul class="mech-list">${g.mechanics.map(m => `<li>${m}</li>`).join('')}</ul>` : '';
+    const pool = tbl.pool || [];
+    const totalW = pool.reduce((s, it) => s + (it.weight || 0), 0) || 1;
+    const rolls = tbl.rolls || 2;
+    let dropRows = '';
+    for (const it of pool) {
+      const info = resolveChestItem(it.id, it.name, it.col);
+      const p1 = (it.weight || 0) / totalW;
+      const pAny = 1 - Math.pow(1 - p1, rolls);
+      const qty = it.qty[0] === it.qty[1] ? `×${it.qty[0]}` : `×${it.qty[0]}–${it.qty[1]}`;
+      dropRows += `<tr><td>${info.icon ? imgTag(info.icon, false) : `<span class="swatch" style="background:${info.col}"></span>`}<strong>${info.en}</strong></td><td><span class="badge dark" style="color:${it.col || '#fff1b8'}">${it.rarity || 'COMMON'}</span></td><td>${qty}</td><td><strong>${(pAny * 100).toFixed(1)}%</strong> <small>(per roll ${(p1 * 100).toFixed(1)}%)</small></td></tr>`;
+    }
+    for (const it of (tbl.extraDrops || tbl.bonus || [])) {
+      const info = resolveChestItem(it.id, it.name, it.col);
+      const qty = it.qty[0] === it.qty[1] ? `×${it.qty[0]}` : `×${it.qty[0]}–${it.qty[1]}`;
+      dropRows += `<tr><td>${info.icon ? imgTag(info.icon, false) : `<span class="swatch" style="background:${info.col}"></span>`}<strong>${info.en}</strong> <span class="badge purple">Bonus Roll</span></td><td><span class="badge dark" style="color:${it.col || '#fff1b8'}">${it.rarity || 'EPIC'}</span></td><td>${qty}</td><td><strong>${(it.chance * 100).toFixed(1)}%</strong></td></tr>`;
+    }
+    const goldTxt = tbl.gold ? `💰 Guaranteed Gold ${tbl.gold[0]}–${tbl.gold[1]} G (${rolls} rolls)` : '';
+    let mobDropHtml = '';
+    if (g.mobDrops && g.mobDrops.length) {
+      const mRows = g.mobDrops.map(md => {
+        const iHtml = md.items.map(iid => {
+          const info = resolveChestItem(iid, iid, '#d9c393');
+          return `<span style="display:inline-flex;align-items:center;margin:2px 6px 2px 0;white-space:nowrap;">${info.icon ? imgTag(info.icon, true) : ''}<strong>${info.en}</strong></span>`;
+        }).join('');
+        return `<tr><td><strong>${md.who}</strong></td><td>${iHtml}</td><td><strong>${md.qty}</strong></td><td><strong>${md.chance}</strong></td><td><small>${md.note || '—'}</small></td></tr>`;
+      }).join('');
+      mobDropHtml = `<h3>⚔️ In-Raid Enemy Kill Drops &amp; Rates</h3><div class="tbl-wrap"><table><thead><tr><th style="width:24%">Raid Enemy</th><th style="width:30%">Drops</th><th style="width:8%">Qty</th><th style="width:15%">Drop Rate</th><th>Notes</th></tr></thead><tbody>${mRows}</tbody></table></div>`;
+    }
+    raidContainer.innerHTML += `
+      <div class="raid-card" data-raid-sec="${bossId}">
+        <h2 style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center;">
+          <span>🏆 ${g.titleEn}</span>
+          <span><span class="badge gold">${g.cap}</span><span class="badge dark">${g.cmd}</span></span>
+        </h2>
+        <div class="raid-top">
+          <div>${g.map ? `<img class="map-img" src="${g.map}" alt="${g.titleEn}">` : ''}</div>
+          <div><h3 style="margin-top:0;">⚙️ Phases &amp; Boss Mechanics</h3>${mechHtml}</div>
+        </div>
+        ${bossHtml ? `<h3>👹 Bosses &amp; Key Units</h3><div class="boss-strip">${bossHtml}</div>` : ''}
+        ${mobDropHtml}
+        <h3>🎁 Personal Clear Chest Drops <small style="color:#fff1b8;font-weight:normal;margin-left:8px;">${goldTxt}</small></h3>
+        <div class="tbl-wrap"><table><thead><tr><th>Drop</th><th>Rarity</th><th>Qty</th><th>Clear Chance</th></tr></thead><tbody>${dropRows}</tbody></table></div>
+      </div>
+    `;
+  }
+
+  // Navigation & Global Search
+  let activePage = 'start';
+  function showPage(page) {
+    activePage = page;
+    document.querySelectorAll('#mainNav .nav-tab').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+    document.querySelectorAll('[data-page-sec]').forEach(sec => sec.classList.toggle('hidden', sec.dataset.pageSec !== page));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.getElementById('mainNav').addEventListener('click', e => {
+    const b = e.target.closest('button.nav-tab'); if (!b) return;
+    if (searchInput.value.trim()) { searchInput.value = ''; applySearch(''); }
+    showPage(b.dataset.page);
+  });
+  document.getElementById('skillSubTabs').addEventListener('click', e => {
+    const b = e.target.closest('button.sub-tab'); if (!b) return;
+    document.querySelectorAll('#skillSubTabs .sub-tab').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    const st = b.dataset.st;
+    document.querySelectorAll('#skillsContainer .stat-box').forEach(el => el.classList.toggle('hidden', st !== 'all' && el.dataset.stSec !== st));
+  });
+  document.getElementById('gearSubTabs').addEventListener('click', e => {
+    const b = e.target.closest('button.sub-tab'); if (!b) return;
+    document.querySelectorAll('#gearSubTabs .sub-tab').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    const v = b.dataset.gview;
+    document.getElementById('weaponsSection').classList.toggle('hidden', v === 'armors');
+    document.getElementById('armorsSection').classList.toggle('hidden', v === 'weapons');
+  });
+  document.getElementById('raidSubTabs').addEventListener('click', e => {
+    const b = e.target.closest('button.sub-tab'); if (!b) return;
+    document.querySelectorAll('#raidSubTabs .sub-tab').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    const r = b.dataset.raid;
+    document.querySelectorAll('#raidContainer .raid-card').forEach(el => el.classList.toggle('hidden', r !== 'all' && el.dataset.raidSec !== r));
+  });
+  const searchInput = document.getElementById('globalSearch');
+  const searchBanner = document.getElementById('searchBanner');
+  function applySearch(raw) {
+    const q = raw.trim().toLowerCase();
+    if (!q) {
+      searchBanner.classList.add('hidden');
+      document.querySelectorAll('tbody tr, .pcard, .raid-card, .stat-box').forEach(el => el.classList.remove('hidden'));
+      showPage(activePage); return;
+    }
+    document.querySelectorAll('[data-page-sec]').forEach(sec => sec.classList.remove('hidden'));
+    let hits = 0;
+    document.querySelectorAll('tbody tr, .pcard, .raid-card').forEach(el => {
+      const ok = el.textContent.toLowerCase().includes(q);
+      el.classList.toggle('hidden', !ok);
+      if (ok) hits++;
+    });
+    searchBanner.textContent = `🔍 Global Search "${raw.trim()}": ${hits} matches found (Clear search to return to tabs)`;
+    searchBanner.classList.remove('hidden');
+  }
+  searchInput.addEventListener('input', () => applySearch(searchInput.value));
+  document.getElementById('clearSearch').addEventListener('click', () => { searchInput.value = ''; applySearch(''); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embervale — Live Viewer Panel | 即時角色與背包查詢</title>
+<style>
+  :root {
+    --bg: #0f111a;
+    --panel: #171b28;
+    --card: #1e2436;
+    --border: #2f3852;
+    --gold: #f5c26b;
+    --text: #e6ebf5;
+    --muted: #9aa7c0;
+    --green: #4ade80;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --purple: #c084fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Segoe UI", "Microsoft JhengHei", system-ui, sans-serif;
+    background: radial-gradient(circle at top, #1a1d2e 0%, var(--bg) 60%);
+    color: var(--text); min-height: 100vh;
+  }
+  header {
+    background: rgba(15, 17, 26, 0.92); border-bottom: 1px solid var(--border);
+    padding: 14px 18px; position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand h1 { margin: 0; font-size: 18px; color: var(--gold); letter-spacing: 0.4px; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 8px; text-decoration: none; font-size: 13px;
+    cursor: pointer; font-weight: 600; transition: 0.15s;
+  }
+  .btn:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-primary { background: linear-gradient(135deg, #d97706, #b45309); border-color: #f59e0b; color: #fff; }
+  .btn-primary:hover { filter: brightness(1.1); color: #fff; }
+  main { max-width: 1120px; margin: 0 auto; padding: 18px 14px 48px; }
+  .status-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+  }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #232a3e; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .search-box {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .search-box input {
+    flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 15px;
+  }
+  .search-box input:focus { outline: none; border-color: var(--gold); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); cursor: pointer; font-weight: 700; font-size: 13px; }
+  .tab.active { background: #283049; color: var(--gold); border-color: var(--gold); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 15px; color: var(--gold); display: flex; justify-content: space-between; align-items: center; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .stat-box { background: var(--card); border-radius: 8px; padding: 8px; text-align: center; border: 1px solid var(--border); }
+  .stat-box .lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .stat-box .val { font-size: 18px; font-weight: 800; margin-top: 2px; }
+  .bar-bg { background: #0d1018; border-radius: 6px; height: 14px; overflow: hidden; margin-top: 6px; border: 1px solid #262e45; }
+  .bar-fill { height: 100%; transition: width 0.3s; }
+  .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+  .item-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .item-card img, .pixel-icon {
+    width: 32px; height: 32px; image-rendering: pixelated; object-fit: contain; flex-shrink: 0;
+    background: #101420; border-radius: 6px; padding: 2px; border: 1px solid #2a334c;
+  }
+  .item-meta { min-width: 0; }
+  .item-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item-sub { font-size: 11px; color: var(--muted); }
+  .craft-row {
+    background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;
+    margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .craft-row.ready { border-color: rgba(74, 222, 128, 0.5); }
+  .cmd-pill {
+    font-family: Consolas, monospace; font-size: 12px; background: #101420; color: var(--gold);
+    border: 1px solid #3c4666; padding: 4px 8px; border-radius: 6px; cursor: pointer;
+  }
+  .cmd-pill:hover { border-color: var(--gold); }
+  .hero-list-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 12px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 9px; margin-bottom: 7px; cursor: pointer;
+  }
+  .hero-list-item:hover { border-color: var(--gold); }
+  .empty { color: var(--muted); text-align: center; padding: 24px; font-size: 14px; }
+  .raid-card { background: var(--card); border: 1px solid #4c2d5c; border-radius: 9px; padding: 10px 12px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>⚔️ Embervale Live Panel</h1>
+    <span class="pill"><span class="dot" id="liveDot"></span><span id="onlineTxt">Connecting...</span></span>
+  </div>
+  <div class="nav-links">
+    <a class="btn" href="index.html">📖 中文攻略圖鑑</a>
+    <a class="btn" href="en.html">📖 English Guide</a>
+    <button class="btn btn-primary" onclick="fetchSnapshot(true)">🔄 Refresh</button>
+  </div>
+</header>
+
+<main>
+  <div class="status-bar">
+    <div id="syncInfo" style="font-size:13px;color:var(--muted);">Loading live world snapshot...</div>
+    <div style="font-size:12px;color:var(--muted);">Auto-refresh every 20s • Read-Only Cloud Sync</div>
+  </div>
+
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="輸入你的 Twitch / YouTube ID 搜尋角色... (Search your username)" oninput="renderAll()">
+    <button class="btn btn-primary" onclick="selectFirstMatch()">🔍 查看角色</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="hero" onclick="switchTab('hero')">🧙 我的角色 & 背包</button>
+    <button class="tab" data-tab="craft" onclick="switchTab('craft')">⚒️ 可合成清單 (!craftlist)</button>
+    <button class="tab" data-tab="world" onclick="switchTab('world')">🌍 線上玩家 & 副本即時狀態</button>
+  </div>
+
+  <div id="tab-hero"></div>
+  <div id="tab-craft" style="display:none;"></div>
+  <div id="tab-world" style="display:none;"></div>
+</main>
+
+<script src="js/util.js"></script>
+<script src="js/materials.js"></script>
+<script src="js/recipes.js"></script>
+<script src="js/skills.js"></script>
+<script src="js/crafting.js"></script>
+<script>
+const SUPABASE_URL = 'https://fdkwzsplpjytbyzhihqt.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_xW_YXMmVMo6sRW-WL6lNjg_vJayq3LW';
+
+let SNAP = { online: 0, total: 0, heroes: [], raids: [], events: [], updatedAt: 0 };
+let selectedKey = localStorage.getItem('embervale_panel_hero') || '';
+let currentTab = 'hero';
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function getItemMeta(id) {
+  if (typeof MATERIALS !== 'undefined' && MATERIALS.ITEMS && MATERIALS.ITEMS[id]) {
+    const m = MATERIALS.ITEMS[id];
+    return { name: m.name || m.zh || id, icon: m.icon || '' };
+  }
+  if (typeof CRAFTING !== 'undefined' && CRAFTING.ITEMS && CRAFTING.ITEMS[id]) {
+    const c = CRAFTING.ITEMS[id];
+    return { name: c.name || c.zh || id, icon: c.icon || '' };
+  }
+  const basic = {
+    gold: { name: 'Gold 金幣', icon: '' },
+    wood: { name: 'Wood 木材', icon: '' },
+    ore: { name: 'Ore 礦石', icon: 'assets/materials/iron.png' },
+    fish: { name: 'Fish 魚', icon: '' },
+  };
+  return basic[id] || { name: id, icon: '' };
+}
+
+function getSkillMeta(id) {
+  if (typeof SKILLS !== 'undefined' && SKILLS[id]) {
+    return { name: SKILLS[id].n || id, icon: SKILLS[id].icon || '' };
+  }
+  return { name: id || '-', icon: '' };
+}
+
+function switchTab(t) {
+  currentTab = t;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  ['hero', 'craft', 'world'].forEach(k => {
+    document.getElementById('tab-' + k).style.display = (k === t) ? '' : 'none';
+  });
+  renderAll();
+}
+
+function pickHero(key) {
+  selectedKey = key;
+  localStorage.setItem('embervale_panel_hero', key);
+  const h = SNAP.heroes.find(x => x.key === key);
+  if (h) document.getElementById('searchInput').value = h.name;
+  switchTab('hero');
+}
+
+function selectFirstMatch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!q) return;
+  const hit = SNAP.heroes.find(h => h.name.toLowerCase() === q) || SNAP.heroes.find(h => h.name.toLowerCase().includes(q));
+  if (hit) pickHero(hit.key);
+}
+
+function copyCmd(cmd) {
+  navigator.clipboard?.writeText(cmd).catch(() => {});
+  alert('Copied command: ' + cmd);
+}
+
+function fmtSec(sec) {
+  if (!sec || sec <= 0) return 'READY';
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m > 0 ? `${m}m ${s}s` : `${s}s`;
+}
+
+function getActiveHero() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (selectedKey) {
+    const exact = SNAP.heroes.find(h => h.key === selectedKey);
+    if (exact && (!q || exact.name.toLowerCase().includes(q))) return exact;
+  }
+  if (q) {
+    return SNAP.heroes.find(h => h.name.toLowerCase() === q) || SNAP.heroes.find(h => h.name.toLowerCase().includes(q)) || null;
+  }
+  return SNAP.heroes[0] || null;
+}
+
+function renderHeroTab() {
+  const el = document.getElementById('tab-hero');
+  const h = getActiveHero();
+  if (!h) {
+    el.innerHTML = `<div class="card empty">暫時未搵到角色資料。請確認直播遊戲已經開啟並同步，或切換去「🌍 線上玩家」分頁選擇角色。</div>`;
+    return;
+  }
+  const xpPct = Math.min(100, Math.round(((h.xp || 0) / Math.max(1, h.xpNeed || 100)) * 100));
+  const hpPct = h.maxHp ? Math.min(100, Math.round(((h.hp || 0) / h.maxHp) * 100)) : 0;
+  const gold = (h.inv && h.inv.gold) || 0;
+
+  const gearSlots = [
+    ['Weapon', h.gear?.weapon || h.weapon],
+    ['Offhand', h.gear?.offhand],
+    ['Head', h.gear?.head],
+    ['Body', h.gear?.body],
+    ['Legs', h.gear?.legs],
+    ['Accessory', h.gear?.accessory],
+  ];
+  const gearHtml = gearSlots.map(([label, id]) => {
+    const m = id ? getItemMeta(id) : { name: 'Empty', icon: '' };
+    return `<div class="item-card">
+      ${m.icon ? `<img src="${esc(m.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;font-size:14px;">—</div>`}
+      <div class="item-meta">
+        <div class="item-sub">${esc(label)}</div>
+        <div class="item-name" title="${esc(m.name)}">${esc(m.name)}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const skillsHtml = (h.slots || []).map((sid, i) => {
+    const sk = getSkillMeta(sid);
+    return `<div class="item-card">
+      ${sk.icon ? `<img src="${esc(sk.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;font-size:12px;">#${i+1}</div>`}
+      <div class="item-meta">
+        <div class="item-sub">Slot ${i + 1}</div>
+        <div class="item-name" title="${esc(sk.name)}">${esc(sk.name)}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const invEntries = Object.entries(h.inv || {}).filter(([k, v]) => v > 0 && k !== 'gold').sort((a, b) => b[1] - a[1]);
+  const invHtml = invEntries.length ? invEntries.map(([id, qty]) => {
+    const m = getItemMeta(id);
+    return `<div class="item-card">
+      ${m.icon ? `<img src="${esc(m.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;font-size:14px;">📦</div>`}
+      <div class="item-meta">
+        <div class="item-name" title="${esc(m.name)}">${esc(m.name)}</div>
+        <div class="item-sub" style="color:var(--gold);font-weight:700;">x${qty}</div>
+      </div>
+    </div>`;
+  }).join('') : `<div class="empty">背包暫時未有素材或裝備。</div>`;
+
+  const dungeons = [
+    ['swamp_ruins', 'Swamp Ruins 沼澤遺跡'],
+    ['goblin_town', 'Goblin Town 哥布林城鎮'],
+    ['mine_cavern', 'Mine Cavern 礦石山洞窟'],
+    ['treant_sanctum', 'Corrupted Forest 腐化森林'],
+  ];
+  const cdHtml = dungeons.map(([did, dname]) => {
+    const rCd = (h.raidCds && h.raidCds[did]) || 0;
+    const sCd = (h.soloCds && h.soloCds[did]) || 0;
+    return `<div class="craft-row" style="margin-bottom:6px;">
+      <strong>${esc(dname)}</strong>
+      <div style="display:flex;gap:8px;font-size:12px;">
+        <span class="pill" style="color:${rCd > 0 ? 'var(--red)' : 'var(--green)'};">Team: ${fmtSec(rCd)}</span>
+        <span class="pill" style="color:${sCd > 0 ? 'var(--red)' : 'var(--green)'};">Solo: ${fmtSec(sCd)}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="card">
+        <h2>
+          <span>🧙 ${esc(h.name)} <small style="color:var(--muted);">(${esc(h.plat)})</small></span>
+          <span class="pill" style="color:${h.online ? 'var(--green)' : 'var(--muted)'};">${h.online ? '● ONLINE' : '○ OFFLINE'}</span>
+        </h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:13px;">
+          <span class="pill" style="color:var(--gold);">Lv.${h.lvl}</span>
+          <span class="pill">📍 ${esc(h.area || h.task)}</span>
+          <span class="pill" style="color:#fde047;">💰 ${gold.toLocaleString()} G</span>
+          ${h.pts > 0 ? `<span class="pill" style="color:var(--green);">+${h.pts} Free Pts</span>` : ''}
+          ${h.extraRaids > 0 ? `<span class="pill" style="color:var(--purple);">🎟️ Raid Scrolls: ${h.extraRaids}</span>` : ''}
+        </div>
+        ${h.online && h.maxHp ? `
+          <div style="font-size:12px;color:var(--muted);">HP: ${h.hp} / ${h.maxHp} (${hpPct}%)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${hpPct}%;background:var(--green);"></div></div>
+        ` : ''}
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;">EXP: ${h.xp} / ${h.xpNeed} (${xpPct}%)</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${xpPct}%;background:var(--blue);"></div></div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="lbl" style="color:#f87171;">STR</div><div class="val">${h.stats.str}</div></div>
+          <div class="stat-box"><div class="lbl" style="color:#4ade80;">DEX</div><div class="val">${h.stats.dex}</div></div>
+          <div class="stat-box"><div class="lbl" style="color:#60a5fa;">MAG</div><div class="val">${h.stats.mag}</div></div>
+          <div class="stat-box"><div class="lbl" style="color:#fde047;">FTH</div><div class="val">${h.stats.fth}</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🛡️ Equipped Gear & Active Skills</h2>
+        <div class="item-grid" style="margin-bottom:12px;">${gearHtml}</div>
+        <h2 style="margin-top:8px;">⚡ 6 Active Skill Slots</h2>
+        <div class="item-grid">${skillsHtml}</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>🎒 Full Inventory (${invEntries.length} items)</h2>
+        <div class="item-grid">${invHtml}</div>
+      </div>
+      <div class="card">
+        <h2>⏳ Dungeon Cooldowns</h2>
+        ${cdHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderCraftTab() {
+  const el = document.getElementById('tab-craft');
+  const h = getActiveHero();
+  if (!h || typeof RECIPES === 'undefined' || !RECIPES.LIST) {
+    el.innerHTML = `<div class="card empty">請先選擇角色以查看可合成清單。</div>`;
+    return;
+  }
+  const inv = h.inv || {};
+  const gold = inv.gold || 0;
+  const ready = [], missing = [];
+  for (const r of RECIPES.LIST) {
+    if (r.hidden) continue;
+    const lacks = [];
+    for (const [mid, need] of Object.entries(r.cost || {})) {
+      const have = inv[mid] || 0;
+      if (have < need) lacks.push({ id: mid, miss: need - have });
+    }
+    const goldNeed = r.gold || 0;
+    const goldMiss = Math.max(0, goldNeed - gold);
+    if (!lacks.length && goldMiss === 0) ready.push(r);
+    else missing.push({ r, lacks, goldMiss });
+  }
+  const readyHtml = ready.length ? ready.map(r => {
+    const m = getItemMeta(r.out || r.id);
+    const cmd = '!craft ' + (r.cmd || r.id);
+    return `<div class="craft-row ready">
+      <div style="display:flex;align-items:center;gap:10px;">
+        ${m.icon ? `<img class="pixel-icon" src="${esc(m.icon)}" alt="">` : ''}
+        <div>
+          <div style="font-weight:700;color:var(--green);">✅ ${esc(m.name)}</div>
+          <div style="font-size:12px;color:var(--muted);">Gold: ${r.gold || 0}G</div>
+        </div>
+      </div>
+      <button class="cmd-pill" onclick="copyCmd('${esc(cmd)}')">📋 ${esc(cmd)}</button>
+    </div>`;
+  }).join('') : `<div class="empty">目前未有素材足夠即時合成的裝備或藥水。</div>`;
+
+  const missHtml = missing.slice(0, 60).map(({ r, lacks, goldMiss }) => {
+    const m = getItemMeta(r.out || r.id);
+    const lackBadges = lacks.map(l => {
+      const lm = getItemMeta(l.id);
+      return `<span class="pill" style="color:#fca5a5;">${lm.icon ? `<img src="${esc(lm.icon)}" style="width:16px;height:16px;image-rendering:pixelated;">` : ''}${esc(lm.name)} -${l.miss}</span>`;
+    }).join(' ') + (goldMiss > 0 ? ` <span class="pill" style="color:#fde047;">-${goldMiss}G</span>` : '');
+    return `<div class="craft-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        ${m.icon ? `<img class="pixel-icon" src="${esc(m.icon)}" alt="">` : ''}
+        <div style="font-weight:700;">${esc(m.name)}</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">${lackBadges}</div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="card" style="margin-bottom:14px;">
+      <h2>✅ Ready to Craft (${ready.length}) — 點擊指令即可複製到聊天室</h2>
+      ${readyHtml}
+    </div>
+    <div class="card">
+      <h2>🔒 Missing Materials (${missing.length})</h2>
+      ${missHtml}
+    </div>
+  `;
+}
+
+function renderWorldTab() {
+  const el = document.getElementById('tab-world');
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const list = SNAP.heroes.filter(h => !q || h.name.toLowerCase().includes(q));
+
+  const raidsHtml = (SNAP.raids && SNAP.raids.length) ? SNAP.raids.map(r => `
+    <div class="raid-card">
+      <div style="display:flex;justify-content:space-between;font-weight:700;">
+        <span style="color:var(--purple);">🏰 ${esc(r.name)} (Team ${r.team} • ${r.players}p)</span>
+        <span style="color:var(--gold);">⏱️ ${fmtSec(r.timeLeft)}</span>
+      </div>
+      ${r.bossName ? `<div style="font-size:12px;color:var(--muted);margin-top:4px;">Boss: ${esc(r.bossName)} (${r.bossHpPct ?? '?'}%)</div>` : ''}
+    </div>
+  `).join('') : `<div class="empty">目前未有進行中的副本。</div>`;
+
+  const heroesHtml = list.length ? list.map(h => `
+    <div class="hero-list-item" onclick="pickHero('${esc(h.key)}')">
+      <div>
+        <span style="color:${h.online ? 'var(--green)' : 'var(--muted)'};margin-right:6px;">${h.online ? '●' : '○'}</span>
+        <strong>${esc(h.name)}</strong>
+        <span style="color:var(--muted);font-size:12px;margin-left:6px;">Lv.${h.lvl} • ${esc(h.area || h.task)}</span>
+      </div>
+      <div style="font-size:12px;color:var(--gold);">💰 ${((h.inv && h.inv.gold) || 0).toLocaleString()}G →</div>
+    </div>
+  `).join('') : `<div class="empty">未搵到符合的玩家。</div>`;
+
+  el.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <h2>🏰 Active Raids (${(SNAP.raids || []).length})</h2>
+        ${raidsHtml}
+        <h2 style="margin-top:16px;">📜 Recent World Events</h2>
+        ${(SNAP.events || []).map(ev => `<div style="font-size:12px;padding:4px 0;border-bottom:1px solid #22293e;color:${esc(ev.col || '#e5e7eb')};">${esc(ev.text)}</div>`).join('') || '<div class="empty">暫無最新事件</div>'}
+      </div>
+      <div class="card">
+        <h2>👥 Players (${list.length} shown / ${SNAP.online} online)</h2>
+        ${heroesHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderAll() {
+  document.getElementById('onlineTxt').textContent = `${SNAP.online || 0} Online / ${SNAP.total || 0} Saved`;
+  if (SNAP.updatedAt) {
+    const ago = Math.max(0, Math.round(Date.now() / 1000 - SNAP.updatedAt));
+    document.getElementById('syncInfo').textContent = `Last Sync: ${ago < 60 ? ago + 's ago' : Math.round(ago / 60) + 'm ago'} (${new Date(SNAP.updatedAt * 1000).toLocaleTimeString()})`;
+  } else {
+    document.getElementById('syncInfo').textContent = 'Waiting for streamer game to push first live snapshot...';
+  }
+  if (currentTab === 'hero') renderHeroTab();
+  else if (currentTab === 'craft') renderCraftTab();
+  else renderWorldTab();
+}
+
+async function fetchSnapshot(manual = false) {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/live_snapshot?channel_id=eq.main&select=updated_at,payload`, {
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const rows = await res.json();
+    if (rows && rows[0] && rows[0].payload) {
+      SNAP = rows[0].payload;
+      if (!SNAP.updatedAt && rows[0].updated_at) SNAP.updatedAt = Math.floor(new Date(rows[0].updated_at).getTime() / 1000);
+      document.getElementById('liveDot').style.background = '#4ade80';
+      renderAll();
+    }
+  } catch (err) {
+    document.getElementById('liveDot').style.background = '#f87171';
+    if (manual) document.getElementById('syncInfo').textContent = 'Sync error: ' + err.message;
+  }
+}
+
+fetchSnapshot(false);
+setInterval(() => fetchSnapshot(false), 20000);
+</script>
+</body>
+</html>

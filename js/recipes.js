@@ -1,0 +1,310 @@
+// ===== Embervale — Dedicated !craft Recipes Registry =====
+// All "!craft <name> [qty|all]" recipes live in this single file!
+// Add new potions, weapons, armor sets, or accessories here — crafting.js, !craftlist, and materials.html auto-sync.
+'use strict';
+
+const CRAFT_RECIPES = {
+  // ---- Potions (藥水，共用 10s CD) ----
+  healing_potion: {
+    nameZh: '回復藥水', nameEn: 'HEALING POTION',
+    aliases: ['healing potion', 'heal potion', 'potion', 'pot', '回復藥水', '回復藥', '紅水'],
+    kind: 'potion', icon: 'assets/materials/healing_potion.png',
+    healPct: 0.10, durationSec: 10.0,
+    cost: { slime_gel: 3, fish: 3 },
+  },
+  greater_healing_potion: {
+    nameZh: '高級回復藥', nameEn: 'GREATER HEALING POTION',
+    aliases: ['greater healing potion', 'greater potion', 'greater pot', '高級回復藥', '高級回復藥水', '高級紅水', '大紅水'],
+    kind: 'potion', icon: 'assets/materials/greater_healing_potion.png',
+    healPct: 0.25, durationSec: 10.0,
+    cost: { treant_sap: 3, flower_nectar: 3 },
+  },
+
+  // ---- Refined Materials (精煉素材) ----
+  mithril_ingot: {
+    nameZh: '秘銀錠', nameEn: 'MITHRIL INGOT',
+    aliases: ['秘銀錠', 'mithril ingot', 'mithrilingot'],
+    kind: 'item', icon: 'assets/materials/mithril_ingot.png',
+    cost: { mithril_ore: 10 },
+  },
+
+  // ---- Weapons (武器 — 合成需消耗 Gold) ----
+  tooth_club: {
+    nameZh: '牙棒', nameEn: 'TOOTH CLUB',
+    aliases: ['牙棒', 'tooth club', 'toothclub', 'fangclub'],
+    kind: 'weapon', weaponId: 'tooth_club', icon: 'assets/materials/tooth_club.png',
+    cost: { goblin_tooth: 20, wood_club: 1, gold: 250 },
+  },
+  bone_bow: {
+    nameZh: '骨弓', nameEn: 'BONE BOW',
+    aliases: ['骨弓', 'bone bow', 'bonebow', 'lv15骨弓'],
+    kind: 'weapon', weaponId: 'bone_bow', reqLvl: 15, icon: 'assets/weapons/bow/bow_bone.png',
+    cost: { fine_bone: 10, slime_gel: 30, gold: 550 },
+  },
+  bone_sword: {
+    nameZh: '骨劍', nameEn: 'BONE SWORD',
+    aliases: ['骨劍', 'bone sword', 'bonesword', 'lv15骨劍'],
+    kind: 'weapon', weaponId: 'bone_sword', reqLvl: 15, icon: 'assets/weapons/1h/1h_sword_bone.png',
+    cost: { bone: 45, fine_bone: 10, gold: 550 },
+  },
+  bone_shield: {
+    nameZh: '骨盾', nameEn: 'BONE SHIELD',
+    aliases: ['骨盾', 'bone shield', 'boneshield', 'lv15骨盾'],
+    kind: 'weapon', weaponId: 'bone_shield', reqLvl: 15, icon: 'assets/weapons/shield/shield_bone.png',
+    cost: { fine_bone: 15, bone: 50, gold: 550 },
+  },
+  bone_staff: {
+    nameZh: '骨頭杖', nameEn: 'BONE STAFF',
+    aliases: ['骨頭杖', '骨杖', 'bone staff', 'bonestaff', 'lv15骨頭杖'],
+    kind: 'weapon', weaponId: 'bone_staff', reqLvl: 15, icon: 'assets/weapons/staff/staff_bone.png',
+    cost: { fine_bone: 40, bone: 25, gold: 550 },
+  },
+  mithril_staff: {
+    nameZh: '秘銀杖', nameEn: 'MITHRIL STAFF',
+    aliases: ['秘銀杖', '秘銀法杖', 'mithril staff', 'mithrilstaff'],
+    kind: 'weapon', weaponId: 'mithril_staff', reqLvl: 32, icon: 'assets/weapons/staff/staff_mithril.png',
+    cost: { mithril_ingot: 5, treant_elder_branch: 1, gold: 6000 },
+  },
+  carapace_shield: {
+    nameZh: '甲殼盾', nameEn: 'CARAPACE SHIELD',
+    aliases: ['甲殼盾', '蜘蛛甲殼盾', 'carapace shield', 'carapaceshield'],
+    kind: 'weapon', weaponId: 'carapace_shield', reqLvl: 29, icon: 'assets/weapons/shield/shield_carapace.png',
+    cost: { spider_carapace: 15, spider_silk: 8, gold: 5000 },
+  },
+  spider_fang_dagger: {
+    nameZh: '蜘蛛牙飛刀', nameEn: 'SPIDER FANG DAGGER',
+    aliases: ['蜘蛛牙飛刀', '蜘蛛飛刀', 'spider fang dagger', 'fang dagger'],
+    kind: 'weapon', weaponId: 'spider_fang_dagger', reqLvl: 33, icon: 'assets/weapons/1h/1h_spider_fang_dagger.png',
+    cost: { spider_fang: 8, spider_silk: 15, gold: 6000 },
+  },
+  spider_fang_bow: {
+    nameZh: '蜘蛛牙弓', nameEn: 'SPIDER FANG BOW',
+    aliases: ['蜘蛛牙弓', '蜘蛛弓', 'spider fang bow', 'fang bow'],
+    kind: 'weapon', weaponId: 'spider_fang_bow', reqLvl: 33, icon: 'assets/weapons/bow/bow_spider_fang.png',
+    cost: { spider_fang: 10, spider_silk: 20, spider_carapace: 5, gold: 6000 },
+  },
+
+  // ---- Armor Sets (防具 — 合成需消耗 Gold) ----
+  // Bone Armor Set (Lv.10-20, 2pc Set Bonus: THORN 10% reflect)
+  bone_helm: {
+    nameZh: '骨頭頭盔', nameEn: 'BONE HELM',
+    aliases: ['骨頭頭盔', 'bone helm', 'bonehelm'],
+    kind: 'armor', slot: 'head', set: 'bone', tier: 2, reqLvl: 10, icon: 'assets/armors/head/head_enemy_bone.png',
+    bonus: { hp: 25, def: 10 },
+    cost: { bone: 20, fine_bone: 1, gold: 350 },
+  },
+  bone_body: {
+    nameZh: '骨頭上衣', nameEn: 'BONE CHEST',
+    aliases: ['骨頭上衣', 'bone body', 'bone chest', 'bonebody'],
+    kind: 'armor', slot: 'body', set: 'bone', tier: 2, reqLvl: 10, icon: 'assets/armors/body/body_enemy_bone.png',
+    bonus: { hp: 45, def: 18 },
+    cost: { bone: 30, fine_bone: 3, gold: 450 },
+  },
+  bone_legs: {
+    nameZh: '骨頭下衣', nameEn: 'BONE LEGS',
+    aliases: ['骨頭下衣', 'bone legs', 'bonelegs'],
+    kind: 'armor', slot: 'legs', set: 'bone', tier: 2, reqLvl: 10, icon: 'assets/armors/legs/legs_enemy_bone.png',
+    bonus: { hp: 30, def: 12 },
+    cost: { bone: 25, fine_bone: 2, gold: 400 },
+  },
+
+  // Iron Armor Set (Tier 2, Lv.15, 2pc Set Bonus: +25 DEF)
+  iron_helm: {
+    nameZh: '鐵頭盔', nameEn: 'IRON HELM',
+    aliases: ['鐵頭盔', '鐵防具頭', 'iron helm', 'ironhelm'],
+    kind: 'armor', slot: 'head', set: 'iron', tier: 2, reqLvl: 15, icon: 'assets/armors/head/head_iron.png',
+    bonus: { hp: 40, def: 16 },
+    cost: { ore: 20, stone: 10, gold: 500 },
+  },
+  iron_body: {
+    nameZh: '鐵上衣', nameEn: 'IRON CHEST',
+    aliases: ['鐵上衣', '鐵甲', '鐵防具上身', 'iron body', 'iron chest', 'ironbody'],
+    kind: 'armor', slot: 'body', set: 'iron', tier: 2, reqLvl: 15, icon: 'assets/armors/body/body_iron.png',
+    bonus: { hp: 70, def: 28 },
+    cost: { ore: 35, stone: 15, gold: 650 },
+  },
+  iron_legs: {
+    nameZh: '鐵下衣', nameEn: 'IRON LEGS',
+    aliases: ['鐵下衣', '鐵護腿', '鐵防具下身', 'iron legs', 'ironlegs'],
+    kind: 'armor', slot: 'legs', set: 'iron', tier: 2, reqLvl: 15, icon: 'assets/armors/legs/legs_iron.png',
+    bonus: { hp: 50, def: 20 },
+    cost: { ore: 25, stone: 12, gold: 550 },
+  },
+
+  // Reinforced / Enemy Leather Armor Set (Tier 3, Lv.25, 2pc Set Bonus: +5% DR)
+  enemy_leather_helm: {
+    nameZh: '強化皮革頭盔', nameEn: 'REINFORCED LEATHER HELM',
+    aliases: ['強化皮革頭盔', '敵人皮革頭盔', 'enemy leather helm', 'reinforced leather helm'],
+    kind: 'armor', slot: 'head', set: 'enemy_leather', tier: 3, reqLvl: 25, icon: 'assets/armors/head/head_enemy_leather.png',
+    bonus: { hp: 55, def: 18, dex: 2 },
+    cost: { enemy_leather: 8, enemy_tooth: 6, gold: 2000 },
+  },
+  enemy_leather_body: {
+    nameZh: '強化皮革上衣', nameEn: 'REINFORCED LEATHER CHEST',
+    aliases: ['強化皮革上衣', '敵人皮革上衣', 'enemy leather body', 'reinforced leather chest'],
+    kind: 'armor', slot: 'body', set: 'enemy_leather', tier: 3, reqLvl: 25, icon: 'assets/armors/body/body_enemy_leather.png',
+    bonus: { hp: 95, def: 30, dex: 3 },
+    cost: { enemy_leather: 14, enemy_tooth: 10, gold: 2800 },
+  },
+  enemy_leather_legs: {
+    nameZh: '強化皮革下衣', nameEn: 'REINFORCED LEATHER LEGS',
+    aliases: ['強化皮革下衣', '敵人皮革下衣', 'enemy leather legs', 'reinforced leather legs'],
+    kind: 'armor', slot: 'legs', set: 'enemy_leather', tier: 3, reqLvl: 25, icon: 'assets/armors/legs/legs_enemy_leather.png',
+    bonus: { hp: 65, def: 22, dex: 2 },
+    cost: { enemy_leather: 10, enemy_tooth: 8, gold: 2400 },
+  },
+
+  // Diamond Armor Set (Tier 4, Lv.35, 3pc Set Bonus: +60 DEF & +8% DR)
+  diamond_helm: {
+    nameZh: '鑽石頭盔', nameEn: 'DIAMOND HELM',
+    aliases: ['鑽石頭盔', '鑽石裝頭', 'diamond helm', 'diamondhelm'],
+    kind: 'armor', slot: 'head', set: 'diamond', tier: 4, reqLvl: 35, icon: 'assets/armors/head/head_diamond.png',
+    bonus: { hp: 90, def: 34, atk: 6 },
+    cost: { mithril_ore: 12, crystal_core: 2, scorpion_shell: 2, gold: 7500 },
+  },
+  diamond_body: {
+    nameZh: '鑽石上衣', nameEn: 'DIAMOND CHEST',
+    aliases: ['鑽石上衣', '鑽石甲', '鑽石裝上身', 'diamond body', 'diamond chest', 'diamondbody'],
+    kind: 'armor', slot: 'body', set: 'diamond', tier: 4, reqLvl: 35, icon: 'assets/armors/body/body_diamond.png',
+    bonus: { hp: 150, def: 56, atk: 10 },
+    cost: { mithril_ore: 20, crystal_core: 3, scorpion_shell: 3, gold: 9500 },
+  },
+  diamond_legs: {
+    nameZh: '鑽石下衣', nameEn: 'DIAMOND LEGS',
+    aliases: ['鑽石下衣', '鑽石護腿', '鑽石裝下身', 'diamond legs', 'diamondlegs'],
+    kind: 'armor', slot: 'legs', set: 'diamond', tier: 4, reqLvl: 35, icon: 'assets/armors/legs/legs_diamond.png',
+    bonus: { hp: 110, def: 40, atk: 6 },
+    cost: { mithril_ore: 15, crystal_core: 2, scorpion_shell: 2, gold: 8000 },
+  },
+
+  // Carapace Armor Set (Lv.33, 3pc Set Bonus: 15% melee attacker root 1s + 30% ranged attack BLOCK!)
+  carapace_helm: {
+    nameZh: '甲殼頭盔', nameEn: 'CARAPACE HELM',
+    aliases: ['甲殼頭盔', '蜘蛛甲殼頭盔', 'carapace helm', 'carapacehelm'],
+    kind: 'armor', slot: 'head', set: 'carapace', tier: 4, reqLvl: 33, icon: 'assets/armors/head/head_carapace.png',
+    bonus: { hp: 72, def: 30 },
+    cost: { spider_carapace: 10, spider_silk: 5, gold: 5500 },
+  },
+  carapace_body: {
+    nameZh: '甲殼裝甲', nameEn: 'CARAPACE ARMOR',
+    aliases: ['甲殼裝甲', '甲殼上衣', '蜘蛛甲殼裝甲', 'carapace armor', 'carapace body'],
+    kind: 'armor', slot: 'body', set: 'carapace', tier: 4, reqLvl: 33, icon: 'assets/armors/body/body_carapace.png',
+    bonus: { hp: 128, def: 50 },
+    cost: { spider_carapace: 20, spider_silk: 15, gold: 7000 },
+  },
+  carapace_legs: {
+    nameZh: '甲殼下身', nameEn: 'CARAPACE LEGS',
+    aliases: ['甲殼下身', '甲殼下衣', '蜘蛛甲殼下身', 'carapace legs', 'carapacelegs'],
+    kind: 'armor', slot: 'legs', set: 'carapace', tier: 4, reqLvl: 33, icon: 'assets/armors/legs/legs_carapace.png',
+    bonus: { hp: 90, def: 36 },
+    cost: { spider_carapace: 15, spider_silk: 10, gold: 6000 },
+  },
+
+  // Crystal Armor Set (Lv.40, 3pc Set Bonus: absorb 50% Max HP -> random Explosion 300% main stat vs foes+summons OR 10s Stun ALL units incl. allies! Once per dungeon / 3m OW CD)
+  crystal_helm: {
+    nameZh: '水晶頭盔', nameEn: 'CRYSTAL HELM',
+    aliases: ['水晶頭盔', 'crystal helm', 'crystalhelm'],
+    kind: 'armor', slot: 'head', set: 'crystal', tier: 5, reqLvl: 40, icon: 'assets/armors/head/head_crystal.png',
+    bonus: { hp: 115, def: 44, atk: 10 },
+    cost: { scorpion_shell: 5, crystal_core: 15, gold: 10000 },
+  },
+  crystal_body: {
+    nameZh: '水晶裝甲', nameEn: 'CRYSTAL ARMOR',
+    aliases: ['水晶裝甲', '水晶上衣', 'crystal armor', 'crystal body'],
+    kind: 'armor', slot: 'body', set: 'crystal', tier: 5, reqLvl: 40, icon: 'assets/armors/body/body_crystal.png',
+    bonus: { hp: 195, def: 72, atk: 18 },
+    cost: { scorpion_shell: 10, crystal_core: 30, gold: 14000 },
+  },
+  crystal_legs: {
+    nameZh: '水晶下身', nameEn: 'CRYSTAL LEGS',
+    aliases: ['水晶下身', '水晶下衣', 'crystal legs', 'crystallegs'],
+    kind: 'armor', slot: 'legs', set: 'crystal', tier: 5, reqLvl: 40, icon: 'assets/armors/legs/legs_crystal.png',
+    bonus: { hp: 140, def: 52, atk: 10 },
+    cost: { scorpion_shell: 7, crystal_core: 25, gold: 11500 },
+  },
+
+  // ---- Newly Opened Weapon Series Recipes (Wood/Stone 0G, Fish Bone ~150G, Sea Ore Lv.50 [no shield], Elite Bone/Fang Lv.38; Diamond CLOSED) ----
+  // Wood Series (Lv.5 — 0 Gold)
+  wood_sword:  { nameZh: '木劍',   nameEn: 'WOOD SWORD',      aliases: ['木劍', 'wood sword'],   kind: 'weapon', icon: 'assets/weapons/1h/1h_sword_wood.png', cost: { wood: 8 } },
+  wood_2h:     { nameZh: '木大劍', nameEn: 'WOOD GREATSWORD', aliases: ['木大劍'],               kind: 'weapon', icon: 'assets/weapons/2h/2h_sword_wood.png', cost: { wood: 14 } },
+  wood_bow:    { nameZh: '木弓',   nameEn: 'WOOD BOW',        aliases: ['木弓', 'wood bow'],     kind: 'weapon', icon: 'assets/weapons/bow/bow_wood.png',          cost: { wood: 10 } },
+  wood_staff:  { nameZh: '木杖',   nameEn: 'WOOD STAFF',      aliases: ['木杖', 'wood staff'],   kind: 'weapon', icon: 'assets/weapons/staff/staff_wood.png',        cost: { wood: 10 } },
+  wood_shield: { nameZh: '木盾',   nameEn: 'WOOD SHIELD',     aliases: ['木盾', 'wood shield'],  kind: 'weapon', icon: 'assets/weapons/shield/shield_wood.png',       cost: { wood: 12 } },
+  // Stone Series (Lv.10 — 0 Gold)
+  stone_sword:  { nameZh: '石劍',   nameEn: 'STONE SWORD',      aliases: ['石劍', 'stone sword'],  kind: 'weapon', icon: 'assets/weapons/1h/1h_sword_stone.png', cost: { stone: 8, wood: 4 } },
+  stone_2h:     { nameZh: '石大劍', nameEn: 'STONE GREATSWORD', aliases: ['石大劍'],               kind: 'weapon', icon: 'assets/weapons/2h/2h_sword_stone.png', cost: { stone: 14, wood: 6 } },
+  stone_bow:    { nameZh: '石弓',   nameEn: 'STONE BOW',        aliases: ['石弓'],                 kind: 'weapon', icon: 'assets/weapons/bow/bow_stone.png',          cost: { stone: 8, wood: 6 } },
+  stone_staff:  { nameZh: '石杖',   nameEn: 'STONE STAFF',      aliases: ['石杖'],                 kind: 'weapon', icon: 'assets/weapons/staff/staff_stone.png',        cost: { stone: 10, wood: 5 } },
+  stone_shield: { nameZh: '石盾',   nameEn: 'STONE SHIELD',     aliases: ['石盾'],                 kind: 'weapon', icon: 'assets/weapons/shield/shield_stone.png',       cost: { stone: 12, wood: 4 } },
+  // Fish Bone Series (Lv.12 — ~150G; 30% bleed 2s @ 8 HP/s!)
+  fish_bone_sword:  { nameZh: '魚骨劍',   nameEn: 'FISH BONE SWORD',      aliases: ['魚骨劍', 'fish bone sword'], kind: 'weapon', icon: 'assets/weapons/1h/1h_sword_fish_bone.png', cost: { fish_bone: 8, wood: 4, gold: 150 } },
+  fish_bone_2h:     { nameZh: '魚骨大劍', nameEn: 'FISH BONE GREATSWORD', aliases: ['魚骨大劍'],                  kind: 'weapon', icon: 'assets/weapons/2h/2h_sword_fish_bone.png', cost: { fish_bone: 14, wood: 6, gold: 170 } },
+  fish_bone_bow:    { nameZh: '魚骨弓',   nameEn: 'FISH BONE BOW',        aliases: ['魚骨弓'],                    kind: 'weapon', icon: 'assets/weapons/bow/bow_fish_bone.png',          cost: { fish_bone: 10, wood: 6, gold: 150 } },
+  fish_bone_staff:  { nameZh: '魚骨法杖', nameEn: 'FISH BONE STAFF',      aliases: ['魚骨法杖', '魚骨杖'],        kind: 'weapon', icon: 'assets/weapons/staff/staff_fish_bone.png',        cost: { fish_bone: 10, wood: 5, gold: 150 } },
+  fish_bone_shield: { nameZh: '魚骨盾',   nameEn: 'FISH BONE SHIELD',     aliases: ['魚骨盾'],                    kind: 'weapon', icon: 'assets/weapons/shield/shield_fish_bone.png',       cost: { fish_bone: 12, wood: 4, gold: 150 } },
+  // Iron Series (Lv.15)
+  iron_sword:  { nameZh: '鐵劍',   nameEn: 'IRON SWORD',      aliases: ['鐵劍', 'iron sword'],   kind: 'weapon', icon: 'assets/weapons/1h/1h_sword_iron.png', cost: { iron: 8, wood: 4, gold: 500 } },
+  iron_2h:     { nameZh: '鐵大劍', nameEn: 'IRON GREATSWORD', aliases: ['鐵大劍'],               kind: 'weapon', icon: 'assets/weapons/2h/2h_sword_iron.png', cost: { iron: 14, wood: 6, gold: 700 } },
+  iron_bow:    { nameZh: '鐵弓',   nameEn: 'IRON BOW',        aliases: ['鐵弓'],                 kind: 'weapon', icon: 'assets/weapons/bow/bow_iron.png',          cost: { iron: 8, wood: 6, gold: 550 } },
+  iron_staff:  { nameZh: '鐵法杖', nameEn: 'IRON STAFF',      aliases: ['鐵法杖'],               kind: 'weapon', icon: 'assets/weapons/staff/staff_iron.png',        cost: { iron: 10, wood: 5, gold: 550 } },
+  iron_shield: { nameZh: '鐵盾',   nameEn: 'IRON SHIELD',     aliases: ['鐵盾'],                 kind: 'weapon', icon: 'assets/weapons/shield/shield_iron.png',       cost: { iron: 12, wood: 4, gold: 600 } },
+  // [HIDDEN] Sea Ore Series (Lv.50) — 暫不公開合成與圖鑑！
+  // Reinforced Leather Series (Lv.24)
+  enemy_leather_bow:    { nameZh: '強化皮革弓',   nameEn: 'REINFORCED LEATHER BOW',    aliases: ['強化皮革弓', '皮革弓'],   kind: 'weapon', icon: 'assets/weapons/bow/bow_enemy_leather.png',    cost: { enemy_leather: 10, wood: 6, gold: 1900 } },
+  enemy_leather_staff:  { nameZh: '強化皮革法杖', nameEn: 'REINFORCED LEATHER STAFF',  aliases: ['強化皮革法杖', '皮革杖'], kind: 'weapon', icon: 'assets/weapons/staff/staff_enemy_leather.png',  cost: { enemy_leather: 10, wood: 6, gold: 2000 } },
+  enemy_leather_shield: { nameZh: '強化皮革盾',   nameEn: 'REINFORCED LEATHER SHIELD', aliases: ['強化皮革盾', '皮革盾'],   kind: 'weapon', icon: 'assets/weapons/shield/shield_enemy_leather.png', cost: { enemy_leather: 14, wood: 4, gold: 2200 } },
+  // Elite Goblin Bone Series (Lv.38 — 精英哥布林硬骨 + 鐵錠 + 強化皮革 + 魔法水晶 / 秘銀礦石)
+  enemy_bone_sword:  { nameZh: '精英哥布林硬骨劍',   nameEn: 'ELITE GOBLIN BONE SWORD',      aliases: ['精英哥布林硬骨劍', '精英硬骨劍', '硬骨劍'],     kind: 'weapon', icon: 'assets/weapons/1h/1h_sword_enemy_bone.png', cost: { enemy_bone: 18, iron: 12, enemy_leather: 10, mithril_ore: 12, gold: 8500 } },
+  enemy_bone_2h:     { nameZh: '精英哥布林硬骨大劍', nameEn: 'ELITE GOBLIN BONE GREATSWORD', aliases: ['精英哥布林硬骨大劍', '精英硬骨大劍', '硬骨大劍'], kind: 'weapon', icon: 'assets/weapons/2h/2h_sword_enemy_bone.png', cost: { enemy_bone: 26, iron: 16, enemy_leather: 14, mithril_ore: 18, gold: 10500 } },
+  enemy_bone_bow:    { nameZh: '精英哥布林硬骨弓',   nameEn: 'ELITE GOBLIN BONE BOW',        aliases: ['精英哥布林硬骨弓', '精英硬骨弓', '硬骨弓'],     kind: 'weapon', icon: 'assets/weapons/bow/bow_enemy_bone.png',          cost: { enemy_bone: 18, iron: 10, enemy_leather: 14, magic_crystal: 8, gold: 9000 } },
+  enemy_bone_staff:  { nameZh: '精英哥布林硬骨法杖', nameEn: 'ELITE GOBLIN BONE STAFF',      aliases: ['精英哥布林硬骨法杖', '精英硬骨法杖', '硬骨法杖'], kind: 'weapon', icon: 'assets/weapons/staff/staff_enemy_bone.png',        cost: { enemy_bone: 18, iron: 10, enemy_leather: 10, magic_crystal: 10, gold: 9200 } },
+  enemy_bone_shield: { nameZh: '精英哥布林硬骨盾',   nameEn: 'ELITE GOBLIN BONE SHIELD',     aliases: ['精英哥布林硬骨盾', '精英硬骨盾', '硬骨盾'],     kind: 'weapon', icon: 'assets/weapons/shield/shield_enemy_bone.png',       cost: { enemy_bone: 20, iron: 14, enemy_leather: 12, mithril_ore: 14, gold: 9200 } },
+  // Elite Goblin Fang Series (Lv.38 — 精英哥布林硬骨 + 鐵錠 + 強化皮革 + 魔法水晶 / 秘銀礦石)
+  enemy_tooth_sword:  { nameZh: '精英哥布林利齒劍',   nameEn: 'ELITE GOBLIN FANG SWORD',      aliases: ['精英哥布林利齒劍', '精英利齒劍', '利齒劍'],     kind: 'weapon', icon: 'assets/weapons/1h/1h_sword_enemy_tooth.png', cost: { enemy_bone: 18, iron: 12, enemy_leather: 10, mithril_ore: 12, gold: 8500 } },
+  enemy_tooth_2h:     { nameZh: '精英哥布林利齒大劍', nameEn: 'ELITE GOBLIN FANG GREATSWORD', aliases: ['精英哥布林利齒大劍', '精英利齒大劍', '利齒大劍'], kind: 'weapon', icon: 'assets/weapons/2h/2h_sword_enemy_tooth.png', cost: { enemy_bone: 26, iron: 16, enemy_leather: 14, mithril_ore: 18, gold: 10500 } },
+  enemy_tooth_bow:    { nameZh: '精英哥布林利齒弓',   nameEn: 'ELITE GOBLIN FANG BOW',        aliases: ['精英哥布林利齒弓', '精英利齒弓', '利齒弓'],     kind: 'weapon', icon: 'assets/weapons/bow/bow_enemy_tooth.png',          cost: { enemy_bone: 18, iron: 10, enemy_leather: 14, magic_crystal: 8, gold: 9000 } },
+  enemy_tooth_staff:  { nameZh: '精英哥布林利齒法杖', nameEn: 'ELITE GOBLIN FANG STAFF',      aliases: ['精英哥布林利齒法杖', '精英利齒法杖', '利齒法杖'], kind: 'weapon', icon: 'assets/weapons/staff/staff_enemy_tooth.png',        cost: { enemy_bone: 18, iron: 10, enemy_leather: 10, magic_crystal: 10, gold: 9200 } },
+  enemy_tooth_shield: { nameZh: '精英哥布林利齒盾',   nameEn: 'ELITE GOBLIN FANG SHIELD',     aliases: ['精英哥布林利齒盾', '精英利齒盾', '利齒盾'],     kind: 'weapon', icon: 'assets/weapons/shield/shield_enemy_tooth.png',       cost: { enemy_bone: 20, iron: 14, enemy_leather: 12, mithril_ore: 14, gold: 9200 } },
+  // [CLOSED] Diamond Weapon Series (diamond_sword / diamond_2h / diamond_bow / diamond_staff / diamond_shield) — 暫不開放合成！
+
+  // ---- Corrupted Forest (Grove Raid Lv.46) Armor Set — 素材×2, 30,000G each ----
+  // 3pc Set Bonus: Skill cast summons 1 Sapling (max 1/player, no attack, 15px non-stackable +3% ATK & +3% DEF aura!)
+  corrupted_treant_helm: {
+    nameZh: '腐化古樹頭盔', nameEn: 'CORRUPTED TREANT HELM',
+    aliases: ['腐化古樹頭盔', '古樹頭盔', 'corrupted treant helm'],
+    kind: 'armor', slot: 'head', set: 'corrupted_treant', tier: 6, reqLvl: 46, icon: 'assets/armors/head/head_corrupted_treant.png',
+    bonus: { hp: 95, def: 55 }, skillDmgBonus: 0.02, cdrBonus: 0.01,
+    cost: { corrupted_wood: 12, corrupted_flower_petal: 8, magic_crystal: 8, enemy_leather: 8, gold: 30000 },
+  },
+  corrupted_treant_body: {
+    nameZh: '腐化古樹胸甲', nameEn: 'CORRUPTED TREANT CHEST',
+    aliases: ['腐化古樹胸甲', '古樹胸甲', 'corrupted treant body', 'corrupted treant chest'],
+    kind: 'armor', slot: 'body', set: 'corrupted_treant', tier: 6, reqLvl: 46, icon: 'assets/armors/body/body_corrupted_treant.png',
+    bonus: { hp: 145, def: 75 }, skillDmgBonus: 0.02, cdrBonus: 0.01,
+    cost: { corrupted_wood: 20, corrupted_flower_petal: 12, magic_crystal: 12, enemy_leather: 12, gold: 30000 },
+  },
+  corrupted_treant_legs: {
+    nameZh: '腐化古樹護腿', nameEn: 'CORRUPTED TREANT LEGS',
+    aliases: ['腐化古樹護腿', '古樹護腿', 'corrupted treant legs'],
+    kind: 'armor', slot: 'legs', set: 'corrupted_treant', tier: 6, reqLvl: 46, icon: 'assets/armors/legs/legs_corrupted_treant.png',
+    bonus: { hp: 115, def: 62 }, skillDmgBonus: 0.02, cdrBonus: 0.01,
+    cost: { corrupted_wood: 16, corrupted_flower_petal: 10, magic_crystal: 10, enemy_leather: 10, gold: 30000 },
+  },
+
+  // ---- Corrupted Forest (Grove Raid Lv.46) Weapons — 素材×2, 45,000G each ----
+  corrupted_branch_sword: { nameZh: '腐化樹枝單手劍', nameEn: 'CORRUPTED BRANCH SWORD',     aliases: ['腐化樹枝單手劍', '腐化單手劍'], kind: 'weapon', icon: 'assets/weapons/1h/1h_corrupted_branch.png', cost: { corrupted_branch: 12, corrupted_thorn: 12, mithril_ore: 12, magic_crystal: 8, gold: 45000 } },
+  corrupted_treant_2h:    { nameZh: '腐化古樹大劍',   nameEn: 'CORRUPTED TREANT GREATSWORD', aliases: ['腐化古樹大劍', '腐化大劍'],   kind: 'weapon', icon: 'assets/weapons/2h/2h_corrupted_treant.png', cost: { corrupted_branch: 20, corrupted_thorn: 16, mithril_ore: 16, magic_crystal: 12, gold: 45000 } },
+  corrupted_thorn_dagger: { nameZh: '腐化花刺飛刀',   nameEn: 'CORRUPTED THORN DAGGER',     aliases: ['腐化花刺飛刀', '腐化飛刀'],   kind: 'weapon', icon: 'assets/weapons/1h/1h_corrupted_thorn_dagger.png', cost: { corrupted_branch: 10, corrupted_thorn: 16, spider_silk: 12, magic_crystal: 8, gold: 45000 } },
+  corrupted_thorn_bow:    { nameZh: '腐化花刺長弓',   nameEn: 'CORRUPTED THORN BOW',        aliases: ['腐化花刺長弓', '腐化長弓'],   kind: 'weapon', icon: 'assets/weapons/bow/bow_corrupted_thorn.png', cost: { corrupted_branch: 12, corrupted_thorn: 16, spider_silk: 16, magic_crystal: 8, gold: 45000 } },
+  corrupted_heart_staff:  { nameZh: '腐化心木法杖',   nameEn: 'CORRUPTED HEART STAFF',      aliases: ['腐化心木法杖', '腐化法杖'],   kind: 'weapon', icon: 'assets/weapons/staff/staff_corrupted_heart.png', cost: { corrupted_branch: 16, corrupted_thorn: 12, magic_crystal: 16, treant_elder_branch: 2, gold: 45000 } },
+
+  // ---- Goblin Warlord Fang Weapons (Lv.40-42 — Berserk: 15/25 hits -> +5%/+15% ATK 5s, 3s decay) ----
+  warlord_fang_sword:   { nameZh: '酋長之牙短劍',   nameEn: 'WARLORD FANG SWORD',      aliases: ['酋長之牙短劍', '酋長短劍'],     kind: 'weapon', icon: 'assets/weapons/1h/1h_warlord_fang.png', cost: { goblin_blade: 2, enemy_bone: 6, enemy_leather: 4, iron: 6, gold: 3500 } },
+  warlord_fang_daggers: { nameZh: '酋長之牙雙匕首', nameEn: 'WARLORD FANG DAGGERS',    aliases: ['酋長之牙雙匕首', '酋長雙匕首', '酋長匕首'], kind: 'weapon', icon: 'assets/weapons/1h/1h_warlord_fang_daggers.png', cost: { goblin_blade: 2, enemy_tooth: 6, enemy_leather: 4, iron: 4, gold: 3500 } },
+  warlord_fang_2h:      { nameZh: '酋長之牙雙手劍', nameEn: 'WARLORD FANG GREATSWORD', aliases: ['酋長之牙雙手劍', '酋長雙手劍'], kind: 'weapon', icon: 'assets/weapons/2h/2h_warlord_fang.png', cost: { goblin_blade: 4, enemy_bone: 8, warlord_crest: 1, mithril_ore: 6, gold: 5000 } },
+
+  // ---- Accessories & Reserved Materials (飾品／預留素材) ----
+  // [RESERVED] golem_core (石魔像核心) — 已預留於合成表單，待決定專屬合成配方！
+  // [RESERVED] crystal_core (水晶核心) — 除水晶套裝外，其餘用途待定！
+  // [RESERVED] bat_wing (蝙蝠翅膀) / acid_fluid (酸液) / spider_fang (蜘蛛牙) / worm_meat (岩蟲肉) — 煉金系統 (Potion System，未開放) 專屬素材！
+};

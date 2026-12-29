@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embervale — 冒險者完全攻略百科 (Official Game Guide)</title>
+<style>
+  :root {
+    --bg: #181a20;
+    --bg2: #22252e;
+    --paper: #e6d3a7;
+    --paper-lt: #f5e9cb;
+    --paper-dk: #cbb380;
+    --ink: #2b2118;
+    --ink-soft: #6b5438;
+    --border: #1c1714;
+    --accent: #b04a2a;
+    --gold: #f6c15b;
+    --green: #3a8c4e;
+    --purple: #7b3fa0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top, #282c38 0%, #16181f 65%);
+    color: var(--ink);
+    font: 15px/1.55 "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    min-height: 100vh;
+  }
+  /* Sticky Header & Nav */
+  .hero-header {
+    background: linear-gradient(135deg, #251c16 0%, #3a291d 55%, #232733 100%);
+    color: #fff1b8;
+    border-bottom: 4px solid #120e0b;
+    padding: 18px 20px 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+  }
+  .hero-inner { max-width: 1120px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .brand h1 { margin: 0; font-size: 24px; letter-spacing: 0.5px; color: #ffe58f; text-shadow: 2px 2px 0 #120e0b; }
+  .brand p { margin: 3px 0 0; font-size: 13px; color: #d9c393; }
+  .search-wrap { display: flex; gap: 8px; align-items: center; flex: 1; max-width: 380px; min-width: 240px; }
+  #globalSearch {
+    width: 100%; padding: 8px 12px; border: 2px solid #120e0b; background: #f5e9cb; color: #2b2118;
+    font-size: 14px; font-weight: bold; outline: none;
+  }
+  #globalSearch:focus { background: #fff9e8; box-shadow: 0 0 0 2px #f6c15b; }
+  .clear-btn { padding: 8px 10px; border: 2px solid #120e0b; background: #b04a2a; color: #fff1b8; font-weight: bold; cursor: pointer; }
+
+  .nav-bar {
+    position: sticky; top: 0; z-index: 40;
+    background: #1f222b; border-bottom: 3px solid #120e0b; padding: 8px 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+  }
+  .nav-inner { max-width: 1120px; margin: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button.nav-tab {
+    padding: 7px 14px; border: 2px solid #120e0b; background: #d9c393; color: #2b2118;
+    font-weight: bold; font-size: 13px; cursor: pointer; transition: transform 0.08s;
+  }
+  button.nav-tab:hover { background: #f5e9cb; transform: translateY(-1px); }
+  button.nav-tab.active { background: #b04a2a; color: #fff1b8; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.35); }
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  button.sub-tab {
+    padding: 5px 11px; border: 2px solid #3a2e24; background: var(--paper-lt); color: var(--ink);
+    font-weight: bold; font-size: 12px; cursor: pointer;
+  }
+  button.sub-tab.active { background: #3a2e24; color: #fff1b8; }
+
+  /* Main Page Container */
+  .wrap { max-width: 1120px; margin: 20px auto 48px; padding: 0 16px; }
+  .panel {
+    background: var(--paper); border: 3px solid var(--border); box-shadow: 6px 6px 0 var(--border);
+    padding: 20px 24px; margin-bottom: 20px;
+  }
+  .panel.hidden, .hidden { display: none !important; }
+  h2 { font-size: 18px; margin: 0 0 12px; padding-bottom: 4px; border-bottom: 3px solid #9e8356; color: #2b1d12; }
+  h3 { font-size: 14px; margin: 16px 0 8px; padding: 4px 10px; background: #3a2e24; color: #fff1b8; display: inline-block; border: 1px solid #120e0b; }
+  .note { background: var(--paper-lt); border: 2px solid #9e8356; padding: 10px 14px; font-size: 13px; margin: 8px 0 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .card-mini { background: var(--paper-lt); border: 2px solid #5c3921; padding: 12px 14px; }
+  .card-mini h4 { margin: 0 0 6px; font-size: 15px; color: #3a2214; }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--paper-lt); border: 2px solid #3a2e24; }
+  th { text-align: left; background: var(--paper-dk); border-bottom: 2px solid #3a2e24; padding: 6px 8px; font-size: 13px; white-space: nowrap; }
+  td { border-bottom: 1px solid #bca374; padding: 6px 8px; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  code { background: #e6d3a7; padding: 1px 5px; border: 1px solid #9e8356; font-size: 12px; font-family: Consolas, monospace; color: #2b1d12; }
+  small { color: var(--ink-soft); }
+
+  /* Pixel Art Icons & Portraits */
+  .ico {
+    width: 28px; height: 28px; image-rendering: pixelated; image-rendering: crisp-edges;
+    vertical-align: middle; margin-right: 6px; background: #232733; border: 1px solid #1c1714;
+    padding: 2px; border-radius: 3px; object-fit: contain;
+  }
+  .ico-sm {
+    width: 20px; height: 20px; image-rendering: pixelated; image-rendering: crisp-edges;
+    vertical-align: middle; margin-right: 4px; background: #232733; border: 1px solid #1c1714;
+    padding: 1px; border-radius: 2px; object-fit: contain;
+  }
+  .mob-cell { display: flex; align-items: center; gap: 8px; }
+  .mob-px {
+    width: 36px; height: 36px; image-rendering: pixelated; image-rendering: crisp-edges;
+    background: #232733; border: 2px solid #1c1714; border-radius: 4px; flex-shrink: 0;
+    object-fit: contain; padding: 2px;
+  }
+  .boss-px {
+    width: 56px; height: 56px; image-rendering: pixelated; image-rendering: crisp-edges;
+    background: #1a1d26; border: 2px solid #1c1714; border-radius: 4px; flex-shrink: 0;
+    object-fit: contain; padding: 3px;
+  }
+  .map-img {
+    width: 100%; height: auto; display: block; border: 3px solid #1c1714;
+    image-rendering: pixelated; image-rendering: crisp-edges; background: #141821;
+  }
+  .swatch { display: inline-block; width: 12px; height: 12px; border: 1px solid #1c1714; vertical-align: middle; margin-right: 6px; }
+
+  /* Badges & Pills */
+  .badge { display: inline-block; font-size: 11px; padding: 1px 6px; border: 1px solid #3a2e24; background: #e6d3a7; margin-right: 4px; font-weight: bold; }
+  .badge.dark { background: #232733; color: #fff1b8; border-color: #120e0b; }
+  .badge.quest { background: #8cc253; color: #1c1714; }
+  .badge.gold { background: #ffe999; color: #5c3921; }
+  .badge.purple { background: #7b3fa0; color: #fff1b8; }
+  .badge.red { background: #b5483a; color: #fff1b8; }
+
+  /* Skill Cards */
+  .stat-box { background: #ecdbb3; border: 2px solid #3a2e24; padding: 14px 16px; margin-bottom: 16px; }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 8px 0 12px; }
+  .pcard { background: var(--paper-lt); border: 2px solid #5c3921; padding: 8px 10px; font-size: 13px; display: flex; align-items: flex-start; gap: 8px; }
+  .ptag { display: inline-block; font-size: 11px; padding: 1px 6px; background: #3a2e24; color: #fff1b8; font-weight: bold; margin-right: 6px; }
+
+  /* Raid Cards */
+  .raid-card { background: #ecdbb3; border: 3px solid #2b2118; padding: 16px 18px; margin-bottom: 20px; box-shadow: 4px 4px 0 rgba(28,23,20,0.35); }
+  .raid-top { display: grid; grid-template-columns: minmax(260px, 1.15fr) 1.35fr; gap: 16px; align-items: start; margin-bottom: 12px; }
+  @media (max-width: 780px) { .raid-top { grid-template-columns: 1fr; } }
+  .boss-strip { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+  .boss-chip {
+    display: flex; align-items: center; gap: 8px; background: var(--paper-lt);
+    border: 2px solid #5c3921; padding: 6px 10px; flex: 1; min-width: 220px; font-size: 12.5px;
+  }
+  .mech-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+  .mech-list li { margin-bottom: 4px; }
+
+  .search-hit-banner {
+    background: #232733; color: #ffe58f; padding: 8px 14px; border: 2px solid #120e0b;
+    margin-bottom: 14px; font-size: 13px; font-weight: bold;
+  }
+  footer { text-align: center; color: #a8997d; font-size: 12px; padding: 14px; }
+</style>
+</head>
+<body>
+
+<header class="hero-header">
+  <div class="hero-inner">
+    <div class="brand">
+      <h1>⚔️ EMBERVALE — 冒險者完全攻略百科</h1>
+      <p>直播互動掛機 RPG 官方圖鑑｜自動同步最新技能、武器防具、怪物掉落、四大副本 Boss 機制與完整像素圖</p>
+    </div>
+    <div class="search-wrap">
+      <input id="globalSearch" type="text" placeholder="🔍 搜尋技能、武器、防具、怪物、副本或指令…">
+      <button class="clear-btn" id="clearSearch" title="清除搜尋">清除</button>
+      <a href="panel.html" style="padding:8px 11px;border:2px solid #120e0b;background:#b45309;color:#fff1b8;font-weight:bold;text-decoration:none;white-space:nowrap;font-size:13px;">🔍 即時角色查詢</a>
+      <a href="en.html" style="padding:8px 11px;border:2px solid #120e0b;background:#2b5c8f;color:#fff1b8;font-weight:bold;text-decoration:none;white-space:nowrap;font-size:13px;">English</a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-inner" id="mainNav">
+    <button class="nav-tab active" data-page="start">🏠 新手教學與指令</button>
+    <button class="nav-tab" data-page="world">🗺️ 世界地圖與地區掉落</button>
+    <button class="nav-tab" data-page="skills">⚡ 技能與被動天賦</button>
+    <button class="nav-tab" data-page="gear">🗡️ 武器・防具・飾品</button>
+    <button class="nav-tab" data-page="items">📦 素材・藥水・分解</button>
+    <button class="nav-tab" data-page="raids">🏆 四大副本與 Boss 攻略</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="searchBanner" class="search-hit-banner hidden"></div>
+
+  <!-- ==================== PAGE 1: START & COMMANDS ==================== -->
+  <section class="panel" data-page-sec="start">
+    <h2>🏠 新手入門指南與核心機制</h2>
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div class="card-mini">
+        <h4>🌱 新手保護期（Lv.1 – Lv.14）</h4>
+        <small>15 級前會專注討伐新手怪（唔會主動惹礦山怪），而且可提前試用各屬性 <strong>40 點以下主動技能</strong>（不含 30 點自動被動）。</small>
+      </div>
+      <div class="card-mini">
+        <h4>📈 升級與超等規則（上限 Lv.60）</h4>
+        <small>每升 1 級獲 <strong>+3 屬性點</strong>（單屬性全點上限 182）。高出所在地區上限 <strong>>10 級</strong> 時每怪只得 <strong>1 EXP</strong>，但<strong>裝備／素材掉率 100% 不變</strong>。</small>
+      </div>
+      <div class="card-mini">
+        <h4>🧪 自動飲藥與換裝</h4>
+        <small>血量低於 <strong>50%</strong> 自動飲藥（共用 10s CD，預設先飲初級回復藥，可用 <code>!pot</code> 切換）。裝備<strong>無穿戴等級限制</strong>，隨時可著！</small>
+      </div>
+    </div>
+
+    <h3>🌱 基本新手指令（剛加入必學 4 招）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">指令</th><th>功能說明</th></tr></thead>
+        <tbody>
+          <tr><td><code>!join [sword|bow|staff|two-hand]</code></td><td>加入遊戲並選擇初始武器（輸入任何指令都會自動加入）</td></tr>
+          <tr><td><code>!sword</code> <code>!bow</code> <code>!staff</code> <code>!two-hand</code> / <code>!equip 武器 [副手]</code></td><td>切換武器：支援單手、雙手握（<code>!equip 2h 武器</code>）、雙持同武器（<code>!equip 2 武器</code>）與<strong>左右手混搭兩把不同武器／盾</strong>（弓／雙手劍／雙刀除外）</td></tr>
+          <tr><td><code>!str 3</code> <code>!dex 3</code> <code>!mag 3</code> <code>!fth 3</code> / <code>!auto</code> / <code>!reset</code></td><td>分配屬性點數 / 開關自動配點 / 洗點重配（洗點加點唔會亂改你的技能欄）</td></tr>
+          <tr><td><code>!fight [特定敵人名稱]</code></td><td>打怪指令：<strong>支援全地圖指定特定敵人</strong>（例：<code>!fight 哥布林弓手</code>、<code>!fight 鐵魔像</code>、<code>!fight 樹精長老</code>、<code>!fight 鮮血主教</code>、<code>!fight slime</code>，會自動帶你去對應地區並優先擊殺該目標）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>⚙️ 進階指令（技能・地區・傳送・合成・組隊與副本）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:36%">指令</th><th>功能說明</th></tr></thead>
+        <tbody>
+          <tr><td><code>!change_skill{1-6}_{stat}_{點數}</code></td><td>把已解鎖主動技放入第 1–6 格技能欄（例：<code>!change_skill1_str_40</code>、<code>!change_skill2_mag_50</code>）</td></tr>
+          <tr><td><code>!chop</code> <code>!mine</code> <code>!fish</code> <code>!camp</code></td><td>掛機採集：斬樹（木頭）／挖礦（礦石）／釣魚（魚）／篝火回血（5%/s）</td></tr>
+          <tr><td><code>!forest</code> / <code>!mountain</code> / <code>!swamp</code> / <code>!grove</code> / <code>!blood</code></td><td>前往各大野外地區討伐（可加 <code>top|mid|bot</code> 選路及指定怪名）；<code>!blood</code> 經北面黑色傳送門入 Lv.56–62 鮮血教團開放區（不設等級限制）</td></tr>
+          <tr><td><code>!tp &lt;地點&gt; [top|mid|bot]</code> / <code>!傳送</code></td><td>花費 Gold 按距離快速傳送（<code>距離 × 0.25G</code>，最低 10G；支援 <code>camp/forest/swamp/mine/grove/blood</code>；<code>!tp blood</code> 按到教團傳送門距離計費）</td></tr>
+          <tr><td><code>!gear</code> / <code>!inv</code> / <code>!me</code> / <code>!stats</code> (<code>!stat</code>)</td><td>查看目前 6 格裝備（副本內直接替換下方隊伍 UI）／副視窗一次睇晒全背包（5 分鐘 CD，每頁 50 件自動翻頁）／聚焦自己角色；<strong>45 分鐘冇發言會自動存檔休眠，隨時再打任何指令即刻歸隊！</strong></td></tr>
+          <tr><td><code>!craft &lt;名稱&gt; [數量|all]</code> / <code>!craftlist</code></td><td>合成藥水、素材與裝備（藥水／木系／石系 0 Gold）；<code>!craftlist</code> 會開啟 Sub 視窗<strong>前 5 秒顯示可合成、後 5 秒顯示目前不可合成＋欠料</strong></td></tr>
+          <tr><td><code>!pot basic|greater|superior</code> / <code>!藥水 1|2|3</code></td><td>切換想<strong>優先飲用</strong>嘅藥水（預設初級 10%，飲晒自動改飲下一級）；<code>!throw pot at team</code> 可改幫隊友擲藥</td></tr>
+          <tr><td><code>!dismantle fish [數量|all]</code></td><td>每 <strong>5 條魚</strong> 分解成 <strong>1 個魚骨</strong>（製作魚骨系武器素材）</td></tr>
+          <tr><td><code>!trader</code> / <code>!buy</code> / <code>!sell</code> / <code>!quest</code></td><td>行去流浪商人買賣道具或接／交任務；完成任務物品收集後會自動行去交任務</td></tr>
+          <tr><td><code>!auto_upgrade_set</code> / <code>!autosell_lowertier_set</code></td><td>自動穿最高階防具套裝 / 自動賣出低階舊防具（唔會誤換或誤賣武器）</td></tr>
+          <tr><td><code>!team</code> / <code>!join group @隊長</code> / <code>!set teamheal 70%</code></td><td>建立或加入 2–6 人隊伍、設定補師自動補隊友血量門檻</td></tr>
+          <tr><td><code>!raid swamp|forest|mine|grove</code> / <code>!solo swamp|forest|mine|grove</code></td><td>發起團隊副本（2–6 人，10 分鐘 CD）或單人挑戰副本（各副本獨立 30 分鐘 CD）</td></tr>
+          <tr><td><code>!heal pillar 1-5</code> / <code>!destory_root</code></td><td>副本專屬機制指令：哥布林王戰破壞回血柱 / 腐化森林副本由隊長解鎖 3 條紫色腐化樹根</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>📊 玩家 EXP・HP・減傷核心公式</h3>
+    <div class="grid-2">
+      <div class="card-mini">
+        <h4>經驗值與等級成長（Lv.1 → Lv.60）</h4>
+        <ul class="mech-list">
+          <li><strong>升級所需 EXP</strong>：<code>40 + 15 × lvl^2.2</code></li>
+          <li>Lv.1→2：<strong>55</strong>｜Lv.10：<strong>2,417</strong>｜Lv.20：<strong>10,967</strong>｜Lv.30：<strong>26,716</strong>｜Lv.40：<strong>50,257</strong>｜Lv.50：<strong>82,044</strong>｜Lv.59→60：<strong>118,448</strong></li>
+          <li><strong>回血速率</strong>：營地 5%/s｜脫戰 1.2%/s｜戰鬥 <code>0.4% + 0.04%×FTH</code>/s（FTH 60 被動額外 +1.5%/s）</li>
+        </ul>
+      </div>
+      <div class="card-mini">
+        <h4>最大 HP 與防禦減傷</h4>
+        <ul class="mech-list">
+          <li><strong>MaxHP</strong>：<code>(30 + 3×STR + 2×FTH + 4×lvl + 裝備HP) × (STR≥30 ? 1.15 : 1)</code></li>
+          <li><strong>防具 DEF 減傷</strong>：<code>min(65%, DEF / (DEF + 60))</code></li>
+          <li><strong>屬性極限加成（Lv.60 全點 182）</strong>：STR 最多 30% 減傷｜DEX 最多 30% 閃避（+10% 被動）｜MAG 最多 +30% 技傷 &amp; -20% CD（+10% 被動）｜FTH 182 群體 Buff 永久常駐</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: WORLD MAP & REGIONAL DROPS ==================== -->
+  <section class="panel hidden" data-page-sec="world">
+    <h2>🗺️ Embervale 大世界地圖（V2 16-Bit SNES 風格）</h2>
+    <img class="map-img" src="assets/maps/world/expanded_world_live.png" alt="Embervale World Map" style="margin-bottom:14px;">
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="card-mini"><h4>🌿 第 1 區：新手村／沼澤地帶（Lv.1 – Lv.10）</h4><small>營地篝火、流浪商人、伐木／挖礦／釣魚點、新手怪與沼澤石魔像。副本傳送門：沼澤遺跡 (Lv.15)。</small></div>
+      <div class="card-mini"><h4>⛰️ 第 2 區：礦石山 IRONPEAK MINE（Lv.15 – Lv.35）</h4><small>指令 <code>!mountain [top|mid|bot]</code>。盛產秘銀礦石、蜘蛛甲殼／線、水晶核心與 Lv.35 礦石蠍子野王。副本傳送門：三王洞窟 (Lv.40)。</small></div>
+      <div class="card-mini"><h4>🌲 第 3 區：哥布林森林・迴響溪谷密林（Lv.20 – Lv.32）</h4><small>指令 <code>!forest [top|mid|bot]</code>。分上／中／下三區各有 Lv.32 哥布林隊長精英，掉落全套哥布林職業裝與武器。副本傳送門：哥布林城鎮 (Lv.30)。</small></div>
+      <div class="card-mini"><h4>🌳 第 4 區：北面高草樹精林（Lv.36 – Lv.47）</h4><small>指令 <code>!grove [top|mid|bot]</code>。樹精與花妖掉落高級回復藥素材，上中下三區鎮守 3 隻 Lv.47 樹精長老野王。副本傳送門：腐化森林 (Lv.45)。</small></div>
+    </div>
+
+    <h2>🎯 怪物類別共通掉落（全類別自動繼承）</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:28%">敵人類別</th><th>共通掉落物與機率</th></tr></thead>
+        <tbody id="catLootBody"></tbody>
+      </table>
+    </div>
+
+    <h2>🐾 分地區怪物圖鑑與掉落表（按地區難度由低至高）</h2>
+    <div id="regionLootWrap"></div>
+  </section>
+
+  <!-- ==================== PAGE 3: SKILLS & PASSIVES ==================== -->
+  <section class="panel hidden" data-page-sec="skills">
+    <h2>⚡ 玩家技能與被動天賦</h2>
+    <div class="note">
+      • <strong>主動技能（10 / 20[AoE] / 40 / 50[AoE] / 70 / 80 / 100 點解鎖，每屬性 7 個）</strong>：20 與 50 點必為無友軍傷害 AoE；達標即用 <code>!change_skill{1-6}_{stat}_{點數}</code> 自由裝備。<br>
+      • <strong>自動被動天賦（30 / 60 / 90 點解鎖）</strong>：達標即<strong>永久自動生效</strong>，唔佔技能格！<br>• <strong>雙屬性 60 點額外被動（共 6 種雙修組合）</strong>：任意兩項能力同時達到 <strong>60 點</strong>，自動額外解鎖專屬雙修被動！
+    </div>
+    <div class="sub-tabs" id="skillSubTabs">
+      <button class="sub-tab active" data-st="all">全部 4 屬性</button>
+      <button class="sub-tab" data-st="str">💪 STR 力量</button>
+      <button class="sub-tab" data-st="dex">🏹 DEX 敏捷</button>
+      <button class="sub-tab" data-st="mag">🔮 MAG 魔法</button>
+      <button class="sub-tab" data-st="fth">✨ FTH 信仰</button>
+    </div>
+    <div id="skillsContainer"></div>
+  </section>
+
+  <!-- ==================== PAGE 4: WEAPONS, ARMORS & ACCESSORIES ==================== -->
+  <section class="panel hidden" data-page-sec="gear">
+    <h2>🗡️ 武器・防具・飾品完全圖鑑</h2>
+    <div class="note">
+      • <strong>無穿戴等級限制</strong>：等級標示代表裝備階級與副本同步比例，角色隨時可穿戴。<br>
+      • <strong>雙持與混搭</strong>：除弓／雙手劍／雙刀外，所有單手武器與盾均可雙持（<code>!equip 2 武器</code> 攻擊 ×2.0）或左右手混搭（<code>!equip 武器1 武器2</code> 雙手特效同時生效），亦可雙手握持（<code>!equip 2h 武器</code> 攻擊 ×1.5）。
+    </div>
+    <div class="sub-tabs" id="gearSubTabs">
+      <button class="sub-tab active" data-gview="all">全部顯示</button>
+      <button class="sub-tab" data-gview="weapons">🗡️ 武器（按等級由低至高）</button>
+      <button class="sub-tab" data-gview="armors">🛡️ 防具套裝與飾品</button>
+    </div>
+    <div id="weaponsSection">
+      <h2>⚔️ 武器圖鑑（5 大分類・按等級低→高排序）</h2>
+      <div id="weapCatWrap"></div>
+    </div>
+    <div id="armorsSection">
+      <h2>🛡️ 防具套裝與飾品圖鑑（按地區與等級低→高歸類）</h2>
+      <div id="armorCatWrap"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 5: MATERIALS, POTIONS & DISMANTLE ==================== -->
+  <section class="panel hidden" data-page-sec="items">
+    <h2>🧪 藥水與精煉素材合成表（!craft &lt;名稱&gt; [數量|all]）</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>成品</th><th>類型</th><th>所需材料</th><th>效果／用途</th></tr></thead>
+        <tbody id="craftBody"></tbody>
+      </table>
+    </div>
+
+    <h2>♻️ 分解規則表（!dismantle &lt;物品&gt; [數量|all]）</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>可分解物品</th><th>類型</th><th>產出素材</th></tr></thead>
+        <tbody id="disBody"></tbody>
+      </table>
+    </div>
+
+    <h2>📦 全遊戲素材與物品登錄清單（MATERIALS）</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>名稱（含 PNG）</th><th>ID</th><th>分類</th><th>備註</th></tr></thead>
+        <tbody id="matBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 6: RAIDS & BOSSES ==================== -->
+  <section class="panel hidden" data-page-sec="raids">
+    <h2>🏆 四大副本與 Boss 機制・通關寶箱圖鑑</h2>
+    <div class="note">
+      • <strong>團隊副本（<code>!raid</code>）</strong>：2–6 人組隊進入，通關後每人獨立掉落個人寶箱並於 10 秒後自動離場；全隊冷卻 <strong>10 分鐘</strong>。<br>
+      • <strong>單人副本（<code>!solo</code>）</strong>：單人挑戰，<strong>各副本獨立 30 分鐘冷卻</strong>。<br>
+      • <strong>副本敵人掉落 Raid 素材</strong>：唔止通關寶箱，<strong>所有副本內擊殺嘅敵人都會掉落該本對應嘅 Raid 素材</strong>！<br>• <strong>等級回調規則</strong>：入副本僅按比例回調基礎攻防與 HP，<strong>所有裝備特效、套裝效果、種族增傷與已解鎖技能 100% 保留</strong>；所有友方單位（含召喚物）同步傳送。
+    </div>
+    <div class="sub-tabs" id="raidSubTabs">
+      <button class="sub-tab active" data-raid="all">全部 4 個副本</button>
+    </div>
+    <div id="raidContainer"></div>
+  </section>
+</main>
+
+<footer>Embervale — 16-Bit Pixel Idle RPG Stream Overlay｜本攻略站直接讀取遊戲即時數據模組，所有數值與 PNG 均與遊戲同步。</footer>
+
+<!-- Minimal stubs so all live game JS data modules load cleanly standalone -->
+<script>
+  const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
+  const WEAPONS = {};
+</script>
+<script src="js/util.js"></script>
+<script src="js/skills.js"></script>
+<script src="assets/enemies/enemies_assets.js"></script>
+<script src="js/materials.js"></script>
+<script src="js/loot.js"></script>
+<script src="js/recipes.js"></script>
+<script src="js/crafting.js"></script>
+<script src="js/dismantle.js"></script>
+<script src="js/chest.js"></script>
+
+<script>
+(() => {
+  const imgTag = (src, sm = false) => src ? `<img class="${sm ? 'ico-sm' : 'ico'}" src="${encodeURI(src)}" alt="">` : '';
+  const matLabel = (id, sm = true) => {
+    const m = MATERIALS.get(id);
+    if (m) return `${m.icon ? imgTag(m.icon, sm) : `<span class="swatch" style="background:${m.col}"></span>`}<strong>${m.zh}</strong> <small>(${m.en})</small>`;
+    if (id === 'fish') return '<strong>魚</strong> <small>(FISH)</small>';
+    if (id === 'wood') return '<strong>木頭</strong> <small>(WOOD)</small>';
+    if (id === 'ore') return '<strong>礦石</strong> <small>(ORE)</small>';
+    if (id === 'gold') return '<strong style="color:#a86b08">💰 金幣</strong>';
+    return `<code>${id}</code>`;
+  };
+  const fmtDrop = d => {
+    const qty = d.qty[0] === d.qty[1] ? `×${d.qty[0]}` : `×${d.qty[0]}–${d.qty[1]}`;
+    const pct = (Math.round(d.chance * 1000) / 10) + '%';
+    const q = d.questId ? ' <span class="badge quest">任務限定</span>' : '';
+    return `${matLabel(d.id, true)} ${qty} (${pct})${q}`;
+  };
+
+  // ==================== 1. WORLD & REGIONAL DROPS ====================
+  const catLootBody = document.getElementById('catLootBody');
+  const CAT_ZH = { skeleton: '所有骷髏類（skeleton）', goblin: '所有哥布林類（goblin）' };
+  for (const [cid, tbl] of Object.entries(LOOT.CATEGORY_TABLES)) {
+    catLootBody.innerHTML += `<tr><td><strong>${CAT_ZH[cid] || cid}</strong></td><td>${tbl.drops.map(fmtDrop).join('<br>') || '—'}</td></tr>`;
+  }
+
+  function makeStarterSprite(id) {
+    const cv = document.createElement('canvas'); cv.width = 16; cv.height = 16;
+    const c = cv.getContext('2d');
+    const r = (x, y, col, w = 1, h = 1) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+    if (id === 'slime') { r(3,6,'#1c1714',10,8); r(4,7,'#5fa85b',8,6); r(5,7,'#9fc28a',5,3); r(6,9,'#1c1714',1,2); r(10,9,'#1c1714',1,2); }
+    else if (id === 'goblin') { r(5,3,'#1c1714',6,5); r(6,4,'#6aa84f',4,3); r(4,4,'#6aa84f',1,2); r(11,4,'#6aa84f',1,2); r(6,5,'#ffe066',1,1); r(9,5,'#ffe066',1,1); r(5,8,'#734427',6,5); r(5,13,'#4d2c19',2,2); r(9,13,'#4d2c19',2,2); }
+    else if (id === 'skeleton') { r(5,2,'#1c1714',6,6); r(6,3,'#ece4d8',4,4); r(6,4,'#1c1714',1,1); r(9,4,'#1c1714',1,1); r(6,8,'#ded0bc',4,4); r(5,9,'#1c1714',6,1); r(6,12,'#ded0bc',1,3); r(9,12,'#ded0bc',1,3); }
+    else if (id === 'golem') { r(2,2,'#1c1714',12,12); r(3,3,'#6e7685',10,10); r(5,5,'#8f99ab',6,6); r(6,5,'#f6c15b',1,1); r(9,5,'#f6c15b',1,1); r(7,8,'#f6c15b',2,2); }
+    return cv.toDataURL();
+  }
+
+  const MOB_REGIONS = [
+    {
+      title: '🌿 第 1 區：新手村／沼澤地帶（Lv.1 – Lv.10）',
+      mobs: [
+        { id: 'slime', zh: '史萊姆 (Lv.1)', src: 'assets/enemies/starter/slime.png' },
+        { id: 'goblin', zh: '新手哥布林 (Lv.3)', src: 'assets/enemies/starter/goblin.png' },
+        { id: 'skeleton', zh: '骷髏 (Lv.6)', src: 'assets/enemies/starter/skeleton.png' },
+        { id: 'golem', zh: '石魔像 Boss (Lv.10)', src: 'assets/enemies/starter/golem.png' },
+      ],
+    },
+    {
+      title: '⛰️ 第 2 區：礦石山・IRONPEAK MINE（Lv.15 – Lv.35）',
+      mobs: [
+        { id: 'cave_bat', zh: '洞穴蝙蝠 (Lv.15)', src: 'assets/enemies/mine/cave_bat.png' },
+        { id: 'ore_slime', zh: '礦石史萊姆 (Lv.17)', src: 'assets/enemies/mine/ore_slime.png' },
+        { id: 'acid_slime', zh: '酸液史萊姆 (Lv.18)', src: 'assets/enemies/mine/acid_slime.png' },
+        { id: 'cave_spider', zh: '洞穴蜘蛛 (Lv.19)', src: 'assets/enemies/mine/cave_spider.png' },
+        { id: 'undead_miner', zh: '亡靈礦工 (Lv.22)', src: 'assets/enemies/mine/undead_miner.png' },
+        { id: 'rock_worm', zh: '噬岩蟲 (Lv.24)', src: 'assets/enemies/mine/rock_worm.png' },
+        { id: 'iron_golem', zh: '鐵魔像 (Lv.27)', src: 'assets/enemies/mine/iron_golem.png' },
+        { id: 'crystal_golem', zh: '水晶魔像 (Lv.28)', src: 'assets/enemies/mine/crystal_golem.png' },
+        { id: 'ore_scorpion', zh: '礦石蠍子 Boss (Lv.35)', src: 'assets/enemies/mine/ore_scorpion.png' },
+      ],
+    },
+    {
+      title: '🌲 第 3 區：哥布林森林・迴響溪谷密林（Lv.20 – Lv.32）',
+      mobs: [
+        { id: 'goblin_peon', zh: '普通哥布林 (Lv.20)', kind: 'ea' },
+        { id: 'goblin_archer', zh: '哥布林弓手 (Lv.22)', kind: 'ea' },
+        { id: 'goblin_wizard_fire', zh: '哥布林巫師(火) (Lv.24)', kind: 'ea' },
+        { id: 'goblin_wizard_water', zh: '哥布林巫師(水) (Lv.24)', kind: 'ea' },
+        { id: 'goblin_wizard_ice', zh: '哥布林巫師(冰) (Lv.24)', kind: 'ea' },
+        { id: 'goblin_wizard_wind', zh: '哥布林巫師(風) (Lv.24)', kind: 'ea' },
+        { id: 'goblin_assassin', zh: '哥布林刺客 (Lv.25)', kind: 'ea' },
+        { id: 'goblin_healer', zh: '哥布林補師 (Lv.25)', kind: 'ea' },
+        { id: 'goblin_shield', zh: '哥布林盾衛 (Lv.26)', kind: 'ea' },
+        { id: 'goblin_captain', zh: '哥布林隊長 精英 (Lv.32)', kind: 'ea' },
+      ],
+    },
+    {
+      title: '🌳 第 4 區：北面高草樹精林・古樹密林（Lv.36 – Lv.47）',
+      mobs: [
+        { id: 'treant', zh: '樹精 (Lv.36–41)', src: 'assets/enemies/treant_forest/treant.png' },
+        { id: 'flower_sprite', zh: '花妖 (Lv.38–44・遠程＋25%中毒)', src: 'assets/enemies/treant_forest/flower_sprite.png' },
+        { id: 'treant_elder', zh: '樹精長老 野王×3 (Lv.47｜5s強化+30%攻&吸5%血｜>50px纏繞250傷+刷新被動)', src: 'assets/enemies/treant_forest/treant_elder.png' },
+      ],
+    },
+  ];
+
+  const regionWrap = document.getElementById('regionLootWrap');
+  const eaCanvases = [];
+  for (const reg of MOB_REGIONS) {
+    let rows = '';
+    for (const mob of reg.mobs) {
+      const merged = LOOT.getTable({ enemyId: mob.id, type: mob.id });
+      const g = merged && merged.gold ? `${merged.gold[0]}–${merged.gold[1]} G` : '—';
+      const dStr = merged && merged.drops.length ? merged.drops.map(fmtDrop).join('<br>') : '<small>（無專屬掉落）</small>';
+      let spriteHtml = '';
+      if (mob.src) spriteHtml = `<img class="mob-px" src="${encodeURI(mob.src)}" alt="">`;
+      else if (mob.kind === 'starter') spriteHtml = `<img class="mob-px" src="${makeStarterSprite(mob.id)}" alt="">`;
+      else { const cid = 'ea_' + mob.id; spriteHtml = `<canvas id="${cid}" class="mob-px" width="32" height="32"></canvas>`; eaCanvases.push({ cid, id: mob.id }); }
+      rows += `<tr><td><div class="mob-cell">${spriteHtml}<div><strong>${mob.zh}</strong><br><code>${mob.id}</code></div></div></td><td style="white-space:nowrap">${g}</td><td>${dStr}</td></tr>`;
+    }
+    regionWrap.innerHTML += `<h3>${reg.title}</h3><div class="tbl-wrap"><table><thead><tr><th style="width:34%">怪物</th><th style="width:12%">金幣</th><th>掉落物與機率（含類別共通繼承）</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  if (typeof ENEMIES_ART !== 'undefined' && ENEMIES_ART.load) {
+    ENEMIES_ART.load('assets/enemies/').then(() => {
+      for (const item of eaCanvases) {
+        const cv = document.getElementById(item.cid);
+        if (!cv) continue;
+        const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
+        ENEMIES_ART.draw(c, item.id, 16, 30, { scale: 1.15 });
+      }
+    });
+  }
+
+  // ==================== 2. SKILLS & PASSIVES ====================
+  const SKILL_META = {
+    str: { title: '💪 STR 力量（近戰／坦／破甲／吸血）', col: '#c04838' },
+    dex: { title: '🏹 DEX 敏捷（遠程／暴擊／流血／閃避反擊）', col: '#3a8c4e' },
+    mag: { title: '🔮 MAG 魔法（元素／大範圍 AoE／減冷卻／護盾）', col: '#3b73b9' },
+    fth: { title: '✨ FTH 信仰（治療／全隊光環／聖光／減傷）', col: '#b07d1a' },
+  };
+  const KIND_ZH = { dmg: '單體傷害', aoe: '範圍 AoE', heal: '單體治療', groupheal: '全隊治療', buff: '攻擊增益', shield: '護盾' };
+  const skillEffectText = sk => {
+    const parts = [`倍率 ${sk.pow}×`];
+    if (sk.channelDur) parts.push(`持續 ${sk.channelDur}s（每秒 1 圈；期間無法使用其他技能）`);
+    if (sk.ranged) parts.push('遠程');
+    if (sk.aoeR) parts.push(`範圍 ${sk.aoeR}px（無友傷）`);
+    if (sk.armorBreakPct) parts.push(`破甲 -${Math.round(sk.armorBreakPct * 100)}% DEF (${sk.armorBreakDur || 2}s)`);
+    if (sk.kb) parts.push(`擊退 ${sk.kb}px`);
+    if (sk.stunDur) parts.push(`${sk.stunChance ? Math.round(sk.stunChance * 100) + '% 機率' : '必定'}暈眩 ${sk.stunDur}s`);
+    if (sk.freezeDur) parts.push(`冰凍 ${sk.freezeDur}s`);
+    if (sk.burnDur) parts.push(`燃燒 ${sk.burnDur}s（每秒 MAG 魔法灼燒）`);
+    if (sk.dashBack) parts.push(`向後閃避 ${sk.dashBack}px`);
+    if (sk.aspdBonus) parts.push(`攻速 +${Math.round(sk.aspdBonus * 100)}% (${sk.aspdDur || 3}s)`);
+    if (sk.cloneDur) parts.push(`自身仇恨 -1 ＋ 召喚分身(${sk.cloneDist || 20}px)吸怪 ${sk.cloneDur}s（STR 嘲諷 ＞ 分身 ＞ 非 STR 隊友）`);
+    if (sk.tauntDur) parts.push(`嘲諷 ${sk.tauntDur}s`);
+    if (sk.mobDmgDown) parts.push(`怪傷 -${Math.round(sk.mobDmgDown * 100)}%${sk.debuffDur ? ' (' + sk.debuffDur + 's)' : ''}`);
+    if (sk.slowPct) parts.push(`減速 -${Math.round(sk.slowPct * 100)}% (${sk.debuffDur || 5}s)`);
+    if (sk.vulnPct) parts.push(`易傷 +${Math.round(sk.vulnPct * 100)}% (${sk.vulnDur || 5}s)`);
+    if (sk.defBuff) parts.push(`DEF +${sk.defBuff}`);
+    if (sk.bleed) parts.push(`必定流血 ${sk.bleed}s`);
+    if (sk.lifesteal) parts.push(`吸血 ${Math.round(sk.lifesteal * 100)}%`);
+    if (sk.bonusShield) parts.push(`護盾 ${sk.bonusShield}×`);
+    if (sk.healPulse) parts.push(`回血 ${sk.healPulse}×`);
+    if (sk.teamHotPct) parts.push(`全隊緩慢回血 ${Math.round(sk.teamHotPct * 100)}%/s (${sk.teamHotDur || 5}s)`);
+    if (sk.selfInvulnDur) parts.push(`自身無敵 ${sk.selfInvulnDur}s`);
+    if (sk.kind === 'buff') parts.push(`${sk.selfOnly ? '自身' : '全隊'} +${Math.round(sk.pow * 100)}% 攻 (${sk.dur || 8}s)`);
+    return parts.join('｜');
+  };
+  const skillsBox = document.getElementById('skillsContainer');
+  for (const st of ['str', 'dex', 'mag', 'fth']) {
+    const m = SKILL_META[st];
+    const passives = PASSIVES.filter(p => p.stat === st);
+    const extras = (typeof EXTRA_SKILLS !== 'undefined') ? Object.values(EXTRA_SKILLS).filter(e => e.stat === st) : [];
+    const actives = Object.entries(SKILLS).filter(([, s]) => s.stat === st).sort((a, b) => a[1].req - b[1].req);
+    const pHtml = passives.map(p => `<div class="pcard">${p.icon ? `<img class="ico" src="${encodeURI(p.icon)}" alt="">` : ''}<div><div><span class="ptag">${st.toUpperCase()} ${p.req}</span><strong>${p.zh}</strong> <small>(${p.n})</small></div><div style="margin-top:3px;color:#5c3921;">${p.desc}</div></div></div>`).join('')
+      + extras.map(ex => `<div class="pcard" style="border-color:#b07d1a;background:#fff4d2;">${ex.icon ? `<img class="ico" src="${encodeURI(ex.icon)}" alt="">` : ''}<div><div><span class="ptag" style="background:#b07d1a;">${st.toUpperCase()} ${ex.req} 額外技</span><strong>${ex.zh}</strong> <small>(${ex.n})</small></div><div style="margin-top:3px;color:#5c3921;">${ex.desc}</div></div></div>`).join('');
+    const aHtml = actives.map(([id, sk]) => `<tr><td><span class="badge dark" style="background:${m.col}">${st.toUpperCase()} ${sk.req}</span></td><td>${sk.icon ? `<img class="ico" src="${encodeURI(sk.icon)}" alt="">` : ''}<strong>${sk.zh}</strong> <small>(${sk.n})</small></td><td><code>!change_skill1_${st}_${sk.req}</code></td><td>${KIND_ZH[sk.kind] || sk.kind}</td><td>${sk.cd}s</td><td>${skillEffectText(sk)}</td></tr>`).join('');
+    skillsBox.innerHTML += `<div class="stat-box" data-st-sec="${st}"><h2 style="color:${m.col};border-color:${m.col};">${m.title}</h2><h3>🌟 自動生效被動天賦（30 / 60 / 90 點）</h3><div class="pgrid">${pHtml}</div><h3>⚔️ 主動技能表（10 / 20 / 40 / 50 / 70 / 80 / 100 點）</h3><div class="tbl-wrap"><table><thead><tr><th>需求</th><th>技能名稱</th><th>裝備指令範例</th><th>類型</th><th>冷卻</th><th>效果</th></tr></thead><tbody>${aHtml}</tbody></table></div></div>`;
+  }
+  if (typeof SKILL_SYS !== 'undefined' && SKILL_SYS.DUAL_PASSIVES && SKILL_SYS.DUAL_PASSIVES.length) {
+    const dpHtml = SKILL_SYS.DUAL_PASSIVES.map(dp => `<div class="pcard" style="border-color:#7b3fa0;background:#f7efff;">${dp.icon ? `<img class="ico" src="${dp.icon}" alt="">` : ''}<div><div><span class="ptag" style="background:#7b3fa0;">${dp.stats.map(s => s.toUpperCase() + ' ' + dp.req).join(' + ')}</span><strong>${dp.zh}</strong> <small>(${dp.n})</small></div><div style="margin-top:3px;color:#4a2b5c;">${dp.desc}</div></div></div>`).join('');
+    skillsBox.innerHTML += `<div class="stat-box" data-st-sec="dual"><h2 style="color:#7b3fa0;border-color:#7b3fa0;">🌟 雙屬性 60 點額外被動（6 種雙修組合・達標自動生效）</h2><div class="pgrid">${dpHtml}</div></div>`;
+  }
+
+  // ==================== 3. WEAPONS, ARMORS & ACCESSORIES ====================
+  const weaponEffectDescs = w => {
+    const out = [];
+    if (w.alwaysDoubleHit) out.push('<strong>★ 特效：</strong>每次普攻當作 2 次命中');
+    if (w.every3rdDouble) out.push(`<strong>★ 特效：</strong>每第 3 擊當作 2 次攻擊（${w.every3rdDouble.cd}s CD）`);
+    if (w.every3rdKnockback) out.push(`<strong>★ 特效：</strong>每第 3 擊擊退 ${w.every3rdKnockback.dist}px（${w.every3rdKnockback.cd}s CD）`);
+    if (w.bleedOnHit) out.push(`<strong>★ 特效：</strong>${Math.round(w.bleedOnHit.chance * 100)}% 流血 ${w.bleedOnHit.dur}s（${w.bleedOnHit.flatDps ? `每秒 -${w.bleedOnHit.flatDps} HP` : `每秒 -${Math.round(w.bleedOnHit.pctMaxHp * 100)}% 最大 HP`}）`);
+    if (w.armorBreakOnHit) out.push(`<strong>★ 特效：</strong>${Math.round(w.armorBreakOnHit.chance * 100)}% 破甲（DEF -15%，${w.armorBreakOnHit.dur}s）`);
+    if (w.perfectParryChance) out.push(`<strong>★ 特效：</strong>${Math.round(w.perfectParryChance * 100)}% 完美格擋＋暈眩 ${w.perfectParryStun || 1}s`);
+    if (w.dexSkillMultBonus > 1) out.push(`<strong>★ 特效：</strong>DEX 主動技能傷害 ×${w.dexSkillMultBonus}`);
+    if (w.magSkillBonus > 0) out.push(`<strong>★ 特效：</strong>MAG 主動技能傷害 +${Math.round(w.magSkillBonus * 100)}%`);
+    if (w.skillHealBonus > 0) out.push(`<strong>★ 特效：</strong>技能治療量 +${Math.round(w.skillHealBonus * 100)}%`);
+    if (w.cdrBonus > 0) out.push(`<strong>★ 特效：</strong>技能 CD -${Math.round(w.cdrBonus * 100)}%`);
+    if (w.summonEffect) out.push(`<strong>★ 特效：</strong>放技 ${Math.round(w.summonEffect.chance * 100)}% 召喚屬性骷髏`);
+    if (w.periodicSummon) out.push(`<strong>★ 特效：</strong>戰鬥中每 ${w.periodicSummon.interval}s 召喚普通骷髏（上限 ${w.periodicSummon.maxAlive || 3}）`);
+    if (w.corruptMagConvert > 0) out.push(`<strong>★ 腐化：</strong>攻擊自動轉化 ${Math.round(w.corruptMagConvert * 100)}% 傷害為魔法傷害`);
+    if (w.corruptRangeRoot) out.push(`<strong>★ 腐化 (Range)：</strong>每 ${w.corruptRangeRoot.cd || 10}s 定身 (Root) 敵人 ${w.corruptRangeRoot.dur || 2}s ＋ 主動技附帶 ${Math.round((w.skillSlowPct || 0.05) * 100)}% 緩速`);
+    if (w.berserkEffect) out.push('<strong>★ 狂暴：</strong>每次攻擊 +1 層（3 秒未攻擊歸 0）；連續 15 次 +5% 攻 (5s)、25 次 +15% 攻 (5s)');
+    return out;
+  };
+  const WEAP_CATS = [
+    { key: 'sword', title: '⚔️ 劍類（單手劍／雙刀／飛刀／戰斧）' },
+    { key: 'twohand', title: '🗡️ 雙手劍類' },
+    { key: 'bow', title: '🏹 弓類（DEX 遠程）' },
+    { key: 'staff', title: '🪄 杖類（MAG / FTH 法杖）' },
+    { key: 'other', title: '🛡️ 其他類（盾牌／棒類／骨手／工具）' },
+  ];
+  const classifyWeapon = (id, w) => w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? 'staff' : (w.isShield || ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id)) ? 'other' : 'sword';
+  const weapBuckets = { sword: [], twohand: [], bow: [], staff: [], other: [] };
+  for (const [id, w] of Object.entries(CRAFTING.WEAPON_ITEMS)) { if (w.hidden) continue; weapBuckets[classifyWeapon(id, w)].push([id, w]); }
+  const weapCatWrap = document.getElementById('weapCatWrap');
+  for (const cat of WEAP_CATS) {
+    const list = weapBuckets[cat.key].slice().sort((a, b) => ((a[1].free ? 0 : (a[1].reqLvl || 1)) - (b[1].free ? 0 : (b[1].reqLvl || 1))) || ((a[1].base || 0) - (b[1].base || 0)));
+    if (!list.length) continue;
+    let rows = '';
+    for (const [id, w] of list) {
+      const notes = [];
+      if (w.isShield) notes.push(`減傷 ${Math.round(w.def * 100)}%`);
+      if (w.twoHandDef) notes.push(`雙手 +${Math.round(w.twoHandDef * 100)}% 減傷`);
+      notes.push(w.dualOk ? '可雙持／混搭' : '不可雙持');
+      if (w.twoHandOk) notes.push('可雙手 (×1.5)');
+      const fx = weaponEffectDescs(w);
+      const rec = CRAFTING.RECIPES[id];
+      const craftLine = rec ? `<br><strong>⚒️ 合成：</strong>` + Object.entries(rec.cost || {}).map(([k, v]) => k === 'gold' ? `<span style="color:#a86b08;font-weight:bold">💰 ${v}G</span>` : `${matLabel(k)} ×${v}`).join(' + ') : '';
+      const lvlTag = w.free ? ' <span class="badge">Lv.1 初始</span>' : (w.reqLvl ? ` <span class="badge">Lv.${w.reqLvl}</span>` : '');
+      rows += `<tr><td>${imgTag(w.icon, false)}<strong>${w.nameZh}</strong>${lvlTag}<br><code>${id}</code></td><td>${w.base}</td><td>${w.stat.toUpperCase()} ${w.mult}×</td><td>${w.spd}s</td><td>${w.range}px</td><td>${notes.join(' / ')}${fx.length ? '<br>' + fx.join('<br>') : ''}${craftLine}</td></tr>`;
+    }
+    weapCatWrap.innerHTML += `<h3>${cat.title}</h3><div class="tbl-wrap"><table><thead><tr><th>武器</th><th>基礎攻</th><th>倍率</th><th>攻速</th><th>距離</th><th>持握規則・特效・合成配方</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  const SET_DESC_ZH = {
+    bone: '★ 骨頭 2 件套：受擊反彈 10% 傷害',
+    iron: '★ 鐵防具 2 件套：額外 DEF +25',
+    enemy_leather: '★ 強化皮革 2 件套：額外 +5% 減傷 ＋ 所有技能傷害 +20%',
+    carapace: '★ 甲殼 2 件套：近戰攻擊者 15% 定身 1 秒；遠程攻擊 30% 完全格擋（對 > 玩家+10Lv 怪無視格擋）',
+    diamond: '★ 鑽石裝 2 件套：額外 DEF +60 ＋ 8% 減傷',
+    crystal: '★ 水晶 3 件套：吸收 50% 最大 HP 傷害後隨機 2 選 1（300% 主能力大爆炸傷敵與召喚物／暈眩全場含隊友 10 秒；副本限 1 次、主世界 3 分鐘 CD）',
+    goblin: '★ 哥布林 2 件套：主屬性 ×1.15 倍 ＋ 受擊自動向後閃退 5px',
+    goblin_captain: '★ 哥布林隊長 3 件套：DEF +100 ＋ 全隊 +5% 攻防光環（至解散）',
+    corrupted_treant: '★ 腐化古樹 2 件套：施放技能召喚 1 隻小樹人（每名玩家上限 1 隻、死後才重召、不攻擊敵人，提供 15px 不疊加 +3% 攻防光環）',
+  };
+  const SLOT_ZH = { head: '頭盔', body: '上身', legs: '下身', accessory: '飾品' };
+  const SLOT_ORD = { head: 1, body: 2, legs: 3, accessory: 4 };
+  const allArmors = [];
+  for (const [id, a] of Object.entries(CRAFTING.ARMOR_ITEMS)) allArmors.push({ id, ...a, source: a.set === 'leather' ? '新手商人購買' : '怪物／副本掉落' });
+  for (const [id, r] of Object.entries(CRAFTING.RECIPES)) {
+    if (r.kind === 'armor') {
+      const cStr = Object.entries(r.cost || {}).map(([k, v]) => k === 'gold' ? `💰 ${v}G` : `${(MATERIALS.get(k)?.zh || k.toUpperCase())}×${v}`).join(' + ');
+      allArmors.push({ id, ...r, source: '合成：' + cStr });
+    }
+  }
+  const ARMOR_GROUPS = [
+    { title: '🧥 新手村：普通皮革套裝（Lv.1）', setKey: null, filter: a => a.set === 'leather' },
+    { title: '🦴 新手村／沼澤：骨頭套裝（Lv.10 – Lv.20）', setKey: 'bone', filter: a => a.set === 'bone' },
+    { title: '🛡️ 礦石山／進階：鐵防具套裝（Lv.15）', setKey: 'iron', filter: a => a.set === 'iron' },
+    { title: '👑 各區 Boss 專屬頭盔與單件防具（Lv.17 – Lv.36）', setKey: null, sortByLvl: true, filter: a => !['leather','bone','iron','enemy_leather','goblin_captain','carapace','diamond','crystal','corrupted_treant'].includes(a.set) && a.setGroup !== 'goblin' },
+    { title: '🥾 哥布林副本：強化皮革套裝（Lv.25）', setKey: 'enemy_leather', filter: a => a.set === 'enemy_leather' },
+    { title: '🌲 哥布林森林：哥布林系列散件（Lv.32 – Lv.36・共享 2 件套）', setKey: 'goblin', sortByLvl: true, filter: a => a.setGroup === 'goblin' && a.set !== 'goblin_captain' },
+    { title: '🕷️ 礦石山：甲殼套裝（Lv.33）', setKey: 'carapace', filter: a => a.set === 'carapace' },
+    { title: '💎 礦石山：鑽石裝套裝（Lv.35）', setKey: 'diamond', filter: a => a.set === 'diamond' },
+    { title: '🔮 礦石山終極：水晶套裝（Lv.40）', setKey: 'crystal', filter: a => a.set === 'crystal' },
+    { title: '👑 哥布林森林精英：哥布林隊長套裝（Lv.42）', setKey: 'goblin_captain', extraSet: 'goblin', filter: a => a.set === 'goblin_captain' },
+    { title: '🌳 腐化森林副本：腐化古樹套裝（Lv.46）', setKey: 'corrupted_treant', filter: a => a.set === 'corrupted_treant' },
+  ];
+  const armorCatWrap = document.getElementById('armorCatWrap');
+  for (const grp of ARMOR_GROUPS) {
+    const pieces = allArmors.filter(grp.filter).sort((a, b) => grp.sortByLvl ? ((a.reqLvl || 0) - (b.reqLvl || 0)) || ((SLOT_ORD[a.slot] || 9) - (SLOT_ORD[b.slot] || 9)) : ((SLOT_ORD[a.slot] || 9) - (SLOT_ORD[b.slot] || 9)));
+    if (!pieces.length) continue;
+    let banner = grp.setKey && SET_DESC_ZH[grp.setKey] ? `<div class="note" style="margin:4px 0 6px;padding:6px 10px;"><strong>${SET_DESC_ZH[grp.setKey]}</strong>${grp.extraSet && SET_DESC_ZH[grp.extraSet] ? '<br><strong>' + SET_DESC_ZH[grp.extraSet] + '</strong>' : ''}</div>` : '';
+    let rows = '';
+    for (const a of pieces) {
+      const b = a.bonus || {};
+      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% 技能傷害` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% 技能 CD` : '', a.raceBonus ? `對 ${a.raceBonus.race.toUpperCase()} 類 +${Math.round(a.raceBonus.pct * 100)}% 傷` : ''].filter(Boolean).join(' / ');
+      rows += `<tr><td>${imgTag(a.icon, false)}<strong>${a.nameZh}</strong><br><code>${a.id}</code></td><td><span class="badge">${SLOT_ZH[a.slot] || a.slot}</span></td><td>${st}</td><td><small>${a.source}</small></td></tr>`;
+    }
+    armorCatWrap.innerHTML += `<h3>${grp.title}</h3>${banner}<div class="tbl-wrap"><table><thead><tr><th style="width:28%">防具</th><th style="width:10%">部位</th><th style="width:32%">屬性／特效</th><th>取得方式</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  if (CRAFTING.ACCESSORY_ITEMS) {
+    let accRows = '';
+    for (const [id, ac] of Object.entries(CRAFTING.ACCESSORY_ITEMS)) {
+      const fx = [];
+      if (ac.dr) fx.push(`減傷 +${Math.round(ac.dr * 100)}%`);
+      if (ac.healMult > 1) fx.push(`全治療效果 ×${ac.healMult}`);
+      if (ac.thornReflect) fx.push(`受擊反彈 ${Math.round(ac.thornReflect * 100)}% 傷害`);
+      if (ac.poisonOnHit) fx.push(`普攻 ${Math.round(ac.poisonOnHit * 100)}% 附帶毒／流血`);
+      if (ac.cdrBonus) fx.push(`技能 CD -${Math.round(ac.cdrBonus * 100)}%`);
+      if (ac.firstStrikeMult > 1) fx.push(`首次攻擊傷害提升至 ${Math.round(ac.firstStrikeMult * 100)}%`);
+      if (ac.regenPct) fx.push(`每秒回復 ${Math.round(ac.regenPct * 100)}% 最大 HP`);
+      if (ac.lowHpShieldPct) fx.push(`血量低於 50% 時獲得 ${Math.round(ac.lowHpShieldPct * 100)}% 最大 HP 護盾 (${ac.lowHpShieldCd || 60}s CD)`);
+      accRows += `<tr><td>${imgTag(ac.icon, false)}<strong>${ac.nameZh}</strong><br><code>${id}</code></td><td><span class="badge purple">飾品 (無Lv)</span></td><td>${fx.join('｜')}</td><td><small>${ac.dropLocation || 'Boss／稀有掉落'}</small></td></tr>`;
+    }
+    armorCatWrap.innerHTML += `<h3>📿 飾品圖鑑（無等級・無品質分類）</h3><div class="tbl-wrap"><table><thead><tr><th style="width:26%">飾品</th><th style="width:12%">部位</th><th style="width:34%">專屬效果</th><th>掉落位置 (Drop Location)</th></tr></thead><tbody>${accRows}</tbody></table></div>`;
+  }
+
+  // ==================== 4. MATERIALS, POTIONS & DISMANTLE ====================
+  const craftBody = document.getElementById('craftBody');
+  for (const [id, r] of Object.entries(CRAFTING.RECIPES)) {
+    if (r.kind !== 'potion' && r.kind !== 'item') continue;
+    const costStr = Object.entries(r.cost || {}).map(([k, v]) => `${matLabel(k)} ×${v}`).join(' + ');
+    const eff = r.kind === 'potion'
+      ? `${r.instantHealPct ? `立即回 ${Math.round(r.instantHealPct * 100)}% ＋ ` : ''}${r.durationSec}秒回 ${Math.round(r.healPct * 100)}% 血（共用 10s CD・0 Gold）`
+      : '精煉合成素材（用於高階武器／防具）';
+    craftBody.innerHTML += `<tr><td>${imgTag(r.icon, false)}<strong>${r.nameZh}</strong> <small><code>${r.nameEn}</code></small></td><td><span class="badge">${r.kind === 'potion' ? '藥水' : '精煉素材'}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
+  }
+  if (CRAFTING.POTION_ITEMS) {
+    for (const [id, p] of Object.entries(CRAFTING.POTION_ITEMS)) {
+      if (CRAFTING.RECIPES[id]) continue;
+      const eff = `${p.instantHealPct ? `立即回 ${Math.round(p.instantHealPct * 100)}% ＋ ` : ''}${p.durationSec}秒回 ${Math.round(p.healPct * 100)}% 血（共用 10s CD）`;
+      craftBody.innerHTML += `<tr><td>${imgTag(p.icon, false)}<strong>${p.nameZh}</strong> <small><code>${p.nameEn}</code></small></td><td><span class="badge red">特級藥水</span></td><td><small>（尚未開放合成配方）</small></td><td>${eff}</td></tr>`;
+    }
+  }
+
+  const disBody = document.getElementById('disBody');
+  for (const [id, r] of Object.entries(DISMANTLE.RULES)) {
+    const qtyNote = (r.inputQty && r.inputQty > 1) ? ` <span class="badge gold">每次消耗 ×${r.inputQty}</span>` : '';
+    disBody.innerHTML += `<tr><td><strong>${r.nameZh || id}</strong> <code>${id}</code>${qtyNote}</td><td><span class="badge">${r.kind}</span></td><td>${(r.outputs || []).map(fmtDrop).join('<br>')}</td></tr>`;
+  }
+
+  const matBody = document.getElementById('matBody');
+  for (const [id, m] of Object.entries(MATERIALS.LIST)) {
+    const note = m.questOnly ? '<span class="badge quest">任務限定掉落</span>' : m.category === 'alchemy' ? '<span class="badge">煉金預留素材</span>' : '—';
+    matBody.innerHTML += `<tr><td>${m.icon ? imgTag(m.icon, false) : `<span class="swatch" style="background:${m.col}"></span>`}<strong>${m.zh}</strong> <small>(${m.en})</small></td><td><code>${id}</code></td><td><span class="badge">${m.category}</span></td><td>${note}</td></tr>`;
+  }
+
+  // ==================== 5. RAIDS & BOSSES ====================
+  const RAID_GUIDE = {
+    swamp_ruins_kings: {
+      order: 1, titleZh: '新手村沼澤遺跡', titleEn: 'SWAMP RUINS', cap: 'Lv.15 同步',
+      cmd: '!raid swamp / !solo swamp',
+      map: 'assets/dungeon/swamp_ruins/starter_dungeon_map.png',
+      bosses: [
+        { name: 'Lv.15 史萊姆王 (Slime King)', role: '高魔防・物傷弱點｜分裂召喚小史萊姆', img: 'assets/dungeon/swamp_ruins/slime_king.png' },
+        { name: 'Lv.15 骷髏王 (Skeleton King)', role: '高物防・魔傷弱點｜召喚骷髏兵團', img: 'assets/dungeon/swamp_ruins/skeleton_king.png' },
+      ],
+      mechanics: [
+        '共 5 波怪物，第 5 波同時登場<strong>史萊姆王＋骷髏王雙 Boss</strong>（上方合併顯示左右雙血條）。',
+        '雙王為唯二<strong>不具擊退抗性</strong>嘅副本 Boss；建議物理＋法師混搭應對雙抗性。',
+        '通關後開啟個人寶箱，機率掉落 Lv.17 種族增傷頭盔、骷髏王法杖與史萊姆王項鍊。',
+      ],
+      mobDrops: [
+        { who: '場內史萊姆／骷髏小怪', items: ['slime_gel', 'bone', 'fine_bone'], qty: '×1–2', chance: '45%（隨機 1 種）', note: '另繼承基礎掉落（骨頭 100%、史萊姆凝膠 30% 等）' },
+        { who: '史萊姆王／骷髏王（雙 Boss）', items: ['slime_gel', 'bone', 'fine_bone'], qty: '×2–3', chance: '100% 必掉', note: '擊殺必掉副本地區素材' },
+      ],
+    },
+    goblin_warlord: {
+      order: 2, titleZh: '哥布林城鎮', titleEn: 'GOBLIN TOWN', cap: 'Lv.30 同步',
+      cmd: '!raid forest / !solo forest',
+      map: 'assets/dungeon/goblin_town/goblin_town_custom.png',
+      bosses: [
+        { name: 'Lv.30 哥布林酋長 (Goblin Warlord)', role: '擊退免疫｜AOE 普攻｜吸傷 15% 全體擊退衝擊波｜5 根綠色回血柱', img: 'assets/dungeon/goblin_town/boss_goblin_warlord.png' },
+      ],
+      mechanics: [
+        '<strong>第一階段（安全區 → 4 根柱子）</strong>：離開黃色安全區後不可返回；逐一清掉 4 隊哥布林隊長守衛即可擊破對應柱子。場內每隻哥布林死亡必掉 ≥1 份強化皮革／硬骨／利齒。',
+        '<strong>第二階段（酋長決戰）</strong>：擊破全部 4 柱後全體友方（含召喚物）傳送入綠色王區，5 秒後哥布林酋長登場。酋長<strong>普攻為範圍 AOE（r=38px）</strong>，且每吸收 <strong>15% 最大 HP 傷害</strong>（10s CD）會引爆衝擊波<strong>擊退全體友方單位（含玩家＋召喚物）</strong>！',
+        '<strong>專屬指令 <code>!heal pillar 1-5</code></strong>：酋長召喚 5 根回血柱時，輸入指令指定破壞編號柱子，全部破壞後會觸發酋長 1.5× 弱點易傷窗口！',
+      ],
+      mobDrops: [
+        { who: '場內所有哥布林單位（小兵／弓手／法師／刺客／補師／盾衛／隊長）', items: ['enemy_leather', 'enemy_bone', 'enemy_tooth'], qty: '×1', chance: '100% 必掉（隨機 1 種）', note: '每隻哥布林死亡必掉最少 1 件強化皮革／硬骨／利齒；另附帶哥布林牙齒 60%' },
+        { who: '👑 Boss：哥布林酋長（與通關寶箱分開）', items: ['goblin_captain_greatsword', 'goblin_blade', 'warlord_crest'], qty: '×1', chance: '各 5% 獨立判定', note: '哥布林酋長大劍（武器）、酋長之牙（可合成短劍／匕首／雙手劍）、酋長徽章' },
+      ],
+    },
+    mine_cavern: {
+      order: 3, titleZh: '礦石山三王洞窟', titleEn: 'IRONPEAK CAVERN', cap: 'Lv.40 同步',
+      cmd: '!raid mine / !solo mine',
+      map: 'assets/dungeon/mine_cavern/mine_dungeon_map.png',
+      bosses: [
+        { name: 'Boss 1：Lv.34 噬岩巨蟲 (Dreadbore Worm)', role: '45px AOE 普攻｜擊殺召喚物回 5% 血並永久疊加產卵數', img: 'assets/dungeon/mine_cavern/boss_dreadbore_worm.png' },
+        { name: 'Boss 2：Lv.36 黑曜金蠍 (Obsidian Scorpion)', role: '物減 30% / 魔易傷 ×1.45｜常駐反彈召喚物 2 倍傷害', img: 'assets/dungeon/mine_cavern/boss_obsidian_scorpion.png' },
+        { name: 'Boss 3：Lv.38 紫晶雷核巨像 (Amethyst Conductor)', role: '結晶節點護盾｜1% 稀有掉落淨化石', img: 'assets/dungeon/mine_cavern/boss_amethyst_conductor.png' },
+      ],
+      mechanics: [
+        '<strong>Boss 1 噬岩巨蟲</strong>：普攻為 r=45px AOE（命中 >5 人下次攻擊 +30%）；血量 75%/50%/30% 潛地 3 秒產卵（數量＝已殺召喚物數 +3），破土時每隻存活小蟲造成 180 全場 AOE。',
+        '<strong>Boss 2 黑曜金蠍</strong>：常駐反彈召喚物 2× 傷害；每 12s「熔岩衝刺」先衝最遠隊友再轉衝當前目標（400 傷＋3s 流血）；每 22s 碎岩重擊＋落石地形傷；50% HP 開啟永久 20% 反傷甲殼且衝刺縮短至 10s。',
+        '<strong>Boss 3 紫晶雷核巨像</strong>：會召喚紫晶節點供角色自動優先集火擊破；全數三王通關後開箱，機率掉落噬岩戰斧、黑曜金蠍頭盔、紫晶雷核法杖與 1% 淨化石。',
+      ],
+      mobDrops: [
+        { who: '場內洞窟小怪（噬岩蟲／礦山怪）', items: ['mithril_ore', 'crystal_core', 'scorpion_shell'], qty: '×1–2', chance: '55%（隨機 1 種）', note: '洞窟小怪均會額外掉落礦山副本素材' },
+        { who: '三王 Boss（噬岩巨蟲／黑曜金蠍／紫晶雷核巨像）', items: ['mithril_ore', 'crystal_core', 'scorpion_shell'], qty: '×2–3', chance: '100% 必掉', note: '每隻 Boss 擊殺必掉副本素材' },
+      ],
+    },
+    treant_sanctum: {
+      order: 4, titleZh: '腐化森林', titleEn: 'CORRUPTED FOREST', cap: 'Lv.45 同步',
+      cmd: '!raid grove / !solo grove',
+      map: 'assets/dungeon/corrupted_forest/treant_dungeon_map.png',
+      bosses: [
+        { name: '腐化樹精 & 腐化花妖（三區精英）', role: '上／中／下三座綠色圓陣守衛＋紫色符文樹根柱', img: 'assets/enemies/treant_forest/corrupted_treant.png' },
+        { name: '紫色符文樹根柱 ×3', role: '需隊長輸入 !destory_root 解鎖才可破壞', img: 'assets/dungeon/corrupted_forest/pillars/pillar_02_floating_obelisk.png' },
+        { name: 'Final Boss：Lv.50 枯灰之心樹王 (Withered Heart Treant)', role: '完全免疫 CC（暈／定身／緩速／擊退），吃流血與中毒', img: 'assets/dungeon/corrupted_forest/boss_ash_heart_treant.png' },
+      ],
+      mechanics: [
+        '<strong>第一階段（三座綠色精英圓陣）</strong>：隊伍沿綠色通道分岔討伐上、中、下三組腐化樹精＋腐化花妖。',
+        '<strong>關鍵指令 <code>!destory_root</code>（僅限隊長）</strong>：若隊長未輸入 <code>!destory_root</code> 破壞 3 條紫色樹根柱，Final Boss 每 <strong>10 秒回復 8% 最大生命</strong>！',
+        '<strong>中繼休息 → 最終決戰</strong>：清完三區後全體友方（含召喚物）傳送至黃色遺跡島休息 5 秒，再集體傳送至紫色王區，全員到達 3 秒後 Lv.50 枯灰之心樹王現身。',
+      ],
+      mobDrops: [
+        { who: '場內小怪：腐化樹精', items: ['corrupted_wood', 'corrupted_branch', 'treant_sap'], qty: '×1–2', chance: '木材 50% / 樹枝 35% / 樹液 65%', note: '腐化森林專屬木系與藥水素材' },
+        { who: '場內小怪：腐化花妖', items: ['corrupted_flower_petal', 'corrupted_thorn', 'flower_nectar'], qty: '×1–2', chance: '花朵 50% / 花刺 35% / 花蜜 65%', note: '腐化森林專屬花系與藥水素材' },
+        { who: '👑 Final Boss：枯灰之心樹王（與通關寶箱分開）', items: ['corrupted_heart', 'treant_king_dewdrop'], qty: '×1', chance: '腐化之心 3% / 樹王的水滴 2%', note: '腐化之心（煉金素材）、樹王的水滴（飾品：每秒回 2% 最大 HP ＋ 血量<50% 獲 5% 護盾 60s CD）' },
+      ],
+    },
+  };
+
+  function resolveChestItem(id, fallbackName, fallbackCol) {
+    const m = MATERIALS.get(id), w = CRAFTING.WEAPON_ITEMS[id], a = CRAFTING.ARMOR_ITEMS[id], acc = CRAFTING.ACCESSORY_ITEMS[id], rec = CRAFTING.RECIPES[id];
+    const icon = (w && w.icon) || (a && a.icon) || (acc && acc.icon) || (rec && rec.icon) || (m && m.icon) || '';
+    const zh = (w && w.nameZh) || (a && a.nameZh) || (acc && acc.nameZh) || (rec && rec.nameZh) || (m && m.zh) || fallbackName;
+    const en = (w && w.nameEn) || (a && a.nameEn) || (acc && acc.nameEn) || (rec && rec.nameEn) || (m && m.en) || fallbackName;
+    return { icon, zh, en, col: (m && m.col) || fallbackCol || '#d9c393' };
+  }
+
+  const raidSubTabs = document.getElementById('raidSubTabs');
+  const raidContainer = document.getElementById('raidContainer');
+  const raidEntries = Object.entries(CHEST.LOOT_TABLES).sort((a, b) => ((RAID_GUIDE[a[0]] && RAID_GUIDE[a[0]].order) || 99) - ((RAID_GUIDE[b[0]] && RAID_GUIDE[b[0]].order) || 99));
+
+  for (const [bossId, tbl] of raidEntries) {
+    const g = RAID_GUIDE[bossId] || { titleZh: tbl.name, titleEn: bossId.toUpperCase(), cap: '通關寶箱', cmd: '!raid', map: '', bosses: [], mechanics: [] };
+    raidSubTabs.innerHTML += `<button class="sub-tab" data-raid="${bossId}">${g.titleZh} (${g.cap})</button>`;
+
+    const bossHtml = g.bosses.map(b => `<div class="boss-chip">${b.img ? `<img class="boss-px" src="${encodeURI(b.img)}" alt="">` : ''}<div><strong>${b.name}</strong><br><small>${b.role}</small></div></div>`).join('');
+    const mechHtml = g.mechanics.length ? `<ul class="mech-list">${g.mechanics.map(m => `<li>${m}</li>`).join('')}</ul>` : '';
+
+    const pool = tbl.pool || [];
+    const totalW = pool.reduce((s, it) => s + (it.weight || 0), 0) || 1;
+    const rolls = tbl.rolls || 2;
+    let dropRows = '';
+    for (const it of pool) {
+      const info = resolveChestItem(it.id, it.name, it.col);
+      const p1 = (it.weight || 0) / totalW;
+      const pAny = 1 - Math.pow(1 - p1, rolls);
+      const qty = it.qty[0] === it.qty[1] ? `×${it.qty[0]}` : `×${it.qty[0]}–${it.qty[1]}`;
+      dropRows += `<tr><td>${info.icon ? imgTag(info.icon, false) : `<span class="swatch" style="background:${info.col}"></span>`}<strong>${info.zh}</strong> <small>(${info.en})</small></td><td><span class="badge dark" style="color:${it.col || '#fff1b8'}">${it.rarity || 'COMMON'}</span></td><td>${qty}</td><td><strong>${(pAny * 100).toFixed(1)}%</strong> <small>(單抽 ${(p1 * 100).toFixed(1)}%)</small></td></tr>`;
+    }
+    for (const it of (tbl.extraDrops || tbl.bonus || [])) {
+      const info = resolveChestItem(it.id, it.name, it.col);
+      const qty = it.qty[0] === it.qty[1] ? `×${it.qty[0]}` : `×${it.qty[0]}–${it.qty[1]}`;
+      dropRows += `<tr><td>${info.icon ? imgTag(info.icon, false) : `<span class="swatch" style="background:${info.col}"></span>`}<strong>${info.zh}</strong> <small>(${info.en})</small> <span class="badge purple">獨立額外判定</span></td><td><span class="badge dark" style="color:${it.col || '#fff1b8'}">${it.rarity || 'EPIC'}</span></td><td>${qty}</td><td><strong>${(it.chance * 100).toFixed(1)}%</strong></td></tr>`;
+    }
+    const goldTxt = tbl.gold ? `💰 保底金幣 ${tbl.gold[0]}–${tbl.gold[1]} G（共抽 ${rolls} 次）` : '';
+    let mobDropHtml = '';
+    if (g.mobDrops && g.mobDrops.length) {
+      const mRows = g.mobDrops.map(md => {
+        const iHtml = md.items.map(iid => {
+          const info = resolveChestItem(iid, iid, '#d9c393');
+          return `<span style="display:inline-flex;align-items:center;margin:2px 6px 2px 0;white-space:nowrap;">${info.icon ? imgTag(info.icon, true) : ''}<strong>${info.zh}</strong></span>`;
+        }).join('');
+        return `<tr><td><strong>${md.who}</strong></td><td>${iHtml}</td><td><strong>${md.qty}</strong></td><td><strong>${md.chance}</strong></td><td><small>${md.note || '—'}</small></td></tr>`;
+      }).join('');
+      mobDropHtml = `<h3>⚔️ 副本內怪物擊殺掉落與機率</h3><div class="tbl-wrap"><table><thead><tr><th style="width:24%">副本內敵人</th><th style="width:30%">掉落物品</th><th style="width:8%">數量</th><th style="width:15%">掉落機率</th><th>備註</th></tr></thead><tbody>${mRows}</tbody></table></div>`;
+    }
+
+    raidContainer.innerHTML += `
+      <div class="raid-card" data-raid-sec="${bossId}">
+        <h2 style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center;">
+          <span>🏆 ${g.titleZh} <small>(${g.titleEn})</small></span>
+          <span><span class="badge gold">${g.cap}</span><span class="badge dark">${g.cmd}</span></span>
+        </h2>
+        <div class="raid-top">
+          <div>${g.map ? `<img class="map-img" src="${encodeURI(g.map)}" alt="${g.titleZh}">` : ''}</div>
+          <div>
+            <h3 style="margin-top:0;">⚙️ 副本流程與 Boss 機制</h3>
+            ${mechHtml}
+          </div>
+        </div>
+        ${bossHtml ? `<h3>👹 登場 Boss 與關鍵單位</h3><div class="boss-strip">${bossHtml}</div>` : ''}
+        ${mobDropHtml}
+        <h3>🎁 通關個人寶箱掉落表 <small style="color:#fff1b8;font-weight:normal;margin-left:8px;">${goldTxt}</small></h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>掉落物</th><th>稀有度</th><th>數量</th><th>通關獲得機率</th></tr></thead>
+            <tbody>${dropRows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  // ==================== NAVIGATION & LIVE GLOBAL SEARCH ====================
+  const params = new URLSearchParams(location.search);
+  let activePage = params.get('page') || 'start';
+  if (params.get('capture') === '1') {
+    const nb = document.querySelector('.nav-bar'); if (nb) nb.style.display = 'none';
+    const sw = document.querySelector('.search-wrap'); if (sw) sw.style.display = 'none';
+  }
+  function showPage(page) {
+    activePage = page;
+    document.querySelectorAll('#mainNav .nav-tab').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+    document.querySelectorAll('[data-page-sec]').forEach(sec => sec.classList.toggle('hidden', sec.dataset.pageSec !== page));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.getElementById('mainNav').addEventListener('click', e => {
+    const b = e.target.closest('button.nav-tab');
+    if (!b) return;
+    if (searchInput.value.trim()) { searchInput.value = ''; applySearch(''); }
+    showPage(b.dataset.page);
+  });
+
+  // Sub-tabs: Skills, Gear, Raids
+  document.getElementById('skillSubTabs').addEventListener('click', e => {
+    const b = e.target.closest('button.sub-tab'); if (!b) return;
+    document.querySelectorAll('#skillSubTabs .sub-tab').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    const st = b.dataset.st;
+    document.querySelectorAll('#skillsContainer .stat-box').forEach(el => el.classList.toggle('hidden', st !== 'all' && el.dataset.stSec !== st));
+  });
+  document.getElementById('gearSubTabs').addEventListener('click', e => {
+    const b = e.target.closest('button.sub-tab'); if (!b) return;
+    document.querySelectorAll('#gearSubTabs .sub-tab').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    const v = b.dataset.gview;
+    document.getElementById('weaponsSection').classList.toggle('hidden', v === 'armors');
+    document.getElementById('armorsSection').classList.toggle('hidden', v === 'weapons');
+  });
+  document.getElementById('raidSubTabs').addEventListener('click', e => {
+    const b = e.target.closest('button.sub-tab'); if (!b) return;
+    document.querySelectorAll('#raidSubTabs .sub-tab').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    const r = b.dataset.raid;
+    document.querySelectorAll('#raidContainer .raid-card').forEach(el => el.classList.toggle('hidden', r !== 'all' && el.dataset.raidSec !== r));
+  });
+
+  // Global live search across ALL tables, cards & raids!
+  const searchInput = document.getElementById('globalSearch');
+  const searchBanner = document.getElementById('searchBanner');
+  function applySearch(raw) {
+    const q = raw.trim().toLowerCase();
+    if (!q) {
+      searchBanner.classList.add('hidden');
+      document.querySelectorAll('tbody tr, .pcard, .raid-card, .stat-box').forEach(el => el.classList.remove('hidden'));
+      showPage(activePage);
+      return;
+    }
+    // Show all sections while searching
+    document.querySelectorAll('[data-page-sec]').forEach(sec => sec.classList.remove('hidden'));
+    let hits = 0;
+    document.querySelectorAll('tbody tr').forEach(tr => {
+      const ok = tr.textContent.toLowerCase().includes(q);
+      tr.classList.toggle('hidden', !ok);
+      if (ok) hits++;
+    });
+    document.querySelectorAll('.pcard').forEach(pc => {
+      const ok = pc.textContent.toLowerCase().includes(q);
+      pc.classList.toggle('hidden', !ok);
+      if (ok) hits++;
+    });
+    document.querySelectorAll('.raid-card').forEach(rc => {
+      const ok = rc.textContent.toLowerCase().includes(q);
+      rc.classList.toggle('hidden', !ok);
+      if (ok) hits++;
+    });
+    searchBanner.textContent = `🔍 全域搜尋「${raw.trim()}」：共搵到 ${hits} 筆相關項目（清除搜尋可返回分頁檢視）`;
+    searchBanner.classList.remove('hidden');
+  }
+  searchInput.addEventListener('input', () => applySearch(searchInput.value));
+  document.getElementById('clearSearch').addEventListener('click', () => { searchInput.value = ''; applySearch(''); });
+  showPage(activePage);
+})();
+</script>
+</body>
+</html>
