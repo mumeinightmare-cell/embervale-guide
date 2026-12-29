@@ -356,44 +356,57 @@
       • <strong>雙持與混搭</strong>：除弓／雙手劍／雙刀外，所有單手武器與盾均可雙持（<code>!equip 2 武器</code> 攻擊 ×2.0）或左右手混搭（<code>!equip 武器1 武器2</code> 雙手特效同時生效），亦可雙手握持（<code>!equip 2h 武器</code> 攻擊 ×1.5）。
     </div>
     <div class="sub-tabs" id="gearSubTabs">
-      <button class="sub-tab active" data-gview="all">全部顯示</button>
-      <button class="sub-tab" data-gview="weapons">🗡️ 武器（按等級由低至高）</button>
-      <button class="sub-tab" data-gview="armors">🛡️ 防具套裝與飾品</button>
+      <button class="sub-tab active" data-gview="weapons">🗡️ 武器</button>
+      <button class="sub-tab" data-gview="armors">🛡️ 防具套裝</button>
+      <button class="sub-tab" data-gview="accessories">📿 飾品</button>
     </div>
     <div id="weaponsSection">
       <h2>⚔️ 武器圖鑑（5 大分類・按等級低→高排序）</h2>
       <div id="weapCatWrap"></div>
     </div>
-    <div id="armorsSection">
-      <h2>🛡️ 防具套裝與飾品圖鑑（按地區與等級低→高歸類）</h2>
+    <div id="armorsSection" class="hidden">
+      <h2>🛡️ 防具套裝圖鑑（按地區與等級低→高歸類）</h2>
       <div id="armorCatWrap"></div>
+    </div>
+    <div id="accessoriesSection" class="hidden">
+      <h2>📿 飾品圖鑑（無等級・無品質分類）</h2>
+      <div id="accCatWrap"></div>
     </div>
   </section>
 
   <!-- ==================== PAGE 5: MATERIALS, POTIONS & DISMANTLE ==================== -->
   <section class="panel hidden" data-page-sec="items">
-    <h2>🧪 藥水與精煉素材合成表（!craft &lt;名稱&gt; [數量|all]）</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>成品</th><th>類型</th><th>所需材料</th><th>效果／用途</th></tr></thead>
-        <tbody id="craftBody"></tbody>
-      </table>
+    <div class="sub-tabs" id="itemsSubTabs">
+      <button class="sub-tab active" data-iview="potions">🧪 藥水與精煉</button>
+      <button class="sub-tab" data-iview="dismantle">♻️ 分解規則</button>
+      <button class="sub-tab" data-iview="materials">📦 素材清單</button>
     </div>
-
-    <h2>♻️ 分解規則表（!dismantle &lt;物品&gt; [數量|all]）</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>可分解物品</th><th>類型</th><th>產出素材</th></tr></thead>
-        <tbody id="disBody"></tbody>
-      </table>
+    <div id="potionsSection">
+      <h2>🧪 藥水與精煉素材合成表（!craft &lt;名稱&gt; [數量|all]）</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>成品</th><th>類型</th><th>所需材料</th><th>效果／用途</th></tr></thead>
+          <tbody id="craftBody"></tbody>
+        </table>
+      </div>
     </div>
-
-    <h2>📦 全遊戲素材與物品登錄清單（MATERIALS）</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>名稱（含 PNG）</th><th>ID</th><th>分類</th><th>備註</th></tr></thead>
-        <tbody id="matBody"></tbody>
-      </table>
+    <div id="dismantleSection" class="hidden">
+      <h2>♻️ 分解規則表（!dismantle &lt;物品&gt; [數量|all]）</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>可分解物品</th><th>類型</th><th>產出素材</th></tr></thead>
+          <tbody id="disBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="materialsSection" class="hidden">
+      <h2>📦 全遊戲素材與物品登錄清單（MATERIALS）</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>名稱（含 PNG）</th><th>ID</th><th>分類</th><th>備註</th></tr></thead>
+          <tbody id="matBody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -736,7 +749,7 @@
       if (ac.scorchMarkOnHit) fx.push('攻擊目標附加「灼燒印記」（視為灼燒，攻擊印記觸發額外 +50% 傷害）');
       accRows += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(ac.icon, false)}<div><strong>${ac.nameZh}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge purple">飾品 (無Lv)</span></td><td>${fx.join('｜')}</td><td><small>${ac.dropLocation || 'Boss／稀有掉落'}</small></td></tr>`;
     }
-    armorCatWrap.innerHTML += `<h3>📿 飾品圖鑑（無等級・無品質分類）</h3><div class="tbl-wrap"><table><thead><tr><th style="width:26%">飾品</th><th style="width:12%">部位</th><th style="width:34%">專屬效果</th><th>掉落位置 (Drop Location)</th></tr></thead><tbody>${accRows}</tbody></table></div>`;
+    document.getElementById('accCatWrap').innerHTML = `<div class="tbl-wrap"><table><thead><tr><th style="width:26%">飾品</th><th style="width:12%">部位</th><th style="width:34%">專屬效果</th><th>掉落位置 (Drop Location)</th></tr></thead><tbody>${accRows}</tbody></table></div>`;
   }
 
   // ==================== 4. MATERIALS, POTIONS & DISMANTLE ====================
@@ -957,12 +970,28 @@
     const st = b.dataset.st;
     document.querySelectorAll('#skillsContainer .stat-box').forEach(el => el.classList.toggle('hidden', st !== 'all' && el.dataset.stSec !== st));
   });
+  let activeGearTab = 'weapons', activeItemsTab = 'potions';
+  function applyGearSubTab(v) {
+    activeGearTab = v;
+    document.getElementById('weaponsSection').classList.toggle('hidden', v !== 'weapons');
+    document.getElementById('armorsSection').classList.toggle('hidden', v !== 'armors');
+    document.getElementById('accessoriesSection').classList.toggle('hidden', v !== 'accessories');
+  }
+  function applyItemsSubTab(v) {
+    activeItemsTab = v;
+    document.getElementById('potionsSection').classList.toggle('hidden', v !== 'potions');
+    document.getElementById('dismantleSection').classList.toggle('hidden', v !== 'dismantle');
+    document.getElementById('materialsSection').classList.toggle('hidden', v !== 'materials');
+  }
   document.getElementById('gearSubTabs').addEventListener('click', e => {
     const b = e.target.closest('button.sub-tab'); if (!b) return;
     document.querySelectorAll('#gearSubTabs .sub-tab').forEach(x => x.classList.remove('active')); b.classList.add('active');
-    const v = b.dataset.gview;
-    document.getElementById('weaponsSection').classList.toggle('hidden', v === 'armors');
-    document.getElementById('armorsSection').classList.toggle('hidden', v === 'weapons');
+    applyGearSubTab(b.dataset.gview);
+  });
+  document.getElementById('itemsSubTabs').addEventListener('click', e => {
+    const b = e.target.closest('button.sub-tab'); if (!b) return;
+    document.querySelectorAll('#itemsSubTabs .sub-tab').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    applyItemsSubTab(b.dataset.iview);
   });
   document.getElementById('raidSubTabs').addEventListener('click', e => {
     const b = e.target.closest('button.sub-tab'); if (!b) return;
@@ -979,11 +1008,14 @@
     if (!q) {
       searchBanner.classList.add('hidden');
       document.querySelectorAll('tbody tr, .pcard, .raid-card, .stat-box').forEach(el => el.classList.remove('hidden'));
+      applyGearSubTab(activeGearTab);
+      applyItemsSubTab(activeItemsTab);
       showPage(activePage);
       return;
     }
-    // Show all sections while searching
+    // Show all sections & sub-tabs while searching
     document.querySelectorAll('[data-page-sec]').forEach(sec => sec.classList.remove('hidden'));
+    ['weaponsSection','armorsSection','accessoriesSection','potionsSection','dismantleSection','materialsSection'].forEach(id => document.getElementById(id)?.classList.remove('hidden'));
     let hits = 0;
     document.querySelectorAll('tbody tr').forEach(tr => {
       const ok = tr.textContent.toLowerCase().includes(q);

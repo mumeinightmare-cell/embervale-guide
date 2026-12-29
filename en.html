@@ -277,44 +277,57 @@
       • <strong>Dual-Wield &amp; Mix-and-Match</strong>: All 1H weapons &amp; shields can be dual-wielded (<code>!equip 2 &lt;w&gt;</code> ×2.0 ATK) or mixed (<code>!equip &lt;w1&gt; &lt;w2&gt;</code>, both perks active), or two-handed (<code>!equip 2h &lt;w&gt;</code> ×1.5 ATK).
     </div>
     <div class="sub-tabs" id="gearSubTabs">
-      <button class="sub-tab active" data-gview="all">Show All</button>
-      <button class="sub-tab" data-gview="weapons">🗡️ Weapons (Low → High Lv)</button>
-      <button class="sub-tab" data-gview="armors">🛡️ Armor Sets &amp; Accessories</button>
+      <button class="sub-tab active" data-gview="weapons">🗡️ Weapons</button>
+      <button class="sub-tab" data-gview="armors">🛡️ Armor Sets</button>
+      <button class="sub-tab" data-gview="accessories">📿 Accessories</button>
     </div>
     <div id="weaponsSection">
       <h2>⚔️ Weapon Catalog (5 Categories, Sorted Low → High Lv)</h2>
       <div id="weapCatWrap"></div>
     </div>
-    <div id="armorsSection">
-      <h2>🛡️ Armor Sets &amp; Accessories (Grouped by Region &amp; Level)</h2>
+    <div id="armorsSection" class="hidden">
+      <h2>🛡️ Armor Sets (Grouped by Region &amp; Level)</h2>
       <div id="armorCatWrap"></div>
+    </div>
+    <div id="accessoriesSection" class="hidden">
+      <h2>📿 Accessories (No Level / No Rarity Scaling)</h2>
+      <div id="accCatWrap"></div>
     </div>
   </section>
 
   <!-- PAGE 5: MATERIALS, POTIONS & DISMANTLE -->
   <section class="panel hidden" data-page-sec="items">
-    <h2>🧪 Potions &amp; Refined Materials (!craft &lt;name&gt; [qty|all])</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Item</th><th>Type</th><th>Recipe Cost</th><th>Effect / Usage</th></tr></thead>
-        <tbody id="craftBody"></tbody>
-      </table>
+    <div class="sub-tabs" id="itemsSubTabs">
+      <button class="sub-tab active" data-iview="potions">🧪 Potions &amp; Refined</button>
+      <button class="sub-tab" data-iview="dismantle">♻️ Dismantle Rules</button>
+      <button class="sub-tab" data-iview="materials">📦 Materials</button>
     </div>
-
-    <h2>♻️ Dismantle Rules (!dismantle &lt;item&gt; [qty|all])</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Source Item</th><th>Type</th><th>Output Materials</th></tr></thead>
-        <tbody id="disBody"></tbody>
-      </table>
+    <div id="potionsSection">
+      <h2>🧪 Potions &amp; Refined Materials (!craft &lt;name&gt; [qty|all])</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Type</th><th>Recipe Cost</th><th>Effect / Usage</th></tr></thead>
+          <tbody id="craftBody"></tbody>
+        </table>
+      </div>
     </div>
-
-    <h2>📦 Full Materials Registry</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Name (with PNG)</th><th>ID</th><th>Category</th><th>Notes</th></tr></thead>
-        <tbody id="matBody"></tbody>
-      </table>
+    <div id="dismantleSection" class="hidden">
+      <h2>♻️ Dismantle Rules (!dismantle &lt;item&gt; [qty|all])</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Source Item</th><th>Type</th><th>Output Materials</th></tr></thead>
+          <tbody id="disBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="materialsSection" class="hidden">
+      <h2>📦 Full Materials Registry</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Name (with PNG)</th><th>ID</th><th>Category</th><th>Notes</th></tr></thead>
+          <tbody id="matBody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -650,7 +663,7 @@
       if (ac.scorchMarkOnHit) fx.push('Hits apply Scorch Mark (counts as burning; hits trigger +50% extra DMG)');
       accRows += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(ac.icon, false)}<div><strong>${ac.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge purple">ACCESSORY</span></td><td>${fx.join(' | ')}</td><td><small>${ac.dropLocation || 'Boss / Rare Drop'}</small></td></tr>`;
     }
-    armorCatWrap.innerHTML += `<h3>📿 Accessories (No Level / No Rarity Scaling)</h3><div class="tbl-wrap"><table><thead><tr><th style="width:26%">Accessory</th><th style="width:12%">Slot</th><th style="width:34%">Unique Perks</th><th>Drop Location</th></tr></thead><tbody>${accRows}</tbody></table></div>`;
+    document.getElementById('accCatWrap').innerHTML = `<div class="tbl-wrap"><table><thead><tr><th style="width:26%">Accessory</th><th style="width:12%">Slot</th><th style="width:34%">Unique Perks</th><th>Drop Location</th></tr></thead><tbody>${accRows}</tbody></table></div>`;
   }
 
   // 4. Materials, Potions & Dismantle
@@ -845,12 +858,28 @@
     const st = b.dataset.st;
     document.querySelectorAll('#skillsContainer .stat-box').forEach(el => el.classList.toggle('hidden', st !== 'all' && el.dataset.stSec !== st));
   });
+  let activeGearTab = 'weapons', activeItemsTab = 'potions';
+  function applyGearSubTab(v) {
+    activeGearTab = v;
+    document.getElementById('weaponsSection').classList.toggle('hidden', v !== 'weapons');
+    document.getElementById('armorsSection').classList.toggle('hidden', v !== 'armors');
+    document.getElementById('accessoriesSection').classList.toggle('hidden', v !== 'accessories');
+  }
+  function applyItemsSubTab(v) {
+    activeItemsTab = v;
+    document.getElementById('potionsSection').classList.toggle('hidden', v !== 'potions');
+    document.getElementById('dismantleSection').classList.toggle('hidden', v !== 'dismantle');
+    document.getElementById('materialsSection').classList.toggle('hidden', v !== 'materials');
+  }
   document.getElementById('gearSubTabs').addEventListener('click', e => {
     const b = e.target.closest('button.sub-tab'); if (!b) return;
     document.querySelectorAll('#gearSubTabs .sub-tab').forEach(x => x.classList.remove('active')); b.classList.add('active');
-    const v = b.dataset.gview;
-    document.getElementById('weaponsSection').classList.toggle('hidden', v === 'armors');
-    document.getElementById('armorsSection').classList.toggle('hidden', v === 'weapons');
+    applyGearSubTab(b.dataset.gview);
+  });
+  document.getElementById('itemsSubTabs').addEventListener('click', e => {
+    const b = e.target.closest('button.sub-tab'); if (!b) return;
+    document.querySelectorAll('#itemsSubTabs .sub-tab').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    applyItemsSubTab(b.dataset.iview);
   });
   document.getElementById('raidSubTabs').addEventListener('click', e => {
     const b = e.target.closest('button.sub-tab'); if (!b) return;
@@ -865,9 +894,12 @@
     if (!q) {
       searchBanner.classList.add('hidden');
       document.querySelectorAll('tbody tr, .pcard, .raid-card, .stat-box').forEach(el => el.classList.remove('hidden'));
+      applyGearSubTab(activeGearTab);
+      applyItemsSubTab(activeItemsTab);
       showPage(activePage); return;
     }
     document.querySelectorAll('[data-page-sec]').forEach(sec => sec.classList.remove('hidden'));
+    ['weaponsSection','armorsSection','accessoriesSection','potionsSection','dismantleSection','materialsSection'].forEach(id => document.getElementById(id)?.classList.remove('hidden'));
     let hits = 0;
     document.querySelectorAll('tbody tr, .pcard, .raid-card').forEach(el => {
       const ok = el.textContent.toLowerCase().includes(q);
