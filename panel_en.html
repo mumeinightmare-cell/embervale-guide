@@ -108,7 +108,7 @@
     <span class="pill"><span class="dot" id="liveDot"></span><span id="onlineTxt">Connecting...</span></span>
   </div>
   <div class="nav-links">
-    <select id="channelSelect" class="btn" onchange="switchChannel(this.value)" title="選擇直播台 / Select Streamer">
+    <select id="channelSelect" class="btn" onchange="switchChannel(this.value)" title="Select Streamer">
       <option value="main">📺 main</option>
     </select>
     <a class="btn" href="panel.html">🌐 中文面板</a>
@@ -212,9 +212,9 @@ function getItemMeta(id) {
     return { name: r.nameEn || r.nameZh || id, icon: r.icon || '' };
   }
   const basic = {
-    gold: { name: 'Gold 金幣', icon: '' },
+    gold: { name: 'Gold', icon: '' },
     wood: { name: 'Wood', icon: 'assets/materials/wood_club.png' },
-    ore: { name: 'Ore 礦石', icon: 'assets/materials/iron.png' },
+    ore: { name: 'Ore', icon: 'assets/materials/iron.png' },
     fish: { name: 'Fish', icon: 'assets/materials/fish_bone.png' },
   };
   return basic[id] || { name: id, icon: '' };
@@ -438,13 +438,13 @@ function renderHeroTab() {
         <div class="item-sub" style="color:var(--gold);font-weight:700;">x${qty}</div>
       </div>
     </div>`;
-  }).join('') : `<div class="empty">背包暫時未有素材或裝備。</div>`;
+  }).join('') : `<div class="empty">No materials or gear in bag yet.</div>`;
 
   const dungeons = [
-    ['swamp_ruins', 'Swamp Ruins 沼澤遺跡'],
-    ['goblin_town', 'Goblin Town 哥布林城鎮'],
-    ['mine_cavern', 'Mine Cavern 礦石山洞窟'],
-    ['treant_sanctum', 'Corrupted Forest 腐化森林'],
+    ['swamp_ruins', 'Swamp Ruins'],
+    ['goblin_town', 'Goblin Town'],
+    ['mine_cavern', 'Mine Cavern'],
+    ['treant_sanctum', 'Corrupted Forest'],
   ];
   const cdHtml = dungeons.map(([did, dname]) => {
     const rCd = (h.raidCds && h.raidCds[did]) || 0;
@@ -481,14 +481,14 @@ function renderHeroTab() {
 
   const fullStatsHtml = `
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px;margin-top:10px;">
-      <div class="stat-box"><div class="lbl">⚔️ ATK 攻擊</div><div class="val" style="font-size:15px;color:#fca5a5;">${estAtk}</div></div>
-      <div class="stat-box"><div class="lbl">🛡️ DEF 防禦</div><div class="val" style="font-size:15px;color:#93c5fd;">${estDef}</div></div>
-      <div class="stat-box"><div class="lbl">🔰 DR 減傷</div><div class="val" style="font-size:15px;color:#a5b4fc;">${drPct}%</div></div>
-      <div class="stat-box"><div class="lbl">💥 CRIT 暴擊</div><div class="val" style="font-size:15px;color:#fde047;">${critPct}%</div></div>
-      <div class="stat-box"><div class="lbl">💨 DODGE 閃避</div><div class="val" style="font-size:15px;color:#86efac;">${dodgePct}%</div></div>
-      <div class="stat-box"><div class="lbl">⏱️ 攻速</div><div class="val" style="font-size:15px;color:#e2e8f0;">${atkSpd}s</div></div>
-      <div class="stat-box"><div class="lbl">🔥 技能增傷</div><div class="val" style="font-size:15px;color:#fdba74;">+${skillDmgPct}%</div></div>
-      <div class="stat-box"><div class="lbl">❄️ 冷卻縮減</div><div class="val" style="font-size:15px;color:#67e8f9;">-${cdrPct}%</div></div>
+      <div class="stat-box"><div class="lbl">⚔️ ATK</div><div class="val" style="font-size:15px;color:#fca5a5;">${estAtk}</div></div>
+      <div class="stat-box"><div class="lbl">🛡️ DEF</div><div class="val" style="font-size:15px;color:#93c5fd;">${estDef}</div></div>
+      <div class="stat-box"><div class="lbl">🔰 DR</div><div class="val" style="font-size:15px;color:#a5b4fc;">${drPct}%</div></div>
+      <div class="stat-box"><div class="lbl">💥 CRIT</div><div class="val" style="font-size:15px;color:#fde047;">${critPct}%</div></div>
+      <div class="stat-box"><div class="lbl">💨 DODGE</div><div class="val" style="font-size:15px;color:#86efac;">${dodgePct}%</div></div>
+      <div class="stat-box"><div class="lbl">⏱️ ASPD</div><div class="val" style="font-size:15px;color:#e2e8f0;">${atkSpd}s</div></div>
+      <div class="stat-box"><div class="lbl">🔥 Skill DMG</div><div class="val" style="font-size:15px;color:#fdba74;">+${skillDmgPct}%</div></div>
+      <div class="stat-box"><div class="lbl">❄️ CDR</div><div class="val" style="font-size:15px;color:#67e8f9;">-${cdrPct}%</div></div>
     </div>
   `;
 
@@ -514,7 +514,7 @@ function renderHeroTab() {
       </div>
       <div style="display:flex;gap:6px;">
         <button class="cmd-pill" onclick="copyCmd('!set${n}')">⚡ !set${n}</button>
-        <button class="cmd-pill" style="color:var(--muted);" onclick="copyCmd('!saveset ${n}')">💾 覆蓋</button>
+        <button class="cmd-pill" style="color:var(--muted);" onclick="copyCmd('!saveset ${n}')">💾 Save</button>
       </div>
     </div>`;
   }).join('');
@@ -528,20 +528,20 @@ function renderHeroTab() {
         ${cmd ? `<button class="cmd-pill" style="padding:1px 6px;font-size:11px;" onclick="copyCmd('${esc(cmd)}')">📋</button>` : ''}
       </span>
     </div>`;
-  const potLbl = tg.potPref === 'superior_healing_potion' ? '特級回復藥水' : tg.potPref === 'greater_healing_potion' ? '高級回復藥' : '回復藥水';
+  const potLbl = tg.potPref === 'superior_healing_potion' ? 'Superior Potion' : tg.potPref === 'greater_healing_potion' ? 'Greater Potion' : 'Healing Potion';
   const activeCmdsHtml = `
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:7px;">
-      ${toggleBadge('🤖 !auto 自動配點', !!tg.auto, '!auto')}
-      ${toggleBadge('♻️ !autorespawn 自動復活', !!tg.autoRespawn, '!autorespawn')}
-      ${toggleBadge('🛡️ !auto_upgrade_set 自動換裝', !!tg.autoUpgradeSet, '!auto_upgrade_set ' + (tg.autoUpgradeSet ? 'off' : 'on'))}
-      ${toggleBadge('💰 !autosell_lowertier_set 自動賣裝', !!tg.autoSellLowerTier, '!autosell_lowertier_set ' + (tg.autoSellLowerTier ? 'off' : 'on'))}
-      ${toggleBadge('🧪 !throw pot at team 擲藥隊友', !!tg.throwPotToParty, '!throw pot at team')}
+      ${toggleBadge('🤖 !auto Auto-Pilot', !!tg.auto, '!auto')}
+      ${toggleBadge('♻️ !autorespawn', !!tg.autoRespawn, '!autorespawn')}
+      ${toggleBadge('🛡️ !auto_upgrade_set', !!tg.autoUpgradeSet, '!auto_upgrade_set ' + (tg.autoUpgradeSet ? 'off' : 'on'))}
+      ${toggleBadge('💰 !autosell_lowertier_set', !!tg.autoSellLowerTier, '!autosell_lowertier_set ' + (tg.autoSellLowerTier ? 'off' : 'on'))}
+      ${toggleBadge('🧪 !throw pot at team', !!tg.throwPotToParty, '!throw pot at team')}
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;">
-        <span style="white-space:nowrap;">💊 優先藥水 / 補隊門檻</span>
+        <span style="white-space:nowrap;">💊 Priority Potion / Team Heal %</span>
         <span style="color:var(--gold);font-weight:700;white-space:nowrap;">${potLbl} · ${tg.teamHealPct ?? 50}%</span>
       </div>
       ${(tg.coolingTonicT || 0) > 0 ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card2);border:1px solid rgba(56,189,248,.5);border-radius:8px;padding:6px 9px;font-size:12px;">
-        <span style="white-space:nowrap;">❄️ 清涼秘藥 Buff</span>
+        <span style="white-space:nowrap;">❄️ Cooling Tonic Buff</span>
         <span style="color:#38bdf8;font-weight:700;white-space:nowrap;">${fmtSec(tg.coolingTonicT)}</span>
       </div>` : ''}
     </div>
@@ -582,7 +582,7 @@ function renderHeroTab() {
         <div class="item-grid" style="margin-bottom:12px;">${gearHtml}</div>
         <h2 style="margin-top:8px;">⚡ 6 Active Skill Slots</h2>
         <div class="item-grid">${skillsHtml}</div>
-        <h2 style="margin-top:12px;">⚙️ Activated Commands 已啟用指令狀態</h2>
+        <h2 style="margin-top:12px;">⚙️ Activated Commands & Toggles</h2>
         ${activeCmdsHtml}
       </div>
     </div>
@@ -595,7 +595,7 @@ function renderHeroTab() {
       <div class="card">
         <h2>
           <span>⏳ Dungeon Cooldowns</span>
-          <button class="btn btn-primary" onclick="switchTab('bag')">🎒 完整背包素材 & 裝備 →</button>
+          <button class="btn btn-primary" onclick="switchTab('bag')">🎒 Open Full Bag & Gear →</button>
         </h2>
         ${cdHtml}
       </div>
@@ -629,7 +629,7 @@ function renderBagTab() {
   const el = document.getElementById('tab-bag');
   const h = getActiveHero();
   if (!h) {
-    el.innerHTML = `<div class="card empty">請先選擇角色以查看背包素材與裝備。</div>`;
+    el.innerHTML = `<div class="card empty">Please select a hero first to view bag & gear.</div>`;
     return;
   }
   const inv = h.inv || {};
@@ -675,7 +675,7 @@ function renderBagTab() {
     const m = getItemMeta(id);
     const isEq = equippedSet.has(id);
     const cmd = '!equip ' + id;
-    return `<div class="item-card" style="${isEq ? 'border-color:rgba(74,222,128,0.65);' : ''}cursor:pointer;" onclick="copyCmd('${esc(cmd)}')" title="點擊複製 ${esc(cmd)}">
+    return `<div class="item-card" style="${isEq ? 'border-color:rgba(74,222,128,0.65);' : ''}cursor:pointer;" onclick="copyCmd('${esc(cmd)}')" title="Click to run/copy ${esc(cmd)}">
       ${m.icon ? `<img src="${esc(m.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;font-size:14px;">⚔️</div>`}
       <div class="item-meta">
         <div class="item-name" title="${esc(m.name)}">${esc(m.name)}</div>
@@ -851,6 +851,20 @@ function renderSkillsTab() {
     </div>`;
   }).join('');
 
+  const PASSIVE_EN = {
+    str_30: 'Max HP +15%, Basic Attack DMG +25%, 5% Block chance (negates enemy hit)',
+    str_60: 'Melee / STR attacks lifesteal 6%; when hit by enemy, Taunts attacker (-10% mob DMG) & +40 DEF (3s)',
+    str_90: 'Below 35% HP: +15% DR & +20% ATK; below 1% HP: lock HP at 1% for 5s (60s CD)',
+    dex_30: 'Move Speed +15%, Attack Speed +10%, Dodge +10%',
+    dex_60: 'All attacks gain 20% Crit (1.6x DMG); when hit, step back 15px & evade next enemy hit (7s CD)',
+    dex_90: 'Counter-attack on successful dodge for 100% weapon damage',
+    mag_30: 'All Skill Cooldowns -10%; each skill hit has 10% Burn (2s) & 10% Freeze (1s)',
+    mag_60: 'Casting any skill heals self for 4% Max HP',
+    mag_90: 'All MAG skill damage +25%',
+    fth_30: 'All healing skills +20% healing output',
+    fth_60: 'Every 5 skills cast triggers Holy Pulse: heals all allies (FTH×2.0) & deals FTH×3 magic DMG (r=40px)',
+    fth_90: 'Self & party members take -10% reduced damage',
+  };
   const passivesHtml = (typeof PASSIVES !== 'undefined' ? PASSIVES : []).map(p => {
     const unlocked = (st[p.stat] || 5) >= p.req;
     return `<div class="craft-row" style="${unlocked ? 'border-color:rgba(74,222,128,0.45);' : 'opacity:0.5;'}">
@@ -858,7 +872,7 @@ function renderSkillsTab() {
         ${p.icon ? `<img class="pixel-icon" src="${esc(p.icon)}" alt="">` : ''}
         <div>
           <div style="font-weight:700;color:${unlocked ? '#4ade80' : 'var(--muted)'};">${unlocked ? '✅' : '🔒'} ${esc(p.n || p.zh)} (${p.stat.toUpperCase()} ${p.req})</div>
-          <div style="font-size:12px;color:var(--muted);">${esc(p.desc)}</div>
+          <div style="font-size:12px;color:var(--muted);">${esc(PASSIVE_EN[p.id] || p.desc)}</div>
         </div>
       </div>
     </div>`;
