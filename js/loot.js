@@ -205,6 +205,25 @@ const LOOT = (() => {
         { id: 'golem_core',     chance: 0.25, qty: [1, 1] },
       ],
     },
+    // Mine Cavern 3-Boss Raid Direct Drops (guaranteed 2-4 Iron Ingots per boss + raidExtraDrops below!)
+    mine_boss_1: {
+      gold: [120, 200],
+      drops: [
+        { id: 'iron', chance: 1.00, qty: [2, 4] },
+      ],
+    },
+    mine_boss_2: {
+      gold: [140, 220],
+      drops: [
+        { id: 'iron', chance: 1.00, qty: [2, 4] },
+      ],
+    },
+    mine_boss_3: {
+      gold: [160, 260],
+      drops: [
+        { id: 'iron', chance: 1.00, qty: [2, 4] },
+      ],
+    },
     // Northern Tall-Grass Treant Forest (古樹高草林, Lv.36-47)
     treant: {
       gold: [36, 62],
