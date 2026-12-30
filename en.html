@@ -364,7 +364,7 @@
 <script src="js/materials.js?v=20261230n"></script>
 <script src="js/loot.js?v=20261230n"></script>
 <script src="js/recipes.js?v=20261230n"></script>
-<script src="js/crafting.js?v=20261231c"></script>
+<script src="js/crafting.js?v=20261231d"></script>
 <script src="js/dismantle.js?v=20261230n"></script>
 <script src="js/chest.js?v=20261230l"></script>
 
@@ -602,6 +602,7 @@
     if (w.shieldBleedChance > 0) out.push(`<strong>★ Fang Retaliate:</strong> ${Math.round(w.shieldBleedChance * 100)}% chance on hit to inflict ${w.shieldBleedDur || 3}s Bleed`);
     if (w.abyssalTentacleSummon > 0) out.push(`<strong>★ Faith Tentacle:</strong> ${Math.round(w.abyssalTentacleSummon * 100)}% on skill cast to summon Friendly Tentacle (5s Enemy Hallucination; Boss immune)`);
     if (w.seaKingPullCd > 0) out.push(`<strong>★ Sea King Pull:</strong> Every ${w.seaKingPullCd}s pulls fighting enemies to you (excl. Raid Boss) + -30% DEF + 70% Phys / 30% Mag`);
+    if (w.runeBlinkBackstabCd > 0) out.push(`<strong>★ Rune Blink Backstab:</strong> Blink behind target and strike with a guaranteed CRIT (${w.runeBlinkBackstabCd}s CD)`);
     return out;
   };
   const WEAP_CATS = [
