@@ -378,7 +378,7 @@ const CRAFTING = (() => {
     crystal:          { reqPieces: 3, crystalOverload: true, name: 'CRYSTAL 3PC (50% HP -> BOOM / 10S STUN)' },
     goblin:           { reqPieces: 2, mainStatMult: 1.15, hitDashPx: 5, name: 'GOBLIN 2PC (MAIN STAT x1.15 & 5PX DASH ON HIT)' },
     goblin_captain:   { reqPieces: 3, flatDef: 100, teamAuraAtkDef: 0.05, name: 'CAPTAIN 3PC (+100 DEF & TEAM +5%)' },
-    corrupted_treant: { reqPieces: 2, saplingAuraSet: true, name: 'CORRUPTED TREANT 2PC (SAPLING SUMMON +3% ATK/DEF 15PX AURA)' },
+    corrupted_treant: { reqPieces: 2, saplingAuraSet: true, onHitFlatHeal: 10, regenPct: 0.01, name: 'CORRUPTED TREANT 2PC (SAPLING +3% AURA / +10 HP ON HIT / +1% HP/S)' },
     magma_scale:      { reqPieces: 2, burnRes: 0.40, magmaPrimeHits: 5, name: 'MAGMA SCALE 2PC (-40% BURN DMG & 5TH HIT PRIMES 3S BURN+6S WOUND)' },
   };
 
