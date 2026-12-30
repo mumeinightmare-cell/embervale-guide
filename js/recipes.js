@@ -21,6 +21,12 @@ const CRAFT_RECIPES = {
   },
 
   // ---- Refined Materials (精煉素材) ----
+  iron: {
+    nameZh: '鐵錠', nameEn: 'IRON INGOT',
+    aliases: ['鐵錠', 'iron ingot', 'ironingot', 'iron'],
+    kind: 'item', icon: 'assets/materials/iron.png',
+    cost: { ore: 20, stone: 10 },
+  },
   mithril_ingot: {
     nameZh: '秘銀錠', nameEn: 'MITHRIL INGOT',
     aliases: ['秘銀錠', 'mithril ingot', 'mithrilingot'],
@@ -345,8 +351,8 @@ const CRAFT_RECIPES = {
   // ---- Craftable Accessories (設計規則：日後大部份可合成飾品配方一律預設納入 warlord_crest 酋長徽章作為核心素材) ----
   flamebringer_charm: { nameZh: '烈焰使者護符', nameEn: 'FLAMEBRINGER CHARM',        aliases: ['烈焰使者護符', '烈焰護符', 'flamebringer charm'], kind: 'accessory', gearTier: 'T4', icon: 'assets/accessories/flamebringer_charm.png',    cost: { flame_horseshoe: 8, lava_eel_heart: 2, warlord_crest: 2, gold: 25000 } },
   seraph_cloak:       { nameZh: '熾天使斗篷',   nameEn: 'SERAPH CLOAK',              aliases: ['熾天使斗篷', '煉天使斗篷', 'seraph cloak'],       kind: 'accessory', gearTier: 'T4', icon: 'assets/accessories/seraph_cloak.png',          cost: { seraph_feather: 10, purifying_ember: 3, warlord_crest: 3, flame_core: 30, gold: 45000 } },
-  tidal_pearl_necklace: { nameZh: '潮汐珍珠項鍊', nameEn: 'TIDAL PEARL NECKLACE',      aliases: ['潮汐珍珠項鍊', '潮汐項鍊', 'tidal pearl necklace'], kind: 'accessory', gearTier: 'T4', icon: 'assets/materials/tidal_pearl.png',             cost: { tidal_pearl: 8, sea_demon_core: 2, elemental_crystal: 4, warlord_crest: 2, gold: 38000 } },
-  heart_emblem:       { nameZh: '心臟徽章',     nameEn: 'HEART EMBLEM',              aliases: ['心臟徽章', 'heart emblem'],                       kind: 'accessory', gearTier: 'T4', icon: 'assets/materials/kraken_heart.png',            cost: { elemental_crystal: 20, kraken_heart_charm: 1, thunder_core: 1, obsidian_god_core: 2, lava_eel_heart: 1, gold: 45000 } },
+  tidal_pearl_necklace: { nameZh: '潮汐珍珠項鍊', nameEn: 'TIDAL PEARL NECKLACE',      aliases: ['潮汐珍珠項鍊', '潮汐項鍊', 'tidal pearl necklace'], kind: 'accessory', gearTier: 'T4', icon: 'assets/materials/tidal_pearl.png',             cost: { purifying_stone: 1, warlord_crest: 2, mithril_thread: 4, obsidian_pearl: 1, treant_elder_branch: 2, gold: 50000 } },
+  heart_emblem:       { nameZh: '心臟徽章',     nameEn: 'HEART EMBLEM',              aliases: ['心臟徽章', 'heart emblem'],                       kind: 'accessory', gearTier: 'T4', icon: 'assets/materials/kraken_heart.png',            cost: { elemental_crystal: 20, kraken_heart_charm: 1, thunder_core: 1, obsidian_god_core: 2, lava_eel_heart: 1, warlord_crest: 2, gold: 75000 } },
   // ---- New Refined Materials (Open) ----
   mithril_thread:     { nameZh: '秘銀線',       nameEn: 'MITHRIL THREAD',            aliases: ['秘銀線', 'mithril thread', 'mithril_thread'],    kind: 'item', icon: 'assets/materials/spider_silk.png',  cost: { mithril_dust: 15, spider_silk: 10, gold: 100 } },
   elemental_crystal:  { nameZh: '屬性水晶',     nameEn: 'ELEMENTAL CRYSTAL',         aliases: ['屬性水晶', 'elemental crystal', 'elemental_crystal'], kind: 'item', icon: 'assets/materials/elemental_crystal.png', cost: { crystal_core: 3, iron: 30, flame_core: 10, gold: 300 } },

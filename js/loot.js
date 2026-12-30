@@ -138,6 +138,7 @@ const LOOT = (() => {
         { id: 'slime_gel', chance: 0.45, qty: [1, 3] },
         { id: 'ore',       chance: 0.65, qty: [1, 2] },
         { id: 'stone',     chance: 0.50, qty: [1, 2] },
+        { id: 'iron',      chance: 0.05, qty: [1, 1] },
       ],
     },
     acid_slime: {
@@ -170,6 +171,7 @@ const LOOT = (() => {
       drops: [
         { id: 'stone',       chance: 1.00, qty: [2, 4] },
         { id: 'ore',         chance: 0.80, qty: [2, 3] },
+        { id: 'iron',        chance: 0.30, qty: [1, 1] },
         { id: 'mithril_ore', chance: 0.35, qty: [1, 2] },
         { id: 'worm_meat',   chance: 0.40, qty: [1, 1] }, // 煉金素材
       ],
@@ -190,12 +192,14 @@ const LOOT = (() => {
         { id: 'magic_crystal', chance: 0.45, qty: [1, 2] },
         { id: 'crystal_core',  chance: 0.12, qty: [1, 1] },
         { id: 'mithril_ore',   chance: 0.20, qty: [1, 1] },
+        { id: 'iron',          chance: 0.10, qty: [1, 1] },
       ],
     },
     ore_scorpion: {
       gold: [95, 160],
       drops: [
         { id: 'mithril_ore',    chance: 1.00, qty: [2, 5] },
+        { id: 'iron',           chance: 1.00, qty: [2, 2] },
         { id: 'scorpion_shell', chance: 0.50, qty: [1, 2] },
         { id: 'crystal_core',   chance: 0.25, qty: [1, 1] },
         { id: 'golem_core',     chance: 0.25, qty: [1, 1] },

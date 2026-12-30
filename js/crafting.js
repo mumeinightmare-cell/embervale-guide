@@ -305,14 +305,14 @@ const CRAFTING = (() => {
       healMult: 1.12,
       healGrantDrPct: 0.30,
       debuffCleanseExceed2Cd: 45,
-      dropLocation: '深淵海域合成（潮汐珍珠×8 + 深海魔核×2 + 屬性水晶×4 + 酋長徽章×2 + 38,000G）',
+      dropLocation: '深淵海域合成（淨化石×1 + 酋長徽章×2 + 秘銀線×4 + 黑曜珍珠×1 + 樹精長老的樹枝×2 + 50,000G）',
     },
     heart_emblem: {
       nameZh: '心臟徽章', nameEn: 'HEART EMBLEM',
       aliases: ['心臟徽章', 'heart emblem', 'heart_emblem'],
       slot: 'accessory', icon: 'assets/materials/kraken_heart.png',
       onHitHealPct: 0.01,
-      dropLocation: '深淵海域合成（屬性水晶×20 + 深淵海怪之心×1 + 雷核×1 + 黑曜神核×2 + 熔岩鰻心臟×1 + 45,000G）',
+      dropLocation: '深淵海域合成（屬性水晶×20 + 深淵海怪之心×1 + 雷核×1 + 黑曜神核×2 + 熔岩鰻心臟×1 + 酋長徽章×2 + 75,000G）',
     },
   };
 
