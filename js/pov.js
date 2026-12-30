@@ -82,6 +82,10 @@ window.POV_VIEW = (() => {
 
   let zoom = 2.2; // 1.5 | 2.2 | 3.0 | 0 (fit)
   let showOtherNames = true;
+  let overrideKey = ''; // optional spectate override when user clicks an online hero pill
+  let lastOnlineBarSig = '';
+
+  const cleanName = s => String(s || '').trim().replace(/^@/, '').toLowerCase();
 
   const interpHeroes = new Map();
   const interpMobs = new Map();
@@ -175,7 +179,7 @@ window.POV_VIEW = (() => {
         } else {
           cur.tx = h.x; cur.ty = h.y;
           cur.hp = h.hp; cur.mhp = h.mhp; cur.d = h.d; cur.f = h.f;
-          cur.p = h.p; cur.c = h.c; cur.lvl = h.lvl; cur.t = h.t; cur.n = h.n;
+          cur.p = h.p; cur.c = h.c; cur.lvl = h.lvl; cur.t = h.t; cur.n = h.n; cur.a = h.a;
         }
       }
     }
@@ -260,8 +264,12 @@ window.POV_VIEW = (() => {
             <button class="cmd-pill" id="povNamesBtn" onclick="POV_VIEW.toggleNames()">🏷️ ${isEn ? 'Names: ON' : '顯示其他玩家名：開'}</button>
           </div>
         </div>
+        <div id="povOnlineBar" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;font-size:12px;color:var(--muted);"></div>
         <div style="position:relative;width:100%;background:#090d16;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
           <canvas id="povCanvas" width="760" height="440" style="width:100%;height:auto;display:block;image-rendering:pixelated;"></canvas>
+          <div id="povOfflineCta" style="display:none;position:absolute;left:50%;bottom:26%;transform:translateX(-50%);z-index:5;text-align:center;">
+            <button class="btn btn-primary" onclick="POV_VIEW.cmd('!camp')" style="font-size:13px;padding:8px 16px;">⚡ ${isEn ? 'Spawn / Come Online (!camp)' : '立即上線到營地 (!camp)'}</button>
+          </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;">
           <span style="font-size:12px;color:var(--muted);margin-right:4px;">🎮 ${isEn ? 'Quick Move:' : '快速移動：'}</span>
@@ -312,25 +320,58 @@ window.POV_VIEW = (() => {
 
     const fresh = (Date.now() - lastFrameTs) < 5000;
     if (!fresh) {
+      const cta0 = document.getElementById('povOfflineCta');
+      if (cta0) cta0.style.display = 'none';
       updateStatusBadge();
       drawCenterNotice(ctx, W, H, isEn ? 'Waiting for live game broadcast...\n(Make sure the streamer game is running & refreshed)' : '等待主機即時畫面廣播中…\n（請確認直播遊戲已開啟並重新整理 OBS）');
       return;
     }
     updateStatusBadge();
 
-    // Find viewer's hero in live broadcast
-    let me = interpHeroes.get(sel.key);
-    if (!me && sel.name) {
-      const low = sel.name.toLowerCase();
-      for (const h of interpHeroes.values()) {
-        if ((h.n || '').toLowerCase() === low) { me = h; break; }
+    // Refresh online hero pills bar only when roster changes
+    const bar = document.getElementById('povOnlineBar');
+    const cta = document.getElementById('povOfflineCta');
+    if (bar) {
+      const liveList = [...interpHeroes.values()].sort((a, b) => (b.lvl || 0) - (a.lvl || 0));
+      const sig = overrideKey + '|' + liveList.map(x => x.k).join(',');
+      if (sig !== lastOnlineBarSig) {
+        lastOnlineBarSig = sig;
+        if (liveList.length) {
+          const pills = liveList.slice(0, 18).map(x => {
+            const on = overrideKey === x.k;
+            const safeK = String(x.k).replace(/'/g, "\\'");
+            return `<button class="cmd-pill" style="padding:2px 8px;font-size:11px;${on ? 'border-color:#fde047;color:#fde047;' : ''}" onclick="POV_VIEW.watchKey('${safeK}')">${x.n} (Lv.${x.lvl || 1})</button>`;
+          }).join('');
+          const backBtn = overrideKey ? `<button class="cmd-pill" style="padding:2px 8px;font-size:11px;border-color:#4ade80;color:#4ade80;" onclick="POV_VIEW.watchKey('')">🔄 ${isEn ? 'Back to My Hero' : '回到自己角色'}</button>` : '';
+          bar.innerHTML = `<span style="color:#4ade80;font-weight:700;">🟢 ${isEn ? 'Online' : '線上即時'} (${liveList.length}):</span> ${backBtn}${pills}`;
+        } else {
+          bar.innerHTML = '';
+        }
+      }
+    }
+
+    // Find viewer's hero in live broadcast (or clicked override pill)
+    let me = overrideKey ? interpHeroes.get(overrideKey) : null;
+    if (!me && sel) {
+      me = interpHeroes.get(sel.key) || null;
+      if (!me) {
+        const low = cleanName(sel.name || sel.key);
+        for (const h of interpHeroes.values()) {
+          if (cleanName(h.n) === low || (h.a && cleanName(h.a) === low) || cleanName(h.k) === low) { me = h; break; }
+        }
       }
     }
 
     if (!me) {
-      drawCenterNotice(ctx, W, H, isEn ? `${sel.name} is currently Offline.\nPOV camera will lock on automatically once online!` : `「${sel.name}」目前離線中。\n只要喺聊天室輸入任何指令上線，鏡頭就會自動鎖定！`);
+      if (cta) cta.style.display = '';
+      const onlineCnt = interpHeroes.size;
+      const hint = onlineCnt > 0
+        ? (isEn ? `\n(${onlineCnt} players online — click a name above to preview, or click below to spawn!)` : `\n（目前遊戲內有 ${onlineCnt} 位玩家在線 — 可點上方名字預覽，或點下方立即上線！）`)
+        : '';
+      drawCenterNotice(ctx, W, H, (isEn ? `${sel.name} is currently Offline.` : `「${sel.name}」目前離線中。`) + hint);
       return;
     }
+    if (cta) cta.style.display = 'none';
 
     const plane = me.p || 'overworld';
     const mk = mapKeyForPlane(plane);
@@ -556,6 +597,7 @@ window.POV_VIEW = (() => {
     renderContainer,
     setZoom,
     toggleNames,
+    watchKey(k) { overrideKey = k || ''; camReady = false; lastOnlineBarSig = ''; },
     cmd(c) { cfg.sendCmd(c); },
   };
 })();
