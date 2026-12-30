@@ -444,7 +444,7 @@
 <script src="js/materials.js?v=20261230n"></script>
 <script src="js/loot.js?v=20261230n"></script>
 <script src="js/recipes.js?v=20261230n"></script>
-<script src="js/crafting.js?v=20261230n"></script>
+<script src="js/crafting.js?v=20261231c"></script>
 <script src="js/dismantle.js?v=20261230n"></script>
 <script src="js/chest.js?v=20261230l"></script>
 
@@ -681,21 +681,26 @@
     return out;
   };
   const WEAP_CATS = [
-    { key: 'sword',     title: '⚔️ 劍類（單手劍／雙刀／飛刀／戰斧）' },
-    { key: 'twohand',   title: '🗡️ 雙手劍類' },
-    { key: 'bow',       title: '🏹 弓類（DEX 遠程）' },
-    { key: 'mag_staff', title: '🪄 法杖類（MAG 魔法）' },
-    { key: 'fth_staff', title: '✨ 聖杖類（FTH 信仰）' },
-    { key: 'shield',    title: '🛡️ 盾牌類（可合成盾減傷上限 35%）' },
-    { key: 'other',     title: '🔨 其他類（棒類／骨手／工具）' },
+    { key: 'sword',     short: '⚔️ 單手劍/戰斧', title: '⚔️ 單手劍與戰斧類' },
+    { key: 'dagger',    short: '🗡️ 匕首/飛刀',   title: '🗡️ 匕首與飛刀類（DEX 高速／遠程飛刀）' },
+    { key: 'twohand',   short: '⚔️ 雙手劍',      title: '⚔️ 雙手劍類' },
+    { key: 'bow',       short: '🏹 弓類',        title: '🏹 弓類（DEX 遠程）' },
+    { key: 'mag_staff', short: '🪄 法杖',        title: '🪄 法杖類（MAG 魔法）' },
+    { key: 'fth_staff', short: '✨ 聖杖',        title: '✨ 聖杖類（FTH 信仰）' },
+    { key: 'shield',    short: '🛡️ 盾牌',        title: '🛡️ 盾牌類（可合成盾減傷上限 35%）' },
+    { key: 'other',     short: '🔨 其他',        title: '🔨 其他類（棒類／骨手／工具）' },
   ];
-  const classifyWeapon = (id, w) => w.isShield ? 'shield' : w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? (w.stat === 'fth' ? 'fth_staff' : 'mag_staff') : ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id) ? 'other' : 'sword';
-  const weapBuckets = { sword: [], twohand: [], bow: [], mag_staff: [], fth_staff: [], shield: [], other: [] };
+  const DAGGER_IDS = new Set(['goblin_daggers', 'spider_fang_dagger', 'warlord_fang_daggers', 'shell_dagger', 'rune_dagger']);
+  const classifyWeapon = (id, w) => w.isShield ? 'shield' : DAGGER_IDS.has(id) ? 'dagger' : w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? (w.stat === 'fth' ? 'fth_staff' : 'mag_staff') : ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id) ? 'other' : 'sword';
+  const weapBuckets = { sword: [], dagger: [], twohand: [], bow: [], mag_staff: [], fth_staff: [], shield: [], other: [] };
   for (const [id, w] of Object.entries(CRAFTING.WEAPON_ITEMS)) { if (w.hidden) continue; weapBuckets[classifyWeapon(id, w)].push([id, w]); }
   const weapCatWrap = document.getElementById('weapCatWrap');
-  for (const cat of WEAP_CATS) {
+  let weapTabsHtml = '<div class="sub-tabs" id="weapSubTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">';
+  let weapPanelsHtml = '';
+  WEAP_CATS.forEach((cat, idx) => {
     const list = weapBuckets[cat.key].slice().sort((a, b) => ((a[1].free ? 0 : (a[1].reqLvl || 1)) - (b[1].free ? 0 : (b[1].reqLvl || 1))) || ((a[1].base || 0) - (b[1].base || 0)));
-    if (!list.length) continue;
+    if (!list.length) return;
+    weapTabsHtml += `<button class="sub-tab${idx === 0 ? ' active' : ''}" data-wcat="${cat.key}" style="padding:6px 12px;border-radius:6px;border:1px solid #8a6d4b;background:${idx === 0 ? '#8a5a08' : '#f3e7ce'};color:${idx === 0 ? '#fff' : '#3a2e24'};font-weight:700;cursor:pointer;">${cat.short} (${list.length})</button>`;
     let rows = '';
     for (const [id, w] of list) {
       const notes = [];
@@ -710,8 +715,21 @@
       const lvlTag = w.free ? ' <span class="badge">Lv.1 初始</span>' : (w.reqLvl ? ` <span class="badge">Lv.${w.reqLvl}</span>` : '');
       rows += `<tr><td>${imgTag(w.icon, false)}<strong>${w.nameZh}</strong>${lvlTag}<br><code>${id}</code></td><td>${w.base}</td><td>${w.stat.toUpperCase()} ${w.mult}×${w.magMult ? `<br>MAG ${w.magMult}×` : ''}</td><td>${w.spd}s</td><td>${w.range}px</td><td>${notes.join(' / ')}${fx.length ? '<br>' + fx.join('<br>') : ''}${craftLine}</td></tr>`;
     }
-    weapCatWrap.innerHTML += `<h3>${cat.title}</h3><div class="tbl-wrap"><table><thead><tr><th>武器</th><th>基礎攻</th><th>倍率</th><th>攻速</th><th>距離</th><th>持握規則・特效・合成配方</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  }
+    weapPanelsHtml += `<div class="weap-cat-pane" data-wcat-pane="${cat.key}" style="${idx === 0 ? '' : 'display:none;'}"><h3>${cat.title}</h3><div class="tbl-wrap"><table><thead><tr><th>武器</th><th>基礎攻</th><th>倍率</th><th>攻速</th><th>距離</th><th>持握規則・特效・合成配方</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  });
+  weapTabsHtml += '</div>';
+  weapCatWrap.innerHTML = weapTabsHtml + weapPanelsHtml;
+  weapCatWrap.querySelectorAll('[data-wcat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.wcat;
+      weapCatWrap.querySelectorAll('[data-wcat]').forEach(b => {
+        const on = b.dataset.wcat === k;
+        b.style.background = on ? '#8a5a08' : '#f3e7ce';
+        b.style.color = on ? '#fff' : '#3a2e24';
+      });
+      weapCatWrap.querySelectorAll('[data-wcat-pane]').forEach(p => { p.style.display = p.dataset.wcatPane === k ? '' : 'none'; });
+    });
+  });
 
   const SET_DESC_ZH = {
     bone: '★ 骨頭 2 件套：受擊反彈 10% 傷害',

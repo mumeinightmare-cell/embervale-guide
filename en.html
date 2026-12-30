@@ -364,7 +364,7 @@
 <script src="js/materials.js?v=20261230n"></script>
 <script src="js/loot.js?v=20261230n"></script>
 <script src="js/recipes.js?v=20261230n"></script>
-<script src="js/crafting.js?v=20261230n"></script>
+<script src="js/crafting.js?v=20261231c"></script>
 <script src="js/dismantle.js?v=20261230n"></script>
 <script src="js/chest.js?v=20261230l"></script>
 
@@ -605,21 +605,26 @@
     return out;
   };
   const WEAP_CATS = [
-    { key: 'sword',     title: '⚔️ 1H Swords, Daggers & Axes' },
-    { key: 'twohand',   title: '🗡️ Two-Handed Greatswords' },
-    { key: 'bow',       title: '🏹 Bows (DEX Ranged)' },
-    { key: 'mag_staff', title: '🪄 Magic Staves (MAG)' },
-    { key: 'fth_staff', title: '✨ Holy Staves (FTH)' },
-    { key: 'shield',    title: '🛡️ Shields (Craftable Cap 35% DR)' },
-    { key: 'other',     title: '🔨 Clubs & Tools' },
+    { key: 'sword',     short: '⚔️ 1H Swords/Axes', title: '⚔️ 1H Swords & Axes' },
+    { key: 'dagger',    short: '🗡️ Daggers/Knives', title: '🗡️ Daggers & Throwing Knives (DEX)' },
+    { key: 'twohand',   short: '⚔️ 2H Greatswords', title: '⚔️ Two-Handed Greatswords' },
+    { key: 'bow',       short: '🏹 Bows',           title: '🏹 Bows (DEX Ranged)' },
+    { key: 'mag_staff', short: '🪄 MAG Staves',     title: '🪄 Magic Staves (MAG)' },
+    { key: 'fth_staff', short: '✨ FTH Staves',     title: '✨ Holy Staves (FTH)' },
+    { key: 'shield',    short: '🛡️ Shields',        title: '🛡️ Shields (Craftable Cap 35% DR)' },
+    { key: 'other',     short: '🔨 Clubs/Tools',    title: '🔨 Clubs & Tools' },
   ];
-  const classifyWeapon = (id, w) => w.isShield ? 'shield' : w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? (w.stat === 'fth' ? 'fth_staff' : 'mag_staff') : ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id) ? 'other' : 'sword';
-  const weapBuckets = { sword: [], twohand: [], bow: [], mag_staff: [], fth_staff: [], shield: [], other: [] };
+  const DAGGER_IDS = new Set(['goblin_daggers', 'spider_fang_dagger', 'warlord_fang_daggers', 'shell_dagger', 'rune_dagger']);
+  const classifyWeapon = (id, w) => w.isShield ? 'shield' : DAGGER_IDS.has(id) ? 'dagger' : w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? (w.stat === 'fth' ? 'fth_staff' : 'mag_staff') : ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id) ? 'other' : 'sword';
+  const weapBuckets = { sword: [], dagger: [], twohand: [], bow: [], mag_staff: [], fth_staff: [], shield: [], other: [] };
   for (const [id, w] of Object.entries(CRAFTING.WEAPON_ITEMS)) { if (w.hidden) continue; weapBuckets[classifyWeapon(id, w)].push([id, w]); }
   const weapCatWrap = document.getElementById('weapCatWrap');
-  for (const cat of WEAP_CATS) {
+  let weapTabsHtml = '<div class="sub-tabs" id="weapSubTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">';
+  let weapPanelsHtml = '';
+  WEAP_CATS.forEach((cat, idx) => {
     const list = weapBuckets[cat.key].slice().sort((a, b) => ((a[1].free ? 0 : (a[1].reqLvl || 1)) - (b[1].free ? 0 : (b[1].reqLvl || 1))) || ((a[1].base || 0) - (b[1].base || 0)));
-    if (!list.length) continue;
+    if (!list.length) return;
+    weapTabsHtml += `<button class="sub-tab${idx === 0 ? ' active' : ''}" data-wcat="${cat.key}" style="padding:6px 12px;border-radius:6px;border:1px solid #8a6d4b;background:${idx === 0 ? '#8a5a08' : '#f3e7ce'};color:${idx === 0 ? '#fff' : '#3a2e24'};font-weight:700;cursor:pointer;">${cat.short} (${list.length})</button>`;
     let rows = '';
     for (const [id, w] of list) {
       const notes = [];
@@ -633,8 +638,21 @@
       const lvlTag = w.free ? ' <span class="badge">Lv.1 Starter</span>' : (w.reqLvl ? ` <span class="badge">Lv.${w.reqLvl}</span>` : '');
       rows += `<tr><td>${imgTag(w.icon, false)}<strong>${w.nameEn}</strong>${lvlTag}<br><code>${id}</code></td><td>${w.base}</td><td>${w.stat.toUpperCase()} ${w.mult}×${w.magMult ? `<br>MAG ${w.magMult}×` : ''}</td><td>${w.spd}s</td><td>${w.range}px</td><td>${notes.join(' / ')}${fx.length ? '<br>' + fx.join('<br>') : ''}${craftLine}</td></tr>`;
     }
-    weapCatWrap.innerHTML += `<h3>${cat.title}</h3><div class="tbl-wrap"><table><thead><tr><th>Weapon</th><th>Base ATK</th><th>Scaling</th><th>Speed</th><th>Range</th><th>Grip, Perks &amp; Craft Recipe</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  }
+    weapPanelsHtml += `<div class="weap-cat-pane" data-wcat-pane="${cat.key}" style="${idx === 0 ? '' : 'display:none;'}"><h3>${cat.title}</h3><div class="tbl-wrap"><table><thead><tr><th>Weapon</th><th>Base ATK</th><th>Scaling</th><th>Speed</th><th>Range</th><th>Grip, Perks &amp; Craft Recipe</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  });
+  weapTabsHtml += '</div>';
+  weapCatWrap.innerHTML = weapTabsHtml + weapPanelsHtml;
+  weapCatWrap.querySelectorAll('[data-wcat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.wcat;
+      weapCatWrap.querySelectorAll('[data-wcat]').forEach(b => {
+        const on = b.dataset.wcat === k;
+        b.style.background = on ? '#8a5a08' : '#f3e7ce';
+        b.style.color = on ? '#fff' : '#3a2e24';
+      });
+      weapCatWrap.querySelectorAll('[data-wcat-pane]').forEach(p => { p.style.display = p.dataset.wcatPane === k ? '' : 'none'; });
+    });
+  });
 
   const SET_DESC_EN = {
     bone: '★ Bone 2pc Set: Reflect 10% damage taken back to attackers',

@@ -148,7 +148,7 @@
 <script src="js/materials.js?v=20261230n"></script>
 <script src="js/recipes.js?v=20261230n"></script>
 <script src="js/skills.js?v=20261230n"></script>
-<script src="js/crafting.js?v=20261230n"></script>
+<script src="js/crafting.js?v=20261231c"></script>
 <script>
 const SUPABASE_URL = 'https://fdkwzsplpjytbyzhihqt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_xW_YXMmVMo6sRW-WL6lNjg_vJayq3LW';
@@ -304,6 +304,36 @@ async function startVerifyFlow() {
   } catch (e) {
     showToast('⚠️ Connection error: ' + e.message, true);
   }
+}
+
+let webGripMode = '1h'; // '1h' | '2h' | 'dual'
+let dualPickFirst = null;
+function setWebGrip(mode) {
+  webGripMode = mode;
+  dualPickFirst = null;
+  renderBagTab();
+}
+function clickWeaponCard(id) {
+  if (webGripMode === '2h') {
+    copyCmd('!equip 2h ' + id);
+    return;
+  }
+  if (webGripMode === 'dual') {
+    if (!dualPickFirst) {
+      dualPickFirst = id;
+      const m = getItemMeta(id);
+      showToast(`⚔️ Main hand selected: "${m.name}" — now click your 2nd weapon or shield!`);
+      renderBagTab();
+    } else {
+      const w1 = dualPickFirst;
+      dualPickFirst = null;
+      const cmd = (w1 === id) ? ('!equip 2 ' + w1) : ('!equip ' + w1 + ' ' + id);
+      copyCmd(cmd);
+      renderBagTab();
+    }
+    return;
+  }
+  copyCmd('!equip ' + id);
 }
 
 function toggleWebCtrlMode() {
@@ -671,15 +701,18 @@ function renderBagTab() {
     </div>`;
   }).join('') : `<div class="empty">No materials or potions in bag yet.</div>`;
 
-  const renderGearGrid = (list, emptyTxt) => list.length ? `<div class="item-grid">` + list.map(([id, qty]) => {
+  const renderGearGrid = (list, emptyTxt, isWeapon = false) => list.length ? `<div class="item-grid">` + list.map(([id, qty]) => {
     const m = getItemMeta(id);
     const isEq = equippedSet.has(id);
+    const isPicked = isWeapon && webGripMode === 'dual' && dualPickFirst === id;
     const cmd = '!equip ' + id;
-    return `<div class="item-card" style="${isEq ? 'border-color:rgba(74,222,128,0.65);' : ''}cursor:pointer;" onclick="copyCmd('${esc(cmd)}')" title="Click to run/copy ${esc(cmd)}">
+    const clickAttr = isWeapon ? `clickWeaponCard('${esc(id)}')` : `copyCmd('${esc(cmd)}')`;
+    const borderCss = isPicked ? 'border-color:#f5c26b;box-shadow:0 0 0 1px #f5c26b;' : (isEq ? 'border-color:rgba(74,222,128,0.65);' : '');
+    return `<div class="item-card" style="${borderCss}cursor:pointer;" onclick="${clickAttr}" title="${isWeapon ? 'Click to equip weapon' : 'Click to run/copy ' + esc(cmd)}">
       ${m.icon ? `<img src="${esc(m.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;font-size:14px;">⚔️</div>`}
       <div class="item-meta">
         <div class="item-name" title="${esc(m.name)}">${esc(m.name)}</div>
-        <div class="item-sub">${isEq ? `<span style="color:var(--green);font-weight:700;">EQUIPPED</span> <span style="color:var(--gold);font-weight:700;">x${qty}</span>` : `<span style="color:var(--muted);">x${qty}</span>`}</div>
+        <div class="item-sub">${isPicked ? `<span style="color:var(--gold);font-weight:700;">MAIN HAND · x${qty}</span>` : (isEq ? `<span style="color:var(--green);font-weight:700;">EQUIPPED</span> <span style="color:var(--gold);font-weight:700;">x${qty}</span>` : `<span style="color:var(--muted);">x${qty}</span>`)}</div>
       </div>
     </div>`;
   }).join('') + `</div>` : `<div style="color:var(--muted);font-size:13px;padding:6px 0 12px;">${emptyTxt}</div>`;
@@ -714,8 +747,16 @@ function renderBagTab() {
       </div>
       <div class="card">
         <h2>🛡️ Gear Inventory (${totalGearCount}) <small style="font-size:11px;color:var(--muted);">${webCtrlMode === 'exec' ? 'Click to equip directly (no chat spam)' : 'Click to copy !equip'}</small></h2>
-        <div style="font-size:12px;font-weight:700;color:#fca5a5;margin:4px 0 8px;">⚔️ Weapons (${weapons.length})</div>
-        ${renderGearGrid(weapons, 'No weapons')}
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 8px;">
+          <div style="font-size:12px;font-weight:700;color:#fca5a5;">⚔️ Weapons (${weapons.length})</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button class="cmd-pill" style="${webGripMode==='1h'?'border-color:#4ade80;color:#4ade80;':''}" onclick="setWebGrip('1h')">⚔️ 1H</button>
+            <button class="cmd-pill" style="${webGripMode==='2h'?'border-color:#4ade80;color:#4ade80;':''}" onclick="setWebGrip('2h')">✌️ 2H</button>
+            <button class="cmd-pill" style="${webGripMode==='dual'?'border-color:#f5c26b;color:#f5c26b;':''}" onclick="setWebGrip('dual')">⚔️⚔️ Dual/Mix (Pick 2)</button>
+          </div>
+        </div>
+        ${webGripMode === 'dual' ? `<div style="font-size:12px;color:#fde047;margin-bottom:8px;">${dualPickFirst ? `Main Hand: <strong>${esc(getItemMeta(dualPickFirst).name)}</strong> → click 2nd weapon/shield (click same = dual ×2)` : 'Dual Mode: click 1st weapon (Main Hand) then 2nd weapon/shield (Offhand)!'}</div>` : ''}
+        ${renderGearGrid(weapons, 'No weapons', true)}
         <div style="font-size:12px;font-weight:700;color:#93c5fd;margin:14px 0 8px;">🛡️ Armors (${armors.length})</div>
         ${renderGearGrid(armors, 'No armors yet')}
         <div style="font-size:12px;font-weight:700;color:#d8b4fe;margin:14px 0 8px;">💍 Accessories (${accessories.length})</div>
