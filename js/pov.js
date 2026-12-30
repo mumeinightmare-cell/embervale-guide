@@ -70,6 +70,14 @@ window.POV_VIEW = (() => {
     return (im.complete && im.naturalWidth > 0) ? im : null;
   }
 
+  function getGearIcon(id) {
+    if (!id || typeof CRAFTING === 'undefined') return '';
+    const src = (CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id])
+      || (CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id])
+      || (CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id]);
+    return (src && src.icon) ? src.icon : '';
+  }
+
   let active = false;
   let ws = null;
   let wsChannel = '';
@@ -180,6 +188,7 @@ window.POV_VIEW = (() => {
           cur.tx = h.x; cur.ty = h.y;
           cur.hp = h.hp; cur.mhp = h.mhp; cur.d = h.d; cur.f = h.f;
           cur.p = h.p; cur.c = h.c; cur.lvl = h.lvl; cur.t = h.t; cur.n = h.n; cur.a = h.a;
+          if (Array.isArray(h.g)) cur.g = h.g;
         }
       }
     }
@@ -504,19 +513,59 @@ window.POV_VIEW = (() => {
       ctx.ellipse(h.x, h.y + 1.5, 5.5, 2.3, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Pixel chibi hero silhouette
+      // Pixel chibi hero + live equipped armor/helmet/weapons!
       ctx.save();
       if (h.d) ctx.globalAlpha = 0.45;
-      // Body
-      ctx.fillStyle = h.c || (isMe ? '#f5c26b' : '#38bdf8');
-      ctx.fillRect(h.x - 3.5, h.y - 8, 7, 7);
-      ctx.strokeStyle = isMe ? '#fef08a' : '#0f172a';
-      ctx.lineWidth = 0.9;
-      ctx.strokeRect(h.x - 3.5, h.y - 8, 7, 7);
-      // Head
+      const g = Array.isArray(h.g) ? h.g : [];
+      const [gWpn, gOff, gHead, gBody, gLegs] = g;
+      const facing = (h.f || 1) < 0 ? -1 : 1;
+
+      // Off-hand weapon / shield (drawn behind/side)
+      const offImg = getImg(getGearIcon(gOff));
+      if (offImg) {
+        ctx.save();
+        ctx.translate(h.x - facing * 6.5, h.y - 5.5);
+        if (facing < 0) ctx.scale(-1, 1);
+        ctx.drawImage(offImg, -5, -5, 10, 10);
+        ctx.restore();
+      }
+
+      // Legs / Body
+      const legsImg = getImg(getGearIcon(gLegs));
+      if (legsImg) {
+        ctx.drawImage(legsImg, h.x - 4, h.y - 4.5, 8, 5.5);
+      }
+      const bodyImg = getImg(getGearIcon(gBody));
+      if (bodyImg) {
+        ctx.drawImage(bodyImg, h.x - 5, h.y - 10, 10, 9);
+      } else {
+        ctx.fillStyle = h.c || (isMe ? '#f5c26b' : '#38bdf8');
+        ctx.fillRect(h.x - 3.5, h.y - 8, 7, 7);
+        ctx.strokeStyle = isMe ? '#fef08a' : '#0f172a';
+        ctx.lineWidth = 0.9;
+        ctx.strokeRect(h.x - 3.5, h.y - 8, 7, 7);
+      }
+
+      // Head + equipped Helmet overlay
       ctx.fillStyle = '#fde68a';
       ctx.fillRect(h.x - 3, h.y - 13, 6, 5);
+      ctx.strokeStyle = isMe ? '#fef08a' : '#0f172a';
+      ctx.lineWidth = 0.8;
       ctx.strokeRect(h.x - 3, h.y - 13, 6, 5);
+      const headImg = getImg(getGearIcon(gHead));
+      if (headImg) {
+        ctx.drawImage(headImg, h.x - 4.5, h.y - 16.5, 9, 8.5);
+      }
+
+      // Main-hand weapon (drawn in front hand, oriented by facing)
+      const wpnImg = getImg(getGearIcon(gWpn));
+      if (wpnImg) {
+        ctx.save();
+        ctx.translate(h.x + facing * 6.5, h.y - 6);
+        if (facing < 0) ctx.scale(-1, 1);
+        ctx.drawImage(wpnImg, -5.5, -6.5, 11, 11);
+        ctx.restore();
+      }
       ctx.restore();
 
       // HP bar
@@ -542,25 +591,55 @@ window.POV_VIEW = (() => {
 
     ctx.restore();
 
-    // Corner mini HUD overlay (player HP bar)
+    // Corner mini HUD overlay (player HP bar + live 6-slot equipped gear strip)
     const hpPct = Math.max(0, Math.min(1, (me.hp || 0) / Math.max(1, me.mhp || 1)));
-    ctx.fillStyle = 'rgba(11, 16, 32, 0.78)';
-    ctx.fillRect(10, 10, 210, 42);
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+    const myGear = Array.isArray(me.g) ? me.g : [
+      (sel && sel.gear && sel.gear.weapon) || (sel && sel.weapon) || '',
+      (sel && sel.gear && sel.gear.offhand) || '',
+      (sel && sel.gear && sel.gear.head) || '',
+      (sel && sel.gear && sel.gear.body) || '',
+      (sel && sel.gear && sel.gear.legs) || '',
+      (sel && sel.gear && sel.gear.accessory) || '',
+    ];
+    ctx.fillStyle = 'rgba(11, 16, 32, 0.82)';
+    ctx.fillRect(10, 10, 214, 78);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.38)';
     ctx.lineWidth = 1;
-    ctx.strokeRect(10, 10, 210, 42);
+    ctx.strokeRect(10, 10, 214, 78);
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'left';
     ctx.fillStyle = '#fde047';
     ctx.fillText(`${me.n}  Lv.${me.lvl || 1}`, 18, 26);
     ctx.fillStyle = '#1e293b';
-    ctx.fillRect(18, 33, 194, 11);
+    ctx.fillRect(18, 32, 198, 11);
     ctx.fillStyle = me.d ? '#ef4444' : '#22c55e';
-    ctx.fillRect(18, 33, 194 * hpPct, 11);
+    ctx.fillRect(18, 32, 198 * hpPct, 11);
     ctx.font = 'bold 10px sans-serif';
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'center';
-    ctx.fillText(me.d ? (isEn ? 'DOWN' : '倒地') : `HP ${me.hp} / ${me.mhp}`, 115, 42);
+    ctx.fillText(me.d ? (isEn ? 'DOWN' : '倒地') : `HP ${me.hp} / ${me.mhp}`, 117, 41);
+
+    // 6-slot equipped gear strip (Main | Off | Head | Body | Legs | Acc)
+    const slotLabels = isEn ? ['W1', 'W2', 'HD', 'BD', 'LG', 'AC'] : ['主', '副', '頭', '身', '腿', '飾'];
+    ctx.imageSmoothingEnabled = false;
+    for (let i = 0; i < 6; i++) {
+      const sx = 18 + i * 33;
+      const sy = 49;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.fillRect(sx, sy, 29, 29);
+      ctx.strokeStyle = myGear[i] ? 'rgba(250, 204, 21, 0.55)' : 'rgba(100, 116, 139, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(sx, sy, 29, 29);
+      const gi = getImg(getGearIcon(myGear[i]));
+      if (gi) {
+        ctx.drawImage(gi, sx + 2, sy + 2, 25, 25);
+      } else {
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillStyle = '#64748b';
+        ctx.textAlign = 'center';
+        ctx.fillText(slotLabels[i], sx + 14.5, sy + 18);
+      }
+    }
   }
 
   function drawCenterNotice(ctx, W, H, text) {
