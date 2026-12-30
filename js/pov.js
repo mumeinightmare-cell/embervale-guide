@@ -23,7 +23,7 @@ window.POV_VIEW = (() => {
   // World Boss location markers shown on every big map in My POV
   const WORLD_BOSS_MARKERS = {
     overworld: [
-      { x: -610, y: -158, zh: '👑 遠古森靈巨樹 Lv.56', en: '👑 Ancient World Treant Lv.56', col: '#4ade80' },
+      { x: -465, y: -589, zh: '👑 遠古森靈巨樹 Lv.56', en: '👑 Ancient World Treant Lv.56', col: '#4ade80' },
       { x: 825,  y: -210, zh: '👑 礦石蠍王 Lv.26',     en: '👑 Ore Scorpion Lv.26',         col: '#f59e0b' },
       { x: 1113, y: -480, zh: '👑 熔岩鰻 (!summon)',    en: '👑 Lava Eel (!summon)',         col: '#fb923c' },
     ],
