@@ -300,7 +300,7 @@ const CRAFTING = (() => {
     tidal_pearl_necklace: {
       nameZh: '潮汐珍珠項鍊', nameEn: 'TIDAL PEARL NECKLACE',
       aliases: ['潮汐珍珠項鍊', '潮汐項鍊', '珍珠項鍊', 'tidal pearl necklace', 'tidal_pearl_necklace'],
-      slot: 'accessory', icon: 'assets/materials/tidal_pearl.png',
+      slot: 'accessory', icon: 'assets/accessories/tidal_pearl_necklace.png',
       bonus: { fth: 5 },
       healMult: 1.12,
       healGrantDrPct: 0.30,
@@ -310,7 +310,7 @@ const CRAFTING = (() => {
     heart_emblem: {
       nameZh: '心臟徽章', nameEn: 'HEART EMBLEM',
       aliases: ['心臟徽章', 'heart emblem', 'heart_emblem'],
-      slot: 'accessory', icon: 'assets/materials/kraken_heart.png',
+      slot: 'accessory', icon: 'assets/accessories/heart_emblem.png',
       onHitHealPct: 0.01,
       dropLocation: '深淵海域合成（屬性水晶×20 + 深淵海怪之心×1 + 雷核×1 + 黑曜神核×2 + 熔岩鰻心臟×1 + 酋長徽章×2 + 75,000G）',
     },
