@@ -112,6 +112,17 @@ const MATERIALS = (() => {
     lost_necklace:            { zh: '失落的項鍊',   en: 'LOST NECKLACE',            category: 'raid',      col: '#c084fc', icon: 'assets/materials/lost_necklace.png', maxOwned: 1 },
     infernal_bow:             { zh: '煉獄弓',       en: 'INFERNAL BOW',             category: 'weapon',    col: '#ef4444', icon: 'assets/weapons/bow/bow_infernal.png' },
     seraph_cloak:             { zh: '熾天使斗篷',   en: 'SERAPH CLOAK',             category: 'accessory', col: '#f59e0b', icon: 'assets/accessories/seraph_cloak.png' },
+    // Abyssal Sea (Lv.52-58)
+    sea_ore_raw:              { zh: '海礦原石',     en: 'RAW SEA ORE',              category: 'gather',    col: '#38bdf8', icon: 'assets/materials/sea_ore_raw.png' },
+    sea_ore:                  { zh: '海礦石',       en: 'SEA ORE',                  category: 'refined',   col: '#0ea5e9', icon: 'assets/materials/sea_ore.png' },
+    abyssal_scale:            { zh: '深海鱗片',     en: 'ABYSSAL SCALE',            category: 'monster',   col: '#22d3ee', icon: 'assets/materials/abyssal_scale.png' },
+    tidal_pearl:              { zh: '潮汐珍珠',     en: 'TIDAL PEARL',              category: 'monster',   col: '#67e8f9', icon: 'assets/materials/tidal_pearl.png' },
+    sea_demon_core:           { zh: '深海魔核',     en: 'SEA DEMON CORE',           category: 'monster',   col: '#6366f1', icon: 'assets/materials/sea_demon_core.png' },
+    tattered_trident:         { zh: '破爛三叉戟',   en: 'TATTERED TRIDENT',         category: 'weapon',    col: '#38bdf8', icon: 'assets/weapons/1h/1h_sword_sea_ore.png' },
+    murloc_bow:               { zh: '魚人骨弓',     en: 'MURLOC BONE BOW',          category: 'weapon',    col: '#38bdf8', icon: 'assets/weapons/bow/bow_sea_ore.png' },
+    murloc_holy_staff:        { zh: '潮汐祭師聖杖', en: 'TIDE PRIEST HOLY STAFF',   category: 'weapon',    col: '#67e8f9', icon: 'assets/weapons/staff/staff_sea_ore.png' },
+    sea_baron_armor:          { zh: '海魔領主重甲', en: 'SEA BARON ARMOR',          category: 'armor',     col: '#6366f1', icon: 'assets/armors/body/body_carapace.png' },
+    kraken_heart_charm:       { zh: '深淵海怪之心', en: 'KRAKEN HEART CHARM',       category: 'accessory', col: '#818cf8', icon: 'assets/accessories/thunder_core_necklace.png' },
     // Dismantle / Salvage Exclusive Materials
     bone_dust:                { zh: '骨粉',         en: 'BONE DUST',                category: 'dismantle', col: '#e5ddd0', icon: 'assets/materials/bone_dust.png' },
     bone_essence:             { zh: '骨粉精華',     en: 'BONE ESSENCE',             category: 'dismantle', col: '#fef08a', icon: 'assets/materials/bone_essence.png' },

@@ -231,6 +231,9 @@
     <h3 style="margin-top:8px;">🩸 Blood Cult Sanctum Map (Lv.56 – Lv.62 · !blood)</h3>
     <img class="map-img" src="assets/maps/blood_cult_map.jpg" alt="Blood Cult Sanctum Map" style="margin-bottom:14px;">
 
+    <h3 style="margin-top:8px;">🌊 Abyssal Sea Map (Lv.52 – Lv.58 · !sea / !tp sea · NE Reef !mine Raw Sea Ore)</h3>
+    <img class="map-img" src="assets/maps/sea_realm_map.jpg" alt="Abyssal Sea Map" style="margin-bottom:14px;">
+
     <div class="grid-2" style="margin-bottom:14px;">
       <div class="card-mini"><h4>🌿 Region 1: Starter Village &amp; Swamp (Lv.1 – Lv.10)</h4><small>Campfire, Wandering Trader, gathering nodes, starter mobs, and Stone Golem. Portal: Swamp Ruins (Lv.15).</small></div>
       <div class="card-mini"><h4>⛰️ Region 2: Ironpeak Mine (Lv.15 – Lv.35)</h4><small>Command: <code>!mountain [top|mid|bot]</code>. Rich in Mithril Ore, Spider Carapace/Silk, Crystal Cores &amp; Lv.35 Ore Scorpion Boss. Portal: Ironpeak Cavern (Lv.40).</small></div>
@@ -238,6 +241,7 @@
       <div class="card-mini"><h4>🌳 Region 4: Northern Ancient Grove (Lv.36 – Lv.47)</h4><small>Command: <code>!grove [top|mid|bot]</code>. Neutral mobs (retaliate when hit); 3 Lv.47 Treant Elders guard top/mid/bot. Portal: Corrupted Forest (Lv.45).</small></div>
       <div class="card-mini"><h4>🌋 Region 5: Obsidian Volcanic Rift (Lv.48 – Lv.54)</h4><small>Command: <code>!lava [top|mid|bot]</code> / <code>!tp lava</code>. Regional ×3 Terrain Burn (mitigate via <code>!use cooling_tonic</code>); summon Lv.54 Lava Eel via <code>!summon lava_eel</code>.</small></div>
       <div class="card-mini"><h4>🩸 Region 6: Blood Cult Sanctum (Lv.56 – Lv.62)</h4><small>Command: <code>!blood [top|mid|bot]</code> / <code>!tp blood</code> (enter via North Dark Abyss Portal). Open endgame hunting zone with 3 Lv.61 Blood Bishops &amp; Lv.62 Arch Blood Demon.</small></div>
+      <div class="card-mini"><h4>🌊 Region 7: Abyssal Sea (Lv.52 – Lv.58)</h4><small>Command: <code>!sea</code> / <code>!tp sea</code> (enter via Campfire Blue Sea Portal). Open seabed zone — NE reef crystals allow <code>!mine</code> for Raw Sea Ore; mobs currently drop Gold &amp; XP only.</small></div>
     </div>
 
     <h2>🎯 Category Common Drops (Inherited Automatically)</h2>
@@ -352,15 +356,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230f"></script>
-<script src="js/skills.js?v=20261230f"></script>
-<script src="assets/enemies/enemies_assets.js?v=20261230f"></script>
-<script src="js/materials.js?v=20261230f"></script>
-<script src="js/loot.js?v=20261230f"></script>
-<script src="js/recipes.js?v=20261230f"></script>
-<script src="js/crafting.js?v=20261230f"></script>
-<script src="js/dismantle.js?v=20261230f"></script>
-<script src="js/chest.js?v=20261230f"></script>
+<script src="js/util.js?v=20261230h"></script>
+<script src="js/skills.js?v=20261230h"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230h"></script>
+<script src="js/materials.js?v=20261230h"></script>
+<script src="js/loot.js?v=20261230h"></script>
+<script src="js/recipes.js?v=20261230h"></script>
+<script src="js/crafting.js?v=20261230h"></script>
+<script src="js/dismantle.js?v=20261230h"></script>
+<script src="js/chest.js?v=20261230h"></script>
 
 <script>
 (() => {
@@ -458,8 +462,37 @@
         { id: 'arch_blood_demon', en: 'Arch Blood Demon Boss (Lv.62 · HP 42,000 / ATK 880 / DEF 780 · AoE 45px · Death Blast 1,000)', src: 'assets/enemies/blood_cult/arch_blood_demon.png', goldText: '900 G · 18,000 XP', note: 'East Altar Boss · KB Immune · 20% Phys & 30% Mag DR · 2% Lifesteal · 1,000 indiscriminate death blast (r=65px)' },
       ],
     },
+    {
+      title: '🌊 Region 7: Abyssal Sea (Lv.52 – Lv.58 · !sea / !tp sea · NE Reef !mine Raw Sea Ore · Gold + XP Only for now)',
+      mobs: [
+        { id: 'tidehunter',       en: 'Tidehunter (Lv.52–54 · Melee Murloc)', src: 'assets/enemies/sea/tidehunter.png' },
+        { id: 'sahuagin_guard',   en: 'Sahuagin Guard (Lv.53–55 · Heavy Tank Murloc)', src: 'assets/enemies/sea/sahuagin_guard.png' },
+        { id: 'murloc_berserker', en: 'Murloc Berserker (Lv.53–55 · Fast Melee)', src: 'assets/enemies/sea/murloc_berserker.png' },
+        { id: 'murloc_slinger',   en: 'Murloc Slinger (Lv.52–54 · Ranged 64px)', src: 'assets/enemies/sea/murloc_berserker.png' },
+        { id: 'murloc_archer',    en: 'Murloc Archer (Lv.53–55 · Ranged 76px · 10% Murloc Bow)', src: 'assets/enemies/sea/tidehunter.png' },
+        { id: 'murloc_priest',    en: 'Murloc Priest (Lv.54–56 · Heals Ally 12%/5s · 1.5% Holy Staff)', src: 'assets/enemies/sea/deep_summoner.png' },
+        { id: 'deep_summoner',    en: 'Deep Summoner (Lv.54–56 · Ranged Caster 72px)', src: 'assets/enemies/sea/deep_summoner.png' },
+        { id: 'sahuagin_baron',   en: 'Sahuagin Baron Elite ×2 (Lv.57 · AoE 32px · Drops Sea Baron Armor)', src: 'assets/enemies/sea/sahuagin_baron.png' },
+        { id: 'kraken',           en: 'Kraken World Boss (Lv.58 · AoE 48px · Drops Tidal Pearl, Sea Demon Core & 5% Kraken Heart Charm)', src: 'assets/enemies/sea/kraken.png' },
+      ],
+    },
   ];
 
+  const splitMobLabel = (label, extraNote) => {
+    const m = /^([^(]+?)\s*\(([^)]+)\)\s*$/.exec(label || '');
+    let cleanName = label || '';
+    const traitParts = [];
+    if (m) {
+      const base = m[1].trim();
+      const segs = m[2].split('·').map(s => s.trim()).filter(Boolean);
+      const lvSegs = segs.filter(s => /^Lv\.?/i.test(s));
+      const otherSegs = segs.filter(s => !/^Lv\.?/i.test(s));
+      cleanName = lvSegs.length ? `${base} (${lvSegs.join(' · ')})` : base;
+      if (otherSegs.length) traitParts.push(otherSegs.join(' · '));
+    }
+    if (extraNote && !traitParts.some(t => t.includes(extraNote))) traitParts.push(extraNote);
+    return { cleanName, traits: traitParts.join(' · ') || '—' };
+  };
   const regionWrap = document.getElementById('regionLootWrap');
   const eaCanvases = [];
   for (const reg of MOB_REGIONS) {
@@ -467,13 +500,14 @@
     for (const mob of reg.mobs) {
       const merged = LOOT.getTable({ enemyId: mob.id, type: mob.id });
       const g = mob.goldText || (merged && merged.gold ? `${merged.gold[0]}–${merged.gold[1]} G` : '—');
-      const dStr = merged && merged.drops.length ? merged.drops.map(fmtDrop).join('<br>') : (mob.note ? `<small>${mob.note}</small>` : '<small>(No unique drops)</small>');
+      const dStr = merged && merged.drops.length ? merged.drops.map(fmtDrop).join('<br>') : '<small style="color:#7c5e3c;">(Gold &amp; XP only)</small>';
+      const { cleanName, traits } = splitMobLabel(mob.en, mob.note);
       let spriteHtml = '';
       if (mob.src) spriteHtml = `<img class="mob-px" src="${mob.src}" alt="">`;
       else { const cid = 'ea_' + mob.id; spriteHtml = `<canvas id="${cid}" class="mob-px" width="32" height="32"></canvas>`; eaCanvases.push({ cid, id: mob.id }); }
-      rows += `<tr><td><div class="mob-cell">${spriteHtml}<div><strong>${mob.en}</strong><br><code>${mob.id}</code></div></div></td><td style="white-space:nowrap">${g}</td><td>${dStr}</td></tr>`;
+      rows += `<tr><td><div class="mob-cell">${spriteHtml}<div><strong>${cleanName}</strong><br><code>${mob.id}</code></div></div></td><td style="white-space:nowrap">${g}</td><td>${dStr}</td><td><small>${traits}</small></td></tr>`;
     }
-    regionWrap.innerHTML += `<h3>${reg.title}</h3><div class="tbl-wrap"><table><thead><tr><th style="width:34%">Monster</th><th style="width:12%">Gold</th><th>Drops &amp; Rates (incl. Category Drops)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    regionWrap.innerHTML += `<h3>${reg.title}</h3><div class="tbl-wrap"><table><thead><tr><th style="width:24%">Monster</th><th style="width:12%">Gold</th><th style="width:34%">Drops &amp; Rates (incl. Category Drops)</th><th style="width:30%">Skills / Effects / Traits</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   if (typeof ENEMIES_ART !== 'undefined' && ENEMIES_ART.load) {
     ENEMIES_ART.load('assets/enemies/').then(() => {
@@ -694,10 +728,19 @@
       craftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(p.icon, false)}<div><strong>${p.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge red">Superior Potion</span></td><td><small>(Recipe not opened yet)</small></td><td>${eff}</td></tr>`;
     }
   }
+  const findDisIcon = id => {
+    const m = MATERIALS.get(id); if (m && m.icon) return m.icon;
+    const w = CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id]; if (w && w.icon) return w.icon;
+    const a = CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id]; if (a && a.icon) return a.icon;
+    const ac = CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id]; if (ac && ac.icon) return ac.icon;
+    const r = CRAFTING.RECIPES && CRAFTING.RECIPES[id]; if (r && r.icon) return r.icon;
+    return '';
+  };
   const disBody = document.getElementById('disBody');
   for (const [id, r] of Object.entries(DISMANTLE.RULES)) {
     const qtyNote = (r.inputQty && r.inputQty > 1) ? ` <span class="badge gold">Consumes ×${r.inputQty}</span>` : '';
-    disBody.innerHTML += `<tr><td><strong>${r.nameEn || id}</strong> <code>${id}</code>${qtyNote}</td><td><span class="badge">${r.kind}</span></td><td>${(r.outputs || []).map(fmtDrop).join('<br>')}</td></tr>`;
+    const ico = findDisIcon(id);
+    disBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${ico ? imgTag(ico, false) : ''}<div><strong>${r.nameEn || id}</strong>${qtyNote}<br><code>${id}</code></div></div></td><td><span class="badge">${r.kind}</span></td><td>${(r.outputs || []).map(fmtDrop).join('<br>')}</td></tr>`;
   }
   const matBody = document.getElementById('matBody');
   for (const [id, m] of Object.entries(MATERIALS.LIST)) {

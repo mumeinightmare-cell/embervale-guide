@@ -309,6 +309,8 @@
 
     <h3 style="margin-top:8px;">🩸 鮮血教團領地地圖・BLOOD CULT SANCTUM（Lv.56 – Lv.62｜!blood / !鮮血）</h3>
     <img class="map-img" src="assets/maps/blood_cult_map.jpg" alt="Blood Cult Sanctum Map" style="margin-bottom:14px;">
+    <h3 style="margin:6px 0 8px;">🌊 深淵海域地圖（Abyssal Sea・Lv.52–58｜!sea / !tp sea）</h3>
+    <img class="map-img" src="assets/maps/sea_realm_map.jpg" alt="Abyssal Sea Map" style="margin-bottom:14px;">
 
     <div class="grid-2" style="margin-bottom:14px;">
       <div class="card-mini"><h4>🌿 第 1 區：新手村／沼澤地帶（Lv.1 – Lv.10）</h4><small>營地篝火、流浪商人、伐木／挖礦／釣魚點、新手怪與沼澤石魔像。副本傳送門：沼澤遺跡 (Lv.15)。</small></div>
@@ -432,15 +434,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230f"></script>
-<script src="js/skills.js?v=20261230f"></script>
-<script src="assets/enemies/enemies_assets.js?v=20261230f"></script>
-<script src="js/materials.js?v=20261230f"></script>
-<script src="js/loot.js?v=20261230f"></script>
-<script src="js/recipes.js?v=20261230f"></script>
-<script src="js/crafting.js?v=20261230f"></script>
-<script src="js/dismantle.js?v=20261230f"></script>
-<script src="js/chest.js?v=20261230f"></script>
+<script src="js/util.js?v=20261230h"></script>
+<script src="js/skills.js?v=20261230h"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230h"></script>
+<script src="js/materials.js?v=20261230h"></script>
+<script src="js/loot.js?v=20261230h"></script>
+<script src="js/recipes.js?v=20261230h"></script>
+<script src="js/crafting.js?v=20261230h"></script>
+<script src="js/dismantle.js?v=20261230h"></script>
+<script src="js/chest.js?v=20261230h"></script>
 
 <script>
 (() => {
@@ -549,23 +551,52 @@
         { id: 'arch_blood_demon', zh: '鮮血大惡魔 區域Boss (Lv.62｜HP 42,000 / ATK 880 / DEF 780｜AOE 45px｜20%物減+30%魔減+2%吸血｜死亡自爆1000)', src: 'assets/enemies/blood_cult/arch_blood_demon.png', goldText: '900 G · 18,000 XP', note: '盤踞東祭壇；免擊退・20% 物減＋30% 魔減＋2% 吸血・死亡 65px 不分敵我自爆 1,000 傷' },
       ],
     },
+    {
+      title: '🌊 第 7 區：深淵海域・ABYSSAL SEA（Lv.52 – Lv.58｜!sea / !tp sea｜礁岩 !mine 採海礦原石｜目前僅掉金幣＋經驗）',
+      mobs: [
+        { id: 'tidehunter',       zh: '潮汐獵手 (Lv.52–54｜近戰魚人)', src: 'assets/enemies/sea/tidehunter.png' },
+        { id: 'sahuagin_guard',   zh: '重甲魚人 (Lv.53–55｜高防近戰魚人)', src: 'assets/enemies/sea/sahuagin_guard.png' },
+        { id: 'murloc_berserker', zh: '魚人狂戰士 (Lv.53–55｜高速近戰魚人)', src: 'assets/enemies/sea/murloc_berserker.png' },
+        { id: 'murloc_slinger',   zh: '魚人投石手 (Lv.52–54｜遠程 64px)', src: 'assets/enemies/sea/murloc_berserker.png' },
+        { id: 'murloc_archer',    zh: '魚人弓手 (Lv.53–55｜遠程 76px｜10% 掉魚人骨弓)', src: 'assets/enemies/sea/tidehunter.png' },
+        { id: 'murloc_priest',    zh: '魚人祭師 (Lv.54–56｜每5秒補血12%｜1.5% 掉潮汐祭師聖杖)', src: 'assets/enemies/sea/deep_summoner.png' },
+        { id: 'deep_summoner',    zh: '深海喚潮者 (Lv.54–56｜遠程法師 72px)', src: 'assets/enemies/sea/deep_summoner.png' },
+        { id: 'sahuagin_baron',   zh: '海魔領主 精英×2 (Lv.57｜AOE 32px・免擊退｜掉海魔領主重甲)', src: 'assets/enemies/sea/sahuagin_baron.png' },
+        { id: 'kraken',           zh: 'Kraken 區域野王 (Lv.58｜AOE 48px・免擊退｜必掉潮汐珍珠＋深海魔核＋5% 深淵海怪之心)', src: 'assets/enemies/sea/kraken.png' },
+      ],
+    },
   ];
 
   const regionWrap = document.getElementById('regionLootWrap');
   const eaCanvases = [];
+  function splitMobLabel(raw, note) {
+    // Extract clean "Name (Lv.xx)" vs traits/skills into separate rightmost column!
+    let name = raw, traits = note || '';
+    const m = raw.match(/^([^(（]+)[(（]([^)）]+)[)）]$/);
+    if (m) {
+      const base = m[1].trim();
+      const parts = m[2].split(/[｜|・]/).map(s => s.trim()).filter(Boolean);
+      const lvlPart = parts.find(p => /^Lv\./i.test(p)) || '';
+      const extra = parts.filter(p => p !== lvlPart);
+      name = lvlPart ? `${base} (${lvlPart})` : base;
+      if (extra.length) traits = traits ? (extra.join('｜') + '；' + traits) : extra.join('｜');
+    }
+    return { name, traits: traits || '—' };
+  }
   for (const reg of MOB_REGIONS) {
     let rows = '';
     for (const mob of reg.mobs) {
       const merged = LOOT.getTable({ enemyId: mob.id, type: mob.id });
       const g = mob.goldText || (merged && merged.gold ? `${merged.gold[0]}–${merged.gold[1]} G` : '—');
-      const dStr = merged && merged.drops.length ? merged.drops.map(fmtDrop).join('<br>') : (mob.note ? `<small>${mob.note}</small>` : '<small>（無專屬掉落）</small>');
+      const dStr = merged && merged.drops.length ? merged.drops.map(fmtDrop).join('<br>') : '<small style="color:#6b5c49;">（目前僅掉金幣＋經驗）</small>';
+      const info = splitMobLabel(mob.zh, mob.note);
       let spriteHtml = '';
       if (mob.src) spriteHtml = `<img class="mob-px" src="${encodeURI(mob.src)}" alt="">`;
       else if (mob.kind === 'starter') spriteHtml = `<img class="mob-px" src="${makeStarterSprite(mob.id)}" alt="">`;
       else { const cid = 'ea_' + mob.id; spriteHtml = `<canvas id="${cid}" class="mob-px" width="32" height="32"></canvas>`; eaCanvases.push({ cid, id: mob.id }); }
-      rows += `<tr><td><div class="mob-cell">${spriteHtml}<div><strong>${mob.zh}</strong><br><code>${mob.id}</code></div></div></td><td style="white-space:nowrap">${g}</td><td>${dStr}</td></tr>`;
+      rows += `<tr><td><div class="mob-cell">${spriteHtml}<div><strong>${info.name}</strong><br><code>${mob.id}</code></div></div></td><td style="white-space:nowrap">${g}</td><td>${dStr}</td><td><small>${info.traits}</small></td></tr>`;
     }
-    regionWrap.innerHTML += `<h3>${reg.title}</h3><div class="tbl-wrap"><table><thead><tr><th style="width:34%">怪物</th><th style="width:12%">金幣</th><th>掉落物與機率（含類別共通繼承）</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    regionWrap.innerHTML += `<h3>${reg.title}</h3><div class="tbl-wrap"><table><thead><tr><th style="width:24%">怪物</th><th style="width:11%">金幣</th><th style="width:33%">掉落物與機率</th><th style="width:32%">技能／效果／特性</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   if (typeof ENEMIES_ART !== 'undefined' && ENEMIES_ART.load) {
     ENEMIES_ART.load('assets/enemies/').then(() => {
@@ -782,9 +813,19 @@
   }
 
   const disBody = document.getElementById('disBody');
+  function findDisIcon(id) {
+    if (id === 'fish') return 'assets/materials/fish_bone.png';
+    const w = CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id]; if (w && w.icon) return w.icon;
+    const a = CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id]; if (a && a.icon) return a.icon;
+    const ac = CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id]; if (ac && ac.icon) return ac.icon;
+    const rc = CRAFTING.RECIPES && CRAFTING.RECIPES[id]; if (rc && rc.icon) return rc.icon;
+    const m = MATERIALS.get(id); if (m && m.icon) return m.icon;
+    return '';
+  }
   for (const [id, r] of Object.entries(DISMANTLE.RULES)) {
     const qtyNote = (r.inputQty && r.inputQty > 1) ? ` <span class="badge gold">每次消耗 ×${r.inputQty}</span>` : '';
-    disBody.innerHTML += `<tr><td><strong>${r.nameZh || id}</strong>${qtyNote}<br><code style="white-space:nowrap;">${id}</code></td><td><span class="badge">${r.kind}</span></td><td>${(r.outputs || []).map(fmtDrop).join('<br>')}</td></tr>`;
+    const ic = findDisIcon(id);
+    disBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${ic ? imgTag(ic, false) : ''}<div><strong>${r.nameZh || id}</strong>${qtyNote}<br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge">${r.kind}</span></td><td>${(r.outputs || []).map(fmtDrop).join('<br>')}</td></tr>`;
   }
 
   const matBody = document.getElementById('matBody');

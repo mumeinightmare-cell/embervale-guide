@@ -323,6 +323,16 @@ const LOOT = (() => {
         { id: 'lost_necklace',   chance: 0.005, qty: [1, 1], maxOwned: 1 }, // 0.5%, strict max 1 per player!
       ],
     },
+    // Abyssal Sea (Lv.52-58) — currently Gold + XP only (item drops paused until Sea gear/weapons are finalized!)
+    tidehunter:       { gold: [55, 90],   drops: [] },
+    sahuagin_guard:   { gold: [65, 105],  drops: [] },
+    murloc_berserker: { gold: [68, 110],  drops: [] },
+    murloc_slinger:   { gold: [60, 95],   drops: [] },
+    murloc_archer:    { gold: [65, 100],  drops: [] },
+    murloc_priest:    { gold: [72, 115],  drops: [] },
+    deep_summoner:    { gold: [78, 120],  drops: [] },
+    sahuagin_baron:   { gold: [220, 360], drops: [] },
+    kraken:           { gold: [650, 980], drops: [] },
   };
 
   function randInt(min, max) {
