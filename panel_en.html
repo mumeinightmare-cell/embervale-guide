@@ -257,6 +257,55 @@ function selectFirstMatch() {
 }
 
 let webCtrlMode = localStorage.getItem('embervale_web_ctrl_mode') || 'exec'; // 'exec' = direct Supabase queue (no chat spam) | 'copy' = clipboard
+let webToken = localStorage.getItem('embervale_web_token') || '';
+if (!webToken || webToken.length < 16) {
+  webToken = (crypto && crypto.randomUUID) ? (crypto.randomUUID() + '-' + crypto.randomUUID()).replace(/-/g, '') : (Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2));
+  localStorage.setItem('embervale_web_token', webToken);
+}
+let verifiedHero = null;
+let verifyPollTimer = null;
+
+async function checkVerifySession() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/check_web_session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY },
+      body: JSON.stringify({ p_channel: currentChannel, p_token: webToken })
+    });
+    const d = await res.json();
+    if (d && d.verified && d.hero_name) {
+      verifiedHero = { hero_name: d.hero_name, plat: d.plat || 'tw' };
+      if (verifyPollTimer) { clearInterval(verifyPollTimer); verifyPollTimer = null; showToast(`✅ Verified & bound to hero: ${verifiedHero.hero_name}!`); }
+    } else {
+      verifiedHero = null;
+    }
+    renderAll();
+  } catch (_) {}
+}
+
+async function startVerifyFlow() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/start_web_verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY },
+      body: JSON.stringify({ p_channel: currentChannel, p_token: webToken })
+    });
+    const d = await res.json();
+    if (d && d.ok && d.code) {
+      const cmd = `!verify ${d.code}`;
+      navigator.clipboard?.writeText(cmd).catch(() => {});
+      alert(`🔐 Verify Your Hero (Prevents others from touching your gear)\n\nCopied to clipboard:\n${cmd}\n\nPaste and send "${cmd}" once in Twitch chat to bind this browser to your hero!`);
+      if (verifyPollTimer) clearInterval(verifyPollTimer);
+      verifyPollTimer = setInterval(checkVerifySession, 2500);
+      setTimeout(() => { if (verifyPollTimer) { clearInterval(verifyPollTimer); verifyPollTimer = null; } }, 180000);
+    } else {
+      showToast('⚠️ Failed to generate code, please retry', true);
+    }
+  } catch (e) {
+    showToast('⚠️ Connection error: ' + e.message, true);
+  }
+}
+
 function toggleWebCtrlMode() {
   webCtrlMode = (webCtrlMode === 'exec') ? 'copy' : 'exec';
   localStorage.setItem('embervale_web_ctrl_mode', webCtrlMode);
@@ -277,21 +326,34 @@ function showToast(msg, isErr = false) {
   t.textContent = msg;
   t.style.opacity = '1';
   clearTimeout(t._tm);
-  t._tm = setTimeout(() => { t.style.opacity = '0'; }, 3200);
+  t._tm = setTimeout(() => { t.style.opacity = '0'; }, 3600);
 }
 async function sendWebCmd(cmd) {
   const h = getActiveHero();
   if (!h) { showToast('Please select a hero first!', true); return; }
+  if (!verifiedHero) {
+    showToast('🔐 Please click "Verify My Hero" first and send !verify once in chat!', true);
+    startVerifyFlow();
+    return;
+  }
+  if (h.name.toLowerCase() !== verifiedHero.hero_name.toLowerCase()) {
+    showToast(`🔒 Security Lock: You are verified as "${verifiedHero.hero_name}" and cannot modify "${h.name}"!`, true);
+    return;
+  }
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/enqueue_web_command`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY },
-      body: JSON.stringify({ p_channel: currentChannel, p_hero: h.name, p_plat: h.plat || 'tw', p_command: cmd })
+      body: JSON.stringify({ p_channel: currentChannel, p_hero: verifiedHero.hero_name, p_plat: verifiedHero.plat || 'tw', p_command: cmd, p_token: webToken })
     });
     const data = await res.json();
     if (res.ok && data && data.ok) {
-      showToast(`🚀 Sent to game: ${cmd} (applies in ~2s, no chat spam)`);
+      showToast(`🚀 Sent to "${verifiedHero.hero_name}": ${cmd} (applies in ~2s)`);
       setTimeout(() => fetchSnapshot(false), 3000);
+    } else if (data && data.error === 'not_verified') {
+      verifiedHero = null;
+      showToast('🔐 Session expired, please verify your hero again', true);
+      startVerifyFlow();
     } else {
       showToast(`⚠️ Send failed (${(data && data.error) || res.status}), copied command instead`, true);
       navigator.clipboard?.writeText(cmd).catch(() => {});
@@ -866,6 +928,19 @@ function renderAll() {
     document.getElementById('syncInfo').textContent = 'Waiting for streamer game to push first live snapshot...';
   }
   const statusBar = document.querySelector('.status-bar');
+  if (statusBar && !document.getElementById('verifyBtn')) {
+    const vb = document.createElement('button');
+    vb.id = 'verifyBtn';
+    vb.className = 'btn';
+    vb.onclick = startVerifyFlow;
+    statusBar.appendChild(vb);
+  }
+  const vBtn = document.getElementById('verifyBtn');
+  if (vBtn) {
+    vBtn.textContent = verifiedHero ? `✅ Verified: ${verifiedHero.hero_name}` : '🔐 Verify My Hero (!verify)';
+    vBtn.style.borderColor = verifiedHero ? '#4ade80' : '#f87171';
+    vBtn.style.color = verifiedHero ? '#4ade80' : '#fca5a5';
+  }
   if (statusBar && !document.getElementById('webCtrlBtn')) {
     const b = document.createElement('button');
     b.id = 'webCtrlBtn';
@@ -909,6 +984,7 @@ async function fetchSnapshot(manual = false) {
 }
 
 fetchChannels();
+checkVerifySession();
 fetchSnapshot(false);
 setInterval(() => fetchSnapshot(false), 20000);
 </script>
