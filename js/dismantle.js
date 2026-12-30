@@ -105,6 +105,14 @@ const DISMANTLE = (() => {
       aliases: ['miner_pickaxe', 'miner pickaxe', '礦工十字鎬', '十字鎬'],
       outputs: [{ id: 'iron', chance: 1.0, qty: [1, 2] }],
     },
+    tattered_greatsword: {
+      kind: 'weapon', nameZh: '破爛巨劍', nameEn: 'TATTERED GREATSWORD',
+      aliases: ['tattered_greatsword', 'tattered greatsword', '破爛巨劍'],
+      outputs: [
+        { id: 'sea_ore', chance: 1.0, qty: [2, 2] },
+        { id: 'iron',    chance: 1.0, qty: [2, 2] },
+      ],
+    },
 
     // ---- Armors (防具分解) ----
     goblin_guard_armor: {
