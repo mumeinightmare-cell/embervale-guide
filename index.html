@@ -444,7 +444,7 @@
 <script src="js/materials.js?v=20261230n"></script>
 <script src="js/loot.js?v=20261230n"></script>
 <script src="js/recipes.js?v=20261230n"></script>
-<script src="js/crafting.js?v=20261231d"></script>
+<script src="js/crafting.js?v=20261231e"></script>
 <script src="js/dismantle.js?v=20261230n"></script>
 <script src="js/chest.js?v=20261230l"></script>
 
@@ -678,7 +678,8 @@
     if (w.shieldBleedChance > 0) out.push(`<strong>★ 利齒反傷：</strong>受擊時 ${Math.round(w.shieldBleedChance * 100)}% 機率令敵人流血 ${w.shieldBleedDur || 3} 秒`);
     if (w.abyssalTentacleSummon > 0) out.push(`<strong>★ 信仰觸手：</strong>施放技能時 ${Math.round(w.abyssalTentacleSummon * 100)}% 召喚友方觸手，命中敵人觸發 5 秒幻覺（轉攻最近敵人；Boss 免疫）`);
     if (w.seaKingPullCd > 0) out.push(`<strong>★ 海王引力：</strong>進戰每 ${w.seaKingPullCd}s 將戰鬥中敵人拉至身邊（對 Raid Boss 無效）＋ 破防 -30% ＋ 70% 物理 / 30% 魔法混合傷`);
-    if (w.runeBlinkBackstabCd > 0) out.push(`<strong>★ 符文閃襲：</strong>閃現到目標身後進行一次攻擊（必定暴擊，${w.runeBlinkBackstabCd}s CD）`);
+    if (w.runeBlinkBackstabCd > 0) out.push(`<strong>★ 符文閃襲：</strong>無視距離（同地圖內）閃現到目標身後進行一次攻擊（必定暴擊，造成當次攻擊力 <strong>1000 倍</strong>傷害：50% 物＋50% 魔，${w.runeBlinkBackstabCd}s CD）`);
+    if (w.runeAssimilation) out.push(`<strong>★ 同化（被動）：</strong>當 DEX 與 MAG 均達 100 點時，基礎攻速由 5s 改為 <strong>1s</strong> ＋ <strong>魔攻吸血</strong>`);
     return out;
   };
   const WEAP_CATS = [
@@ -707,6 +708,7 @@
       const notes = [];
       if (w.isShield) notes.push(`減傷 ${Math.round(w.def * 100)}%`);
       if (w.flatDef) notes.push(`+${w.flatDef} DEF`);
+      if (w.bonusMag) notes.push(`+${w.bonusMag} MAG`);
       if (w.twoHandDef) notes.push(`雙手 +${Math.round(w.twoHandDef * 100)}% 減傷`);
       notes.push(w.dualOk ? '可雙持／混搭' : '不可雙持');
       if (w.twoHandOk) notes.push('可雙手 (×1.5)');

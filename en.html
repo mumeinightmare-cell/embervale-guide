@@ -364,7 +364,7 @@
 <script src="js/materials.js?v=20261230n"></script>
 <script src="js/loot.js?v=20261230n"></script>
 <script src="js/recipes.js?v=20261230n"></script>
-<script src="js/crafting.js?v=20261231d"></script>
+<script src="js/crafting.js?v=20261231e"></script>
 <script src="js/dismantle.js?v=20261230n"></script>
 <script src="js/chest.js?v=20261230l"></script>
 
@@ -602,7 +602,8 @@
     if (w.shieldBleedChance > 0) out.push(`<strong>★ Fang Retaliate:</strong> ${Math.round(w.shieldBleedChance * 100)}% chance on hit to inflict ${w.shieldBleedDur || 3}s Bleed`);
     if (w.abyssalTentacleSummon > 0) out.push(`<strong>★ Faith Tentacle:</strong> ${Math.round(w.abyssalTentacleSummon * 100)}% on skill cast to summon Friendly Tentacle (5s Enemy Hallucination; Boss immune)`);
     if (w.seaKingPullCd > 0) out.push(`<strong>★ Sea King Pull:</strong> Every ${w.seaKingPullCd}s pulls fighting enemies to you (excl. Raid Boss) + -30% DEF + 70% Phys / 30% Mag`);
-    if (w.runeBlinkBackstabCd > 0) out.push(`<strong>★ Rune Blink Backstab:</strong> Blink behind target and strike with a guaranteed CRIT (${w.runeBlinkBackstabCd}s CD)`);
+    if (w.runeBlinkBackstabCd > 0) out.push(`<strong>★ Rune Blink Backstab:</strong> Ignore distance (same map) to blink behind target and strike with a guaranteed CRIT dealing <strong>1000×</strong> attack damage (50% Phys + 50% Mag, ${w.runeBlinkBackstabCd}s CD)`);
+    if (w.runeAssimilation) out.push(`<strong>★ Assimilation (Passive):</strong> When DEX ≥ 100 &amp; MAG ≥ 100, base attack speed becomes <strong>1s</strong> (from 5s) + <strong>Magic Lifesteal</strong>`);
     return out;
   };
   const WEAP_CATS = [
@@ -630,6 +631,7 @@
     for (const [id, w] of list) {
       const notes = [];
       if (w.isShield) notes.push(`${Math.round(w.def * 100)}% DR`);
+      if (w.bonusMag) notes.push(`+${w.bonusMag} MAG`);
       if (w.twoHandDef) notes.push(`2H +${Math.round(w.twoHandDef * 100)}% DR`);
       notes.push(w.dualOk ? 'Dual/Mix OK' : 'No Dual');
       if (w.twoHandOk) notes.push('2H OK (×1.5)');
