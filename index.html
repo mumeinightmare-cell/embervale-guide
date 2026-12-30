@@ -434,15 +434,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230h"></script>
-<script src="js/skills.js?v=20261230h"></script>
-<script src="assets/enemies/enemies_assets.js?v=20261230h"></script>
-<script src="js/materials.js?v=20261230h"></script>
-<script src="js/loot.js?v=20261230h"></script>
-<script src="js/recipes.js?v=20261230h"></script>
-<script src="js/crafting.js?v=20261230h"></script>
-<script src="js/dismantle.js?v=20261230h"></script>
-<script src="js/chest.js?v=20261230h"></script>
+<script src="js/util.js?v=20261230i"></script>
+<script src="js/skills.js?v=20261230i"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230i"></script>
+<script src="js/materials.js?v=20261230i"></script>
+<script src="js/loot.js?v=20261230i"></script>
+<script src="js/recipes.js?v=20261230i"></script>
+<script src="js/crafting.js?v=20261230i"></script>
+<script src="js/dismantle.js?v=20261230i"></script>
+<script src="js/chest.js?v=20261230i"></script>
 
 <script>
 (() => {
@@ -901,8 +901,8 @@
       ],
       mechanics: [
         '<strong>第一階段（三座綠色精英圓陣）</strong>：隊伍沿綠色通道分岔討伐上、中、下三組腐化樹精＋腐化花妖。',
-        '<strong>關鍵指令 <code>!destory_root</code>（僅限隊長）</strong>：若隊長未輸入 <code>!destory_root</code> 破壞 3 條紫色樹根柱，Final Boss 每 <strong>10 秒回復 8% 最大生命</strong>！',
         '<strong>中繼休息 → 最終決戰</strong>：清完三區後全體友方（含召喚物）傳送至黃色遺跡島休息 5 秒，再集體傳送至紫色王區，全員到達 3 秒後 Lv.50 枯灰之心樹王現身。',
+        '<strong>專屬指令 <code>!destory_root</code>（僅限隊長）</strong>：若隊長未輸入 <code>!destory_root</code> 破壞 3 條紫色樹根柱，Final Boss 每 <strong>10 秒回復 8% 最大生命</strong>！',
       ],
       mobDrops: [
         { who: '場內小怪：腐化樹精', items: ['corrupted_wood', 'corrupted_branch', 'treant_sap'], qty: '×1–2', chance: '木材 50% / 樹枝 35% / 樹液 65%', note: '腐化森林專屬木系與藥水素材' },
@@ -920,9 +920,10 @@
         { name: '煉獄蝙蝠（50 HP 固定傷・召喚 人數×3）', role: '弓 5 傷／飛刀法杖聖杖 3 傷（團戰近戰打唔中，單刷 Solo 近戰可打 3 傷）｜遠程 AI 優先集火｜攻擊疊加無上限印記，每層 +12% 蝙蝠傷害', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
       ],
       mechanics: [
-        '<strong>環形場地與 10 秒倒數</strong>：玩家入場自動散開於兩條暗紅圓環內行走（不可踩入中央火山口或走出外圈），10 秒後超大型 Boss 登場。',
+        '<strong>環形場地與 10 秒倒數（2–10 人）</strong>：平時一般組隊上限 6 人，欲組 10 人打火山副本請由隊長輸入 <code>!team volcano</code>。玩家入場自動散開於兩條暗紅圓環內行走（不可踩入中央火山口或走出外圈），10 秒後超大型 Boss 登場。',
         '<strong>普攻（內環 120° AOE）＆ 5 秒火柱</strong>：普攻為 50% 物理＋50% 火魔混合傷並附加 3 秒 <strong>地獄火（5% Max HP/s）</strong>；每 <strong>5 秒</strong>隨機射出火柱造成 <strong>固定 50% Max HP 傷＋暈 3 秒</strong>；所有命中一律施加<strong>武器封印</strong>。',
         '<strong>80 / 60 / 40 / 20% 蓄力打斷（最多 4 次）</strong>：進入 <strong>5s Pre + 10s Charge（共 15 秒）</strong>，Boss 無敵免暈、清自身 Debuff 與玩家正面 Buff（保留套裝／武器特效／清涼秘藥），解鎖對應 1 根石柱並召喚 <strong>人數 × 3 隻煉獄蝙蝠</strong>（蝙蝠每次攻擊疊加無上限印記，每層 +12% 傷）；15 秒內打爆石柱即觸發 <strong>5 秒 FREE DPS</strong>，失敗全場承受 <strong>固定 95% Max HP 傷</strong>！',
+        '<strong>專屬指令 <code>!pillar</code> / <code>!打柱</code> / <code>!破柱</code></strong>：Boss 蓄力期間（5 秒預備＋10 秒蓄力，共 15 秒內）任一隊員輸入指令即可破壞當前解鎖的黑曜熔岩柱，立即打斷蓄力並觸發 <strong>5 秒 FREE DPS</strong>（可選填編號 <code>!pillar 1-4</code>）。',
       ],
       mobDrops: [
         { who: '場內小怪：煉獄蝙蝠（50 HP 固定傷）', items: ['infernal_bat_wing'], qty: '×1', chance: '45%', note: '個人獨立掉落' },

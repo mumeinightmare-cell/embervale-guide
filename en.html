@@ -356,15 +356,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230h"></script>
-<script src="js/skills.js?v=20261230h"></script>
-<script src="assets/enemies/enemies_assets.js?v=20261230h"></script>
-<script src="js/materials.js?v=20261230h"></script>
-<script src="js/loot.js?v=20261230h"></script>
-<script src="js/recipes.js?v=20261230h"></script>
-<script src="js/crafting.js?v=20261230h"></script>
-<script src="js/dismantle.js?v=20261230h"></script>
-<script src="js/chest.js?v=20261230h"></script>
+<script src="js/util.js?v=20261230i"></script>
+<script src="js/skills.js?v=20261230i"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230i"></script>
+<script src="js/materials.js?v=20261230i"></script>
+<script src="js/loot.js?v=20261230i"></script>
+<script src="js/recipes.js?v=20261230i"></script>
+<script src="js/crafting.js?v=20261230i"></script>
+<script src="js/dismantle.js?v=20261230i"></script>
+<script src="js/chest.js?v=20261230i"></script>
 
 <script>
 (() => {
@@ -811,8 +811,8 @@
       ],
       mechanics: [
         '<strong>Phase 1 (3 Green Arenas)</strong>: Follow the branching forest paths to clear all 3 corrupted elite squads.',
-        '<strong>Leader Command <code>!destory_root</code></strong>: If the 3 purple root pillars are NOT destroyed, the Final Boss heals <strong>8% Max HP every 10 seconds</strong>!',
         '<strong>Rest Island → Final Boss</strong>: All friendlies teleport to the yellow sanctuary for 5s, then into the purple boss arena (boss spawns after 3s).',
+        '<strong>Exclusive Command <code>!destory_root</code> (Leader Only)</strong>: If the 3 purple root pillars are NOT destroyed, the Final Boss heals <strong>8% Max HP every 10 seconds</strong>!',
       ],
       mobDrops: [
         { who: 'Corrupted Treants', items: ['corrupted_wood', 'corrupted_branch', 'treant_sap'], qty: '×1–2', chance: 'Wood 50% / Branch 35% / Sap 65%', note: 'Corrupted Forest exclusive wood & potion materials' },
@@ -829,9 +829,10 @@
         { name: 'Infernal Bat (50 HP Fixed DMG · Spawns Players×3)', role: 'Bow 5 DMG / Dagger & Staff 3 DMG (Team Melee cannot reach; Solo Melee hits for 3 DMG) | Ranged AI auto-focuses | Hits stack unlimited Bat Mark (+12% Bat DMG/stack)', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
       ],
       mechanics: [
-        '<strong>Walkable Ring &amp; 10s Countdown</strong>: Players scatter around the two dark-crimson rings on entry; Boss rises from the central caldera after 10s.',
+        '<strong>Walkable Ring &amp; 10s Countdown (2–10P)</strong>: Normal parties cap at 6 players; use <code>!team volcano</code> to form a 10-player Volcano Raid team. Players scatter around the two dark-crimson rings on entry; Boss rises from the central caldera after 10s.',
         '<strong>120° Cone Basic &amp; 5s Fire Pillar</strong>: Basic deals 50% Phys + 50% Fire Mag DMG + 3s <strong>Hellfire (5% Max HP/s)</strong>; every <strong>5s</strong> shoots a Fire Pillar dealing <strong>fixed 50% Max HP DMG + 3s Stun</strong>; all hits apply <strong>Weapon Seal</strong>.',
         '<strong>80 / 60 / 40 / 20% Charge Interrupt (Max 4×)</strong>: <strong>5s Pre + 10s Charge (15s window)</strong> — Boss becomes Invincible, clears debuffs &amp; player active buffs (keeps set/weapon perks &amp; Tonic), unlocks 1 Pillar &amp; spawns <strong>Players × 3 Infernal Bats</strong> (each hit adds unlimited stacking Bat Mark +12% DMG/stack). Breaking the pillar triggers <strong>5s FREE DPS</strong>; failing deals <strong>fixed 95% Max HP DMG</strong> to all players!',
+        '<strong>Exclusive Command <code>!pillar</code> / <code>!打柱</code> / <code>!破柱</code></strong>: During the 15s charge window (5s Pre + 10s Charge), any member can type <code>!pillar</code> (optionally <code>!pillar 1-4</code>) to shatter the unlocked Obsidian Magma Pillar, interrupting the charge for <strong>5s FREE DPS</strong>.',
       ],
       mobDrops: [
         { who: 'Add: Infernal Bat (50 HP Fixed DMG)', items: ['infernal_bat_wing'], qty: '×1', chance: '45%', note: 'Personal Loot' },
