@@ -116,7 +116,7 @@ const MATERIALS = (() => {
     sea_ore_raw:              { zh: '海礦原石',     en: 'RAW SEA ORE',              category: 'gather',    col: '#38bdf8', icon: 'assets/materials/sea_ore_raw.png' },
     sea_ore:                  { zh: '海礦石',       en: 'SEA ORE',                  category: 'refined',   col: '#0ea5e9', icon: 'assets/materials/sea_ore.png' },
     mithril_thread:           { zh: '秘銀線',       en: 'MITHRIL THREAD',           category: 'refined',   col: '#bae6fd', icon: 'assets/materials/spider_silk.png' },
-    elemental_crystal:        { zh: '屬性水晶',     en: 'ELEMENTAL CRYSTAL',        category: 'refined',   col: '#c084fc', icon: 'assets/materials/crystal_core.png' },
+    elemental_crystal:        { zh: '屬性水晶',     en: 'ELEMENTAL CRYSTAL',        category: 'refined',   col: '#c084fc', icon: 'assets/materials/elemental_crystal.png' },
     abyssal_scale:            { zh: '深海鱗片',     en: 'ABYSSAL SCALE',            category: 'monster',   col: '#22d3ee', icon: 'assets/materials/abyssal_scale.png' },
     tidal_pearl:              { zh: '潮汐珍珠',     en: 'TIDAL PEARL',              category: 'monster',   col: '#67e8f9', icon: 'assets/materials/tidal_pearl.png' },
     sea_demon_core:           { zh: '深海魔核',     en: 'SEA DEMON CORE',           category: 'monster',   col: '#6366f1', icon: 'assets/materials/sea_demon_core.png' },
@@ -137,6 +137,8 @@ const MATERIALS = (() => {
     sea_lord_body:            { zh: '深海領主胸甲', en: 'SEA LORD CHEST',           category: 'armor',     col: '#6366f1', icon: 'assets/armors/body/body_sea_lord.png' },
     kraken_heart_charm:       { zh: '深淵海怪之心', en: 'KRAKEN HEART',             category: 'monster',   col: '#818cf8', icon: 'assets/materials/kraken_heart.png' },
     kraken_tentacle:          { zh: 'Kraken觸手',   en: 'KRAKEN TENTACLE',          category: 'monster',   col: '#a855f7', icon: 'assets/materials/kraken_tentacle.png' },
+    tidal_pearl_necklace:     { zh: '潮汐珍珠項鍊', en: 'TIDAL PEARL NECKLACE',     category: 'accessory', col: '#67e8f9', icon: 'assets/materials/tidal_pearl.png' },
+    heart_emblem:             { zh: '心臟徽章',     en: 'HEART EMBLEM',             category: 'accessory', col: '#f43f5e', icon: 'assets/materials/kraken_heart.png' },
     // Dismantle / Salvage Exclusive Materials
     bone_dust:                { zh: '骨粉',         en: 'BONE DUST',                category: 'dismantle', col: '#e5ddd0', icon: 'assets/materials/bone_dust.png' },
     bone_essence:             { zh: '骨粉精華',     en: 'BONE ESSENCE',             category: 'dismantle', col: '#fef08a', icon: 'assets/materials/bone_essence.png' },

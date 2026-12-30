@@ -319,6 +319,7 @@
       <div class="card-mini"><h4>🌳 第 4 區：北面高草樹精林（Lv.36 – Lv.47）</h4><small>指令 <code>!grove [top|mid|bot]</code>。中立怪受擊才反擊；樹精與花妖掉落高級回復藥素材，上中下三區鎮守 3 隻 Lv.47 樹精長老野王。副本傳送門：腐化森林 (Lv.45)。</small></div>
       <div class="card-mini"><h4>🌋 第 5 區：黑曜火山裂谷 OBSIDIAN RIFT（Lv.48 – Lv.54）</h4><small>指令 <code>!lava [top|mid|bot]</code> / <code>!tp lava</code>。區域灼燒 ×3 地形傷（可用 <code>!use cooling_tonic</code> 減免）；中池可用 <code>!summon lava_eel</code> 召喚 Lv.54 熔岩鰻野王。</small></div>
       <div class="card-mini"><h4>🩸 第 6 區：鮮血教團領地 BLOOD CULT（Lv.56 – Lv.62）</h4><small>指令 <code>!blood [top|mid|bot]</code> / <code>!tp blood</code>（經北面黑暗傳送門進入）。無等級限制終局狩獵區，上中下三圓陣鎮守 3 位 Lv.61 鮮血主教，東祭壇盤踞 Lv.62 鮮血大惡魔。</small></div>
+      <div class="card-mini"><h4>🌊 第 7 區：深淵海域 ABYSSAL SEA（Lv.52 – Lv.58）</h4><small>指令 <code>!sea [top|mid|bot]</code> / <code>!tp sea</code>（經營地深海傳送門進入）。東北礁岩可 <code>!mine</code> 採集海礦原石；隨機 5 隻魚人成群出沒，上中下石陣鎮守 3 位 Lv.57 海魔領主精英，最西祭壇盤踞 Lv.58 克拉肯 (Kraken) 野王。</small></div>
     </div>
 
     <h2>🎯 怪物類別共通掉落（全類別自動繼承）</h2>
@@ -791,8 +792,12 @@
     let accRows = '';
     for (const [id, ac] of Object.entries(CRAFTING.ACCESSORY_ITEMS)) {
       const fx = [];
+      if (ac.bonus && ac.bonus.fth) fx.push(`FTH +${ac.bonus.fth}`);
       if (ac.dr) fx.push(`減傷 +${Math.round(ac.dr * 100)}%`);
       if (ac.healMult > 1) fx.push(`全治療效果 ×${ac.healMult}`);
+      if (ac.healGrantDrPct) fx.push(`受到治療後獲得 1 次 ${Math.round(ac.healGrantDrPct * 100)}% 傷害減免（下次受擊消耗）`);
+      if (ac.debuffCleanseExceed2Cd) fx.push(`身上 Debuff 超過 2 個時，清除除首兩個以外的所有多餘 Debuff（${ac.debuffCleanseExceed2Cd}s CD）`);
+      if (ac.onHitHealPct) fx.push(`每次受敵人攻擊回復 ${Math.round(ac.onHitHealPct * 100)}% 最大 HP（完整吃治療加成）`);
       if (ac.thornReflect) fx.push(`受擊反彈 ${Math.round(ac.thornReflect * 100)}% 傷害`);
       if (ac.poisonOnHit) fx.push(`普攻 ${Math.round(ac.poisonOnHit * 100)}% 附帶毒／流血`);
       if (ac.cdrBonus) fx.push(`技能 CD -${Math.round(ac.cdrBonus * 100)}%`);
@@ -939,7 +944,7 @@
       bosses: [
         { name: 'Final Boss：Lv.55 煉獄熾天使・伊格尼斯', role: '超大型固定 Boss（數值隨 2–10 人上升｜攻擊附帶 20% 穿透）｜不可移動免擊退｜全攻擊附加武器封印', img: 'assets/dungeon/volcano_raid/boss_infernal_seraph.png' },
         { name: '四角黑曜熔岩柱 ×4（方案 A）', role: '非蓄力無敵；80/60/40/20% 依序解鎖 1 根柱打斷蓄力', img: 'assets/dungeon/volcano_raid/obsidian_pillar.png' },
-        { name: '煉獄蝙蝠（50 HP 固定傷・召喚 人數×3）', role: '弓 5 傷／飛刀法杖聖杖 3 傷（團戰近戰打唔中，單刷 Solo 近戰可打 3 傷）｜遠程 AI 優先集火｜攻擊疊加無上限印記，每層 +12% 蝙蝠傷害', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
+        { name: '煉獄蝙蝠（25 HP 固定傷・召喚 人數×3）', role: '弓 5 傷／飛刀法杖聖杖 3 傷（團戰近戰打唔中，單刷 Solo 近戰可打 3 傷）｜召喚時全體優先清理蝙蝠；聊天室輸入 !pillar 時距離解封石柱最近的 3 位玩家優先打柱｜攻擊疊加無上限印記，每層 +12% 蝙蝠傷害', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
       ],
       mechanics: [
         '<strong>環形場地與 10 秒倒數（2–10 人）</strong>：平時一般組隊上限 6 人，欲組 10 人打火山副本請由隊長輸入 <code>!team volcano</code>。玩家入場自動散開於兩條暗紅圓環內行走（不可踩入中央火山口或走出外圈），10 秒後超大型 Boss 登場。',
@@ -948,7 +953,7 @@
         '<strong>專屬指令 <code>!pillar</code> / <code>!打柱</code> / <code>!破柱</code></strong>：Boss 蓄力期間（5 秒預備＋10 秒蓄力，共 15 秒內）任一隊員輸入指令即可破壞當前解鎖的黑曜熔岩柱，立即打斷蓄力並觸發 <strong>5 秒 FREE DPS</strong>（可選填編號 <code>!pillar 1-4</code>）。',
       ],
       mobDrops: [
-        { who: '場內小怪：煉獄蝙蝠（50 HP 固定傷）', items: ['infernal_bat_wing'], qty: '×1', chance: '45%', note: '個人獨立掉落' },
+        { who: '場內小怪：煉獄蝙蝠（25 HP 固定傷）', items: ['infernal_bat_wing'], qty: '×1', chance: '45%', note: '個人獨立掉落' },
         { who: '👑 Boss：煉獄熾天使（每人必掉基礎素材）', items: ['infernal_ash'], qty: '×2', chance: '100% 必掉（每人）', note: '個人獨立掉落' },
         { who: '👑 Boss：煉獄熾天使（稀有掉落・與寶箱分開）', items: ['seraph_feather', 'purifying_ember', 'infernal_bow', 'lost_necklace'], qty: '×1', chance: '羽毛 10% / 火種 5% / 煉獄弓 2.5% / 失落的項鍊 0.5%', note: '煉獄弓僅 Boss 掉落不入寶箱；失落的項鍊每人上限最多 1 個' },
       ],

@@ -706,8 +706,12 @@
     let accRows = '';
     for (const [id, ac] of Object.entries(CRAFTING.ACCESSORY_ITEMS)) {
       const fx = [];
+      if (ac.bonus && ac.bonus.fth) fx.push(`FTH +${ac.bonus.fth}`);
       if (ac.dr) fx.push(`DR +${Math.round(ac.dr * 100)}%`);
       if (ac.healMult > 1) fx.push(`All Healing ×${ac.healMult}`);
+      if (ac.healGrantDrPct) fx.push(`Receiving healing grants 1-hit ${Math.round(ac.healGrantDrPct * 100)}% DR`);
+      if (ac.debuffCleanseExceed2Cd) fx.push(`When >2 debuffs active, cleanse all except first 2 (${ac.debuffCleanseExceed2Cd}s CD)`);
+      if (ac.onHitHealPct) fx.push(`Heal ${Math.round(ac.onHitHealPct * 100)}% Max HP whenever hit (scales with healing bonuses)`);
       if (ac.thornReflect) fx.push(`Reflect ${Math.round(ac.thornReflect * 100)}% DMG`);
       if (ac.poisonOnHit) fx.push(`${Math.round(ac.poisonOnHit * 100)}% Poison/Bleed on hit`);
       if (ac.cdrBonus) fx.push(`Skill CD -${Math.round(ac.cdrBonus * 100)}%`);
@@ -846,7 +850,7 @@
       bosses: [
         { name: 'Final Boss: Lv.55 Infernal Seraph — Ignis', role: 'Colossal Stationary Boss (Scales w/ 2–10P · +20% Armor Pen) | Immovable & KB Immune | All hits apply Weapon Seal', img: 'assets/dungeon/volcano_raid/boss_infernal_seraph.png' },
         { name: '4 Corner Obsidian Magma Pillars (Scheme A)', role: 'Locked outside charge; 1 pillar unlocks per 20% threshold to interrupt', img: 'assets/dungeon/volcano_raid/obsidian_pillar.png' },
-        { name: 'Infernal Bat (50 HP Fixed DMG · Spawns Players×3)', role: 'Bow 5 DMG / Dagger & Staff 3 DMG (Team Melee cannot reach; Solo Melee hits for 3 DMG) | Ranged AI auto-focuses | Hits stack unlimited Bat Mark (+12% Bat DMG/stack)', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
+        { name: 'Infernal Bat (25 HP Fixed DMG · Spawns Players×3)', role: 'Bow 5 DMG / Dagger & Staff 3 DMG (Team Melee cannot reach; Solo Melee hits for 3 DMG) | Auto-prioritized when spawned; typing !pillar assigns the 3 closest heroes to break the unlocked pillar | Hits stack unlimited Bat Mark (+12% Bat DMG/stack)', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
       ],
       mechanics: [
         '<strong>Walkable Ring &amp; 10s Countdown (2–10P)</strong>: Normal parties cap at 6 players; use <code>!team volcano</code> to form a 10-player Volcano Raid team. Players scatter around the two dark-crimson rings on entry; Boss rises from the central caldera after 10s.',
@@ -855,7 +859,7 @@
         '<strong>Exclusive Command <code>!pillar</code> / <code>!打柱</code> / <code>!破柱</code></strong>: During the 15s charge window (5s Pre + 10s Charge), any member can type <code>!pillar</code> (optionally <code>!pillar 1-4</code>) to shatter the unlocked Obsidian Magma Pillar, interrupting the charge for <strong>5s FREE DPS</strong>.',
       ],
       mobDrops: [
-        { who: 'Add: Infernal Bat (50 HP Fixed DMG)', items: ['infernal_bat_wing'], qty: '×1', chance: '45%', note: 'Personal Loot' },
+        { who: 'Add: Infernal Bat (25 HP Fixed DMG)', items: ['infernal_bat_wing'], qty: '×1', chance: '45%', note: 'Personal Loot' },
         { who: '👑 Boss: Infernal Seraph (Guaranteed Base)', items: ['infernal_ash'], qty: '×2', chance: '100% (Per Player)', note: 'Personal Loot' },
         { who: '👑 Boss: Infernal Seraph (Rare Boss-Only Drops)', items: ['seraph_feather', 'purifying_ember', 'infernal_bow', 'lost_necklace'], qty: '×1', chance: 'Feather 10% / Ember 5% / Infernal Bow 2.5% / Lost Necklace 0.5%', note: 'Infernal Bow is Boss-only (not in chest); Lost Necklace strict max 1 per player' },
       ],

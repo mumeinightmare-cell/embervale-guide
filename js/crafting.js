@@ -297,6 +297,23 @@ const CRAFTING = (() => {
       retaliateBurnVuln: { dur: 3.0, burnDps: 85, vulnPct: 0.15 },
       dropLocation: '火山副本合成（煉天使羽毛×10 + 淨化火種×3 + 酋長徽章×3 + 元素火核×30 + 45,000G）',
     },
+    tidal_pearl_necklace: {
+      nameZh: '潮汐珍珠項鍊', nameEn: 'TIDAL PEARL NECKLACE',
+      aliases: ['潮汐珍珠項鍊', '潮汐項鍊', '珍珠項鍊', 'tidal pearl necklace', 'tidal_pearl_necklace'],
+      slot: 'accessory', icon: 'assets/materials/tidal_pearl.png',
+      bonus: { fth: 5 },
+      healMult: 1.12,
+      healGrantDrPct: 0.30,
+      debuffCleanseExceed2Cd: 45,
+      dropLocation: '深淵海域合成（潮汐珍珠×8 + 深海魔核×2 + 屬性水晶×4 + 酋長徽章×2 + 38,000G）',
+    },
+    heart_emblem: {
+      nameZh: '心臟徽章', nameEn: 'HEART EMBLEM',
+      aliases: ['心臟徽章', 'heart emblem', 'heart_emblem'],
+      slot: 'accessory', icon: 'assets/materials/kraken_heart.png',
+      onHitHealPct: 0.01,
+      dropLocation: '深淵海域合成（屬性水晶×20 + 深淵海怪之心×1 + 雷核×1 + 黑曜神核×2 + 熔岩鰻心臟×1 + 45,000G）',
+    },
   };
 
   // ---------- Shop / Non-Crafted Armor Items ----------
