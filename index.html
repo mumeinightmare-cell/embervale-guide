@@ -207,7 +207,7 @@
           <tr><td><code>!join [sword|bow|staff|two-hand]</code></td><td>加入遊戲並選擇初始武器（輸入任何指令都會自動加入）</td></tr>
           <tr><td><code>!sword</code> <code>!bow</code> <code>!staff</code> <code>!two-hand</code> / <code>!equip 物品 [副手]</code></td><td>切換武器、防具或飾品：支援單手、雙手握（<code>!equip 2h 武器</code>）、雙持同武器（<code>!equip 2 武器</code>）、<strong>左右手混搭兩把不同武器／盾</strong>，以及直接穿戴背包內嘅<strong>防具（頭／身／腿，例：<code>!equip goblin_captain_body</code>）與飾品</strong></td></tr>
           <tr><td><code>!str 3</code> <code>!dex 3</code> <code>!mag 3</code> <code>!fth 3</code> / <code>!reset</code></td><td>分配屬性點數 / 洗點重配（洗點加點唔會亂改你的技能欄）</td></tr>
-          <tr><td><code>!auto</code></td><td><strong>新手推薦！</strong>開啟／關閉自動分配屬性點數，升級時自動幫你配點唔使手動加</td></tr>
+          <tr><td><code>!auto [on|off]</code></td><td><strong>新手／輕度玩家一鍵全自動！</strong>自動按等級切換合適野外練功區、自動配點、自動復活、自動合成補藥／精煉礦／防具／同職業武器並換上最強裝備（<strong>不會自動入副本</strong>，亦唔會亂用稀有飾品素材）</td></tr>
           <tr><td><code>!fight [特定敵人名稱]</code></td><td>打怪指令：<strong>支援全地圖指定特定敵人</strong>（例：<code>!fight 哥布林弓手</code>、<code>!fight 鐵魔像</code>、<code>!fight 樹精長老</code>、<code>!fight 鮮血主教</code>、<code>!fight slime</code>，會自動帶你去對應地區並優先擊殺該目標）</td></tr>
         </tbody>
       </table>
@@ -273,7 +273,7 @@
       <table>
         <thead><tr><th style="width:36%">指令</th><th>功能說明</th></tr></thead>
         <tbody>
-          <tr><td><code>!auto</code></td><td>開關自動分配升級屬性點數</td></tr>
+          <tr><td><code>!auto [on|off]</code></td><td>一鍵開關輕度全自動掛機（自動打怪換區＋配點＋自動復活＋自動合裝換裝，唔會自動打副本）</td></tr>
           <tr><td><code>!autorespawn</code></td><td>開關主世界倒地 8 秒後自動復活返回原任務地區</td></tr>
           <tr><td><code>!auto_upgrade_set</code></td><td>開關自動穿戴背包內最高階防具套裝（唔會誤換武器）</td></tr>
           <tr><td><code>!autosell_lowertier_set</code></td><td>開關自動賣出低階舊防具（唔會誤賣武器）</td></tr>
