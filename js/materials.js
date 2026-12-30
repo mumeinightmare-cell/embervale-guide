@@ -115,6 +115,8 @@ const MATERIALS = (() => {
     // Abyssal Sea (Lv.52-58)
     sea_ore_raw:              { zh: '海礦原石',     en: 'RAW SEA ORE',              category: 'gather',    col: '#38bdf8', icon: 'assets/materials/sea_ore_raw.png' },
     sea_ore:                  { zh: '海礦石',       en: 'SEA ORE',                  category: 'refined',   col: '#0ea5e9', icon: 'assets/materials/sea_ore.png' },
+    mithril_thread:           { zh: '秘銀線',       en: 'MITHRIL THREAD',           category: 'refined',   col: '#bae6fd', icon: 'assets/materials/spider_silk.png' },
+    elemental_crystal:        { zh: '屬性水晶',     en: 'ELEMENTAL CRYSTAL',        category: 'refined',   col: '#c084fc', icon: 'assets/materials/crystal_core.png' },
     abyssal_scale:            { zh: '深海鱗片',     en: 'ABYSSAL SCALE',            category: 'monster',   col: '#22d3ee', icon: 'assets/materials/abyssal_scale.png' },
     tidal_pearl:              { zh: '潮汐珍珠',     en: 'TIDAL PEARL',              category: 'monster',   col: '#67e8f9', icon: 'assets/materials/tidal_pearl.png' },
     sea_demon_core:           { zh: '深海魔核',     en: 'SEA DEMON CORE',           category: 'monster',   col: '#6366f1', icon: 'assets/materials/sea_demon_core.png' },
