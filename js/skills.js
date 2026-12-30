@@ -32,13 +32,13 @@ const SKILLS = {
   supernova:  { n: 'SUPERNOVA',  zh: '超新星爆發', stat: 'mag', req: 100, cd: 15, kind: 'aoe',    pow: 3.4, ranged: true, aoeR: 42, icon: 'assets/skills/skill_supernova.png' },
 
   // ===== FTH Active Skills (10 / 20[AoE] / 40 / 50[AoE] / 70 / 80 / 100) =====
-  heal:        { n: 'HEAL',        zh: '治癒術',     stat: 'fth', req: 10,  cd: 6,  kind: 'heal',      pow: 2.5, icon: 'assets/skills/skill_heal.png' },
+  heal:        { n: 'HEAL',        zh: '治癒術',     stat: 'fth', req: 10,  cd: 6,  kind: 'heal',      pow: 1.5, icon: 'assets/skills/skill_heal.png' },
   smite:       { n: 'SMITE',       zh: '聖光懲擊',   stat: 'fth', req: 20,  cd: 7,  kind: 'aoe',       pow: 1.4, ranged: true, aoeR: 26, teamHotPct: 0.01, teamHotDur: 5.0, icon: 'assets/skills/skill_smite.png' },
-  groupheal:   { n: 'GROUPHEAL',   zh: '群體治癒',   stat: 'fth', req: 40,  cd: 10, kind: 'groupheal', pow: 2.0, icon: 'assets/skills/skill_groupheal.png' },
-  holynova:    { n: 'HOLYNOVA',    zh: '神聖新星',   stat: 'fth', req: 50,  cd: 10, kind: 'aoe',       pow: 1.6, aoeR: 30, healPulse: 1.2, mobDmgDown: 0.25, slowPct: 0.20, debuffDur: 5.0, icon: 'assets/skills/skill_holynova.png' },
+  groupheal:   { n: 'GROUPHEAL',   zh: '群體治癒',   stat: 'fth', req: 40,  cd: 10, kind: 'groupheal', pow: 1.25, icon: 'assets/skills/skill_groupheal.png' },
+  holynova:    { n: 'HOLYNOVA',    zh: '神聖新星',   stat: 'fth', req: 50,  cd: 10, kind: 'aoe',       pow: 1.6, aoeR: 30, healPulse: 0.75, mobDmgDown: 0.25, slowPct: 0.20, debuffDur: 5.0, icon: 'assets/skills/skill_holynova.png' },
   judgment:    { n: 'JUDGMENT',    zh: '神聖審判',   stat: 'fth', req: 70,  cd: 9,  kind: 'dmg',       pow: 2.7, ranged: true, vulnPct: 0.35, vulnDur: 5.0, icon: 'assets/skills/skill_judgment.png' },
-  divineheal:  { n: 'DIVINEHEAL',  zh: '大聖光治癒', stat: 'fth', req: 80,  cd: 11, kind: 'heal',      pow: 4.2, icon: 'assets/skills/skill_divineheal.png' },
-  divinewrath: { n: 'DIVINEWRATH', zh: '神罰降臨',   stat: 'fth', req: 100, cd: 16, kind: 'aoe',       pow: 3.0, aoeR: 38, healPulse: 2.2, selfInvulnDur: 1.0, icon: 'assets/skills/skill_divinewrath.png' },
+  divineheal:  { n: 'DIVINEHEAL',  zh: '大聖光治癒', stat: 'fth', req: 80,  cd: 11, kind: 'heal',      pow: 2.75, icon: 'assets/skills/skill_divineheal.png' },
+  divinewrath: { n: 'DIVINEWRATH', zh: '神罰降臨',   stat: 'fth', req: 100, cd: 16, kind: 'aoe',       pow: 3.0, aoeR: 38, healPulse: 1.5, selfInvulnDur: 1.0, icon: 'assets/skills/skill_divinewrath.png' },
 };
 
 // ===== Auto-Active Passives (Unlocked automatically at 30 / 60 / 90 per stat — NO skill bar needed!) =====
@@ -57,7 +57,7 @@ const PASSIVES = [
   { id: 'mag_90', stat: 'mag', req: 90, n: 'ARCHMAGE',       zh: '大魔導師', icon: 'assets/skills/passive_mag_90.png', desc: '所有 MAG 技能傷害額外 +25%' },
   // FTH Passives
   { id: 'fth_30', stat: 'fth', req: 30, n: 'MERCY',          zh: '慈悲之心', icon: 'assets/skills/passive_fth_30.png', desc: '所有治療技能回復量額外 +20%' },
-  { id: 'fth_60', stat: 'fth', req: 60, n: 'HOLY PULSE',     zh: '聖光脈衝', icon: 'assets/skills/passive_fth_60.png', desc: '每施放 1 次技能累積 1 層，滿 5 層清零並爆發：回復全體友方單位 FTH×3 血量，同時對附近敵人造成 FTH×3 魔法傷害' },
+  { id: 'fth_60', stat: 'fth', req: 60, n: 'HOLY PULSE',     zh: '聖光脈衝', icon: 'assets/skills/passive_fth_60.png', desc: '每施放 1 次技能累積 1 層，滿 5 層清零並爆發：回復全體友方單位 FTH×2.0 血量，同時對附近敵人造成 FTH×3 魔法傷害' },
   { id: 'fth_90', stat: 'fth', req: 90, n: 'DIVINE GRACE',   zh: '神恩庇佑', icon: 'assets/skills/passive_fth_90.png', desc: '自己與同隊隊友所受傷害額外 -10% 減傷' },
 ];
 
