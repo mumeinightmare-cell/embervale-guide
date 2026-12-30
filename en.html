@@ -170,7 +170,8 @@
           <tr><td><code>!tp &lt;location&gt; [top|mid|bot]</code></td><td>Pay Gold based on distance (<code>dist × 0.25G</code>, min 10G) to teleport to <code>camp/forest/swamp/mine/grove/lava/blood</code></td></tr>
           <tr><td><code>!chop</code> <code>!mine</code> <code>!fish</code> <code>!camp</code></td><td>Idle gathering loops: Wood / Ore / Fish / Campfire Rest (5% HP/s)</td></tr>
           <tr><td><code>!summon lava_eel</code></td><td>Consume 1 <code>lava_eel_bait</code> in Volcanic Rift to summon Lv.54 Lava Eel (2m limit, 5m global CD; summoning party/solo auto-focuses boss while nearby fighting trash mobs flee)</td></tr>
-          <tr><td><code>!team</code> / <code>!join group @leader</code></td><td>Form or join a 2–6 player party</td></tr>
+          <tr><td><code>!team</code> / <code>!join group @leader</code></td><td>Form or join a <strong>2–6 player standard party</strong> (overworld &amp; 6P raids)</td></tr>
+          <tr><td><code>!team10</code> / <code>!raidteam</code></td><td>Form or join a <strong>2–10 player Large Raid team</strong> (Volcano Raid &amp; 10P endgame raids)</td></tr>
           <tr><td><code>!raid swamp|forest|mine|grove</code> / <code>!solo ...</code></td><td>Start a 2–6p Team Raid (5:00 limit) or Solo Raid (6:30 limit, independent CD per dungeon)</td></tr>
           <tr><td><code>!heal pillar 1-5</code> / <code>!destory_root</code></td><td>Raid mechanics: break Goblin Warlord heal pillars / leader unlocks Corrupted Forest's 3 purple roots</td></tr>
         </tbody>
@@ -853,7 +854,7 @@
         { name: 'Infernal Bat (25 HP Fixed DMG · Spawns Players×3)', role: 'Bow 5 DMG / Dagger & Staff 3 DMG (Team Melee cannot reach; Solo Melee hits for 3 DMG) | Auto-prioritized when spawned; typing !pillar assigns the 3 closest heroes to break the unlocked pillar | Hits stack unlimited Bat Mark (+12% Bat DMG/stack)', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
       ],
       mechanics: [
-        '<strong>Walkable Ring &amp; 10s Countdown (2–10P)</strong>: Normal parties cap at 6 players; use <code>!team volcano</code> to form a 10-player Volcano Raid team. Players scatter around the two dark-crimson rings on entry; Boss rises from the central caldera after 10s.',
+        '<strong>Walkable Ring &amp; 10s Countdown (2–10P)</strong>: Standard <code>!team</code> caps at 6 players; use <code>!team10</code> (or <code>!raidteam</code>) to form a 10-player Large Raid team. Players scatter around the two dark-crimson rings on entry; Boss rises from the central caldera after 10s.',
         '<strong>120° Cone Basic &amp; 5s Fire Pillar</strong>: Basic deals 50% Phys + 50% Fire Mag DMG + 3s <strong>Hellfire (5% Max HP/s)</strong>; every <strong>5s</strong> shoots a Fire Pillar dealing <strong>fixed 50% Max HP DMG + 3s Stun</strong>; all hits apply <strong>Weapon Seal</strong>.',
         '<strong>80 / 60 / 40 / 20% Charge Interrupt (Max 4×)</strong>: <strong>5s Pre + 10s Charge (15s window)</strong> — Boss becomes Invincible, clears debuffs &amp; player active buffs (keeps set/weapon perks &amp; Tonic), unlocks 1 Pillar &amp; spawns <strong>Players × 3 Infernal Bats</strong> (each hit adds unlimited stacking Bat Mark +12% DMG/stack). Breaking the pillar triggers <strong>5s FREE DPS</strong>; failing deals <strong>fixed 95% Max HP DMG</strong> to all players!',
         '<strong>Exclusive Command <code>!pillar</code> / <code>!打柱</code> / <code>!破柱</code></strong>: During the 15s charge window (5s Pre + 10s Charge), any member can type <code>!pillar</code> (optionally <code>!pillar 1-4</code>) to shatter the unlocked Obsidian Magma Pillar, interrupting the charge for <strong>5s FREE DPS</strong>.',
