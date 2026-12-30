@@ -661,6 +661,7 @@
       if (ac.regenPct) fx.push(`Regen ${Math.round(ac.regenPct * 100)}% Max HP/s`);
       if (ac.lowHpShieldPct) fx.push(`Below 50% HP: ${Math.round(ac.lowHpShieldPct * 100)}% Max HP Shield (${ac.lowHpShieldCd || 60}s CD)`);
       if (ac.fireTerrainImmune) fx.push('Immune to Fire Terrain Damage');
+      if (ac.retaliateBurnVuln) fx.push('When hit by enemy: inflicts 3s Burn (85 DPS) + 3s +15% Vulnerability');
       if (ac.scorchMarkOnHit) fx.push('Hits apply Scorch Mark (counts as burning; hits trigger +50% extra DMG)');
       accRows += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(ac.icon, false)}<div><strong>${ac.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge purple">ACCESSORY</span></td><td>${fx.join(' | ')}</td><td><small>${ac.dropLocation || 'Boss / Rare Drop'}</small></td></tr>`;
     }
@@ -782,12 +783,12 @@
       bosses: [
         { name: 'Final Boss: Lv.55 Infernal Seraph — Ignis', role: 'Colossal Stationary Boss (ATK 1,160 / DEF 600) | Immovable & KB Immune | All hits apply Weapon Seal', img: 'assets/dungeon/volcano_raid/boss_infernal_seraph.png' },
         { name: '4 Corner Obsidian Magma Pillars (Scheme A)', role: 'Locked outside charge; 1 pillar unlocks per 20% threshold to interrupt', img: 'assets/dungeon/volcano_raid/obsidian_pillar.png' },
-        { name: 'Infernal Bat (50 HP Fixed DMG)', role: 'Bow 5 DMG / Dagger & Staff 3 DMG / Melee cannot reach | Ranged AI auto-focuses', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
+        { name: 'Infernal Bat (50 HP Fixed DMG · Spawns Players×3)', role: 'Bow 5 DMG / Dagger & Staff 3 DMG (Team Melee cannot reach; Solo Melee hits for 3 DMG) | Ranged AI auto-focuses | Hits stack unlimited Bat Mark (+12% Bat DMG/stack)', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
       ],
       mechanics: [
         '<strong>Walkable Ring &amp; 10s Countdown</strong>: Players scatter around the two dark-crimson rings on entry; Boss rises from the central caldera after 10s.',
         '<strong>120° Cone Basic &amp; 5s Fire Pillar</strong>: Basic deals 50% Phys + 50% Fire Mag DMG + 3s <strong>Hellfire (5% Max HP/s)</strong>; every <strong>5s</strong> shoots a Fire Pillar dealing <strong>fixed 50% Max HP DMG + 3s Stun</strong>; all hits apply <strong>Weapon Seal</strong>.',
-        '<strong>80 / 60 / 40 / 20% Charge Interrupt (Max 4×)</strong>: <strong>5s Pre + 10s Charge (15s window)</strong> — Boss becomes Invincible, clears debuffs &amp; player active buffs (keeps set/weapon perks &amp; Tonic), unlocks 1 Pillar &amp; spawns Infernal Bats. Breaking the pillar triggers <strong>5s FREE DPS</strong>; failing deals <strong>fixed 95% Max HP DMG</strong> to all players!',
+        '<strong>80 / 60 / 40 / 20% Charge Interrupt (Max 4×)</strong>: <strong>5s Pre + 10s Charge (15s window)</strong> — Boss becomes Invincible, clears debuffs &amp; player active buffs (keeps set/weapon perks &amp; Tonic), unlocks 1 Pillar &amp; spawns <strong>Players × 3 Infernal Bats</strong> (each hit adds unlimited stacking Bat Mark +12% DMG/stack). Breaking the pillar triggers <strong>5s FREE DPS</strong>; failing deals <strong>fixed 95% Max HP DMG</strong> to all players!',
       ],
       mobDrops: [
         { who: 'Add: Infernal Bat (50 HP Fixed DMG)', items: ['infernal_bat_wing'], qty: '×1', chance: '45%', note: 'Personal Loot' },

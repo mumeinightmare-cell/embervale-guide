@@ -747,6 +747,7 @@
       if (ac.regenPct) fx.push(`每秒回復 ${Math.round(ac.regenPct * 100)}% 最大 HP`);
       if (ac.lowHpShieldPct) fx.push(`血量低於 50% 時獲得 ${Math.round(ac.lowHpShieldPct * 100)}% 最大 HP 護盾 (${ac.lowHpShieldCd || 60}s CD)`);
       if (ac.fireTerrainImmune) fx.push('免疫火系地形傷害（火山灼燒／火軌／獵犬自爆）');
+      if (ac.retaliateBurnVuln) fx.push('被敵人攻擊時反擊施加 3 秒灼燒（85 DPS）＋ 3 秒 +15% 易傷');
       if (ac.scorchMarkOnHit) fx.push('攻擊目標附加「灼燒印記」（視為灼燒，攻擊印記觸發額外 +50% 傷害）');
       accRows += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(ac.icon, false)}<div><strong>${ac.nameZh}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge purple">飾品 (無Lv)</span></td><td>${fx.join('｜')}</td><td><small>${ac.dropLocation || 'Boss／稀有掉落'}</small></td></tr>`;
     }
@@ -875,12 +876,12 @@
       bosses: [
         { name: 'Final Boss：Lv.55 煉獄熾天使・伊格尼斯', role: '超大型固定 Boss（ATK 1,160 / DEF 600）｜不可移動免擊退｜全攻擊附加武器封印', img: 'assets/dungeon/volcano_raid/boss_infernal_seraph.png' },
         { name: '四角黑曜熔岩柱 ×4（方案 A）', role: '非蓄力無敵；80/60/40/20% 依序解鎖 1 根柱打斷蓄力', img: 'assets/dungeon/volcano_raid/obsidian_pillar.png' },
-        { name: '煉獄蝙蝠（50 HP 固定傷）', role: '弓 5 傷／飛刀法杖聖杖 3 傷／近戰無法打中｜遠程 AI 自動優先集火', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
+        { name: '煉獄蝙蝠（50 HP 固定傷・召喚 人數×3）', role: '弓 5 傷／飛刀法杖聖杖 3 傷（團戰近戰打唔中，單刷 Solo 近戰可打 3 傷）｜遠程 AI 優先集火｜攻擊疊加無上限印記，每層 +12% 蝙蝠傷害', img: 'assets/dungeon/volcano_raid/infernal_bat.png' },
       ],
       mechanics: [
         '<strong>環形場地與 10 秒倒數</strong>：玩家入場自動散開於兩條暗紅圓環內行走（不可踩入中央火山口或走出外圈），10 秒後超大型 Boss 登場。',
         '<strong>普攻（內環 120° AOE）＆ 5 秒火柱</strong>：普攻為 50% 物理＋50% 火魔混合傷並附加 3 秒 <strong>地獄火（5% Max HP/s）</strong>；每 <strong>5 秒</strong>隨機射出火柱造成 <strong>固定 50% Max HP 傷＋暈 3 秒</strong>；所有命中一律施加<strong>武器封印</strong>。',
-        '<strong>80 / 60 / 40 / 20% 蓄力打斷（最多 4 次）</strong>：進入 <strong>5s Pre + 10s Charge（共 15 秒）</strong>，Boss 無敵免暈、清自身 Debuff 與玩家正面 Buff（保留套裝／武器特效／清涼秘藥），解鎖對應 1 根石柱並召喚煉獄蝙蝠；15 秒內打爆石柱即觸發 <strong>5 秒 FREE DPS</strong>，失敗全場承受 <strong>固定 95% Max HP 傷</strong>！',
+        '<strong>80 / 60 / 40 / 20% 蓄力打斷（最多 4 次）</strong>：進入 <strong>5s Pre + 10s Charge（共 15 秒）</strong>，Boss 無敵免暈、清自身 Debuff 與玩家正面 Buff（保留套裝／武器特效／清涼秘藥），解鎖對應 1 根石柱並召喚 <strong>人數 × 3 隻煉獄蝙蝠</strong>（蝙蝠每次攻擊疊加無上限印記，每層 +12% 傷）；15 秒內打爆石柱即觸發 <strong>5 秒 FREE DPS</strong>，失敗全場承受 <strong>固定 95% Max HP 傷</strong>！',
       ],
       mobDrops: [
         { who: '場內小怪：煉獄蝙蝠（50 HP 固定傷）', items: ['infernal_bat_wing'], qty: '×1', chance: '45%', note: '個人獨立掉落' },

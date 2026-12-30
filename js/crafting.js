@@ -284,6 +284,7 @@ const CRAFTING = (() => {
       slot: 'accessory', icon: 'assets/accessories/seraph_cloak.png',
       dr: 0.08,
       fireTerrainImmune: true,
+      retaliateBurnVuln: { dur: 3.0, burnDps: 85, vulnPct: 0.15 },
       dropLocation: '火山副本合成（煉天使羽毛×10 + 淨化火種×3 + 酋長徽章×3 + 元素火核×30 + 45,000G）',
     },
   };
