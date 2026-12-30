@@ -205,7 +205,7 @@
         <thead><tr><th style="width:36%">指令</th><th>功能說明</th></tr></thead>
         <tbody>
           <tr><td><code>!join [sword|bow|staff|two-hand]</code></td><td>加入遊戲並選擇初始武器（輸入任何指令都會自動加入）</td></tr>
-          <tr><td><code>!sword</code> <code>!bow</code> <code>!staff</code> <code>!two-hand</code> / <code>!equip 武器 [副手]</code></td><td>切換武器：支援單手、雙手握（<code>!equip 2h 武器</code>）、雙持同武器（<code>!equip 2 武器</code>）與<strong>左右手混搭兩把不同武器／盾</strong>（弓／雙手劍／雙刀除外）</td></tr>
+          <tr><td><code>!sword</code> <code>!bow</code> <code>!staff</code> <code>!two-hand</code> / <code>!equip 物品 [副手]</code></td><td>切換武器、防具或飾品：支援單手、雙手握（<code>!equip 2h 武器</code>）、雙持同武器（<code>!equip 2 武器</code>）、<strong>左右手混搭兩把不同武器／盾</strong>，以及直接穿戴背包內嘅<strong>防具（頭／身／腿，例：<code>!equip goblin_captain_body</code>）與飾品</strong></td></tr>
           <tr><td><code>!str 3</code> <code>!dex 3</code> <code>!mag 3</code> <code>!fth 3</code> / <code>!reset</code></td><td>分配屬性點數 / 洗點重配（洗點加點唔會亂改你的技能欄）</td></tr>
           <tr><td><code>!auto</code></td><td><strong>新手推薦！</strong>開啟／關閉自動分配屬性點數，升級時自動幫你配點唔使手動加</td></tr>
           <tr><td><code>!fight [特定敵人名稱]</code></td><td>打怪指令：<strong>支援全地圖指定特定敵人</strong>（例：<code>!fight 哥布林弓手</code>、<code>!fight 鐵魔像</code>、<code>!fight 樹精長老</code>、<code>!fight 鮮血主教</code>、<code>!fight slime</code>，會自動帶你去對應地區並優先擊殺該目標）</td></tr>
@@ -248,7 +248,7 @@
           <tr><td><code>!forest</code> / <code>!mountain</code> / <code>!swamp</code> / <code>!grove</code> / <code>!lava</code> / <code>!blood</code></td><td>前往各大野外地區討伐（支援 <code>top|mid|bot</code> 選路及指定怪名）；<code>!lava</code> 前往 Lv.48–54 黑曜火山裂谷；<code>!blood</code> 經北面黑暗傳送門進入 Lv.56–62 鮮血教團領地</td></tr>
           <tr><td><code>!tp &lt;地點&gt; [top|mid|bot]</code> / <code>!傳送</code></td><td>花費 Gold 按距離快速傳送（<code>距離 × 0.25G</code>，最低 10G；支援 <code>camp/forest/swamp/mine/grove/lava/blood</code>；<code>!tp blood</code> 按到教團傳送門距離計費）</td></tr>
           <tr><td><code>!chop</code> <code>!mine</code> <code>!fish</code> <code>!camp</code></td><td>掛機採集：斬樹（木頭）／挖礦（礦石）／釣魚（魚）／篝火回血（5%/s）</td></tr>
-          <tr><td><code>!summon lava_eel</code> / <code>!召喚 熔岩鰻</code></td><td>於火山裂谷消耗 1 個 <code>熔岩鰻誘餌</code> 召喚 Lv.54 熔岩鰻野王（限時 2 分鐘、全域 5 分鐘 CD；召喚隊伍／單人自動優先集火不打小怪）</td></tr>
+          <tr><td><code>!summon lava_eel</code> / <code>!召喚 熔岩鰻</code></td><td>於火山裂谷消耗 1 個 <code>熔岩鰻誘餌</code> 召喚 Lv.54 熔岩鰻野王（限時 2 分鐘、全域 5 分鐘 CD；召喚隊伍／單人自動優先集火，周圍交戰小怪失仇恨逃跑）</td></tr>
           <tr><td><code>!team</code> / <code>!join group @隊長</code></td><td>建立或加入 2–6 人隊伍共同打怪與攻略副本</td></tr>
           <tr><td><code>!raid swamp|forest|mine|grove</code> / <code>!solo ...</code></td><td>發起團隊副本（2–6 人，限時 5 分鐘）或單人挑戰副本（限時 6 分 30 秒，各副本獨立 CD）</td></tr>
           <tr><td><code>!heal pillar 1-5</code> / <code>!destory_root</code></td><td>副本專屬機制指令：哥布林王戰破壞回血柱 / 腐化森林副本由隊長解鎖 3 條紫色腐化樹根</td></tr>
@@ -432,15 +432,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230c"></script>
-<script src="js/skills.js?v=20261230c"></script>
-<script src="assets/enemies/enemies_assets.js?v=20261230c"></script>
-<script src="js/materials.js?v=20261230c"></script>
-<script src="js/loot.js?v=20261230c"></script>
-<script src="js/recipes.js?v=20261230c"></script>
-<script src="js/crafting.js?v=20261230c"></script>
-<script src="js/dismantle.js?v=20261230c"></script>
-<script src="js/chest.js?v=20261230c"></script>
+<script src="js/util.js?v=20261230f"></script>
+<script src="js/skills.js?v=20261230f"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230f"></script>
+<script src="js/materials.js?v=20261230f"></script>
+<script src="js/loot.js?v=20261230f"></script>
+<script src="js/recipes.js?v=20261230f"></script>
+<script src="js/crafting.js?v=20261230f"></script>
+<script src="js/dismantle.js?v=20261230f"></script>
+<script src="js/chest.js?v=20261230f"></script>
 
 <script>
 (() => {

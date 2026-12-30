@@ -126,7 +126,7 @@
         <thead><tr><th style="width:36%">Command</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>!join [sword|bow|staff|two-hand]</code></td><td>Join the game with your starter weapon (any command also auto-joins)</td></tr>
-          <tr><td><code>!sword</code> <code>!bow</code> <code>!staff</code> <code>!two-hand</code> / <code>!equip &lt;w1&gt; [w2]</code></td><td>Switch weapons: 1H, Two-Hand (<code>!equip 2h &lt;w&gt;</code>, ×1.5 ATK), Dual-Wield (<code>!equip 2 &lt;w&gt;</code>, ×2.0 ATK), or <strong>mix-and-match 2 different 1H weapons/shields</strong> (excludes bows, greatswords, daggers)</td></tr>
+          <tr><td><code>!sword</code> <code>!bow</code> <code>!staff</code> <code>!two-hand</code> / <code>!equip &lt;item&gt; [offhand]</code></td><td>Equip weapons, armors, or accessories: 1H, Two-Hand (<code>!equip 2h &lt;w&gt;</code>, ×1.5 ATK), Dual-Wield (<code>!equip 2 &lt;w&gt;</code>, ×2.0 ATK), <strong>mix-and-match 2 different 1H weapons/shields</strong>, or equip owned <strong>head/body/legs armor (e.g. <code>!equip goblin_captain_body</code>) &amp; accessories</strong></td></tr>
           <tr><td><code>!str 3</code> <code>!dex 3</code> <code>!mag 3</code> <code>!fth 3</code> / <code>!reset</code></td><td>Spend stat points / full stat respec (spending points never overwrites your skill bar)</td></tr>
           <tr><td><code>!auto</code></td><td><strong>Recommended for Beginners!</strong> Toggle automatic stat point allocation on level-up</td></tr>
           <tr><td><code>!fight [specific enemy]</code></td><td>Fight &amp; prioritize <strong>any specific enemy across all regions</strong> (e.g. <code>!fight archer</code>, <code>!fight iron_golem</code>, <code>!fight elder</code>, <code>!fight bishop</code>, <code>!fight slime</code> — auto-routes to that mob's region!)</td></tr>
@@ -169,7 +169,7 @@
           <tr><td><code>!forest</code> / <code>!mountain</code> / <code>!swamp</code> / <code>!grove</code> / <code>!lava</code> / <code>!blood</code></td><td>Travel to overworld regions (supports <code>top|mid|bot</code> &amp; mob target); <code>!lava</code> goes to Lv.48–54 Volcanic Rift; <code>!blood</code> enters Lv.56–62 Blood Cult Sanctum</td></tr>
           <tr><td><code>!tp &lt;location&gt; [top|mid|bot]</code></td><td>Pay Gold based on distance (<code>dist × 0.25G</code>, min 10G) to teleport to <code>camp/forest/swamp/mine/grove/lava/blood</code></td></tr>
           <tr><td><code>!chop</code> <code>!mine</code> <code>!fish</code> <code>!camp</code></td><td>Idle gathering loops: Wood / Ore / Fish / Campfire Rest (5% HP/s)</td></tr>
-          <tr><td><code>!summon lava_eel</code></td><td>Consume 1 <code>lava_eel_bait</code> in Volcanic Rift to summon Lv.54 Lava Eel (2m limit, 5m global CD; summoning party/solo auto-focuses boss)</td></tr>
+          <tr><td><code>!summon lava_eel</code></td><td>Consume 1 <code>lava_eel_bait</code> in Volcanic Rift to summon Lv.54 Lava Eel (2m limit, 5m global CD; summoning party/solo auto-focuses boss while nearby fighting trash mobs flee)</td></tr>
           <tr><td><code>!team</code> / <code>!join group @leader</code></td><td>Form or join a 2–6 player party</td></tr>
           <tr><td><code>!raid swamp|forest|mine|grove</code> / <code>!solo ...</code></td><td>Start a 2–6p Team Raid (5:00 limit) or Solo Raid (6:30 limit, independent CD per dungeon)</td></tr>
           <tr><td><code>!heal pillar 1-5</code> / <code>!destory_root</code></td><td>Raid mechanics: break Goblin Warlord heal pillars / leader unlocks Corrupted Forest's 3 purple roots</td></tr>
@@ -352,15 +352,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230c"></script>
-<script src="js/skills.js?v=20261230c"></script>
-<script src="assets/enemies/enemies_assets.js?v=20261230c"></script>
-<script src="js/materials.js?v=20261230c"></script>
-<script src="js/loot.js?v=20261230c"></script>
-<script src="js/recipes.js?v=20261230c"></script>
-<script src="js/crafting.js?v=20261230c"></script>
-<script src="js/dismantle.js?v=20261230c"></script>
-<script src="js/chest.js?v=20261230c"></script>
+<script src="js/util.js?v=20261230f"></script>
+<script src="js/skills.js?v=20261230f"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230f"></script>
+<script src="js/materials.js?v=20261230f"></script>
+<script src="js/loot.js?v=20261230f"></script>
+<script src="js/recipes.js?v=20261230f"></script>
+<script src="js/crafting.js?v=20261230f"></script>
+<script src="js/dismantle.js?v=20261230f"></script>
+<script src="js/chest.js?v=20261230f"></script>
 
 <script>
 (() => {
