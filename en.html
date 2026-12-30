@@ -644,7 +644,7 @@
       const rec = CRAFTING.RECIPES[id];
       const craftLine = rec ? `<br><strong>⚒️ Craft:</strong> ` + Object.entries(rec.cost || {}).map(([k, v]) => k === 'gold' ? `<span style="color:#a86b08;font-weight:bold">💰 ${v}G</span>` : `${matLabel(k)} ×${v}`).join(' + ') : '';
       const lvlTag = w.free ? ' <span class="badge">Lv.1 Starter</span>' : (w.reqLvl ? ` <span class="badge">Lv.${w.reqLvl}</span>` : '');
-      rows += `<tr><td>${imgTag(w.icon, false)}<strong>${w.nameEn}</strong>${lvlTag}<br><code>${id}</code></td><td>${w.base}</td><td>${w.stat.toUpperCase()} ${w.mult}×</td><td>${w.spd}s</td><td>${w.range}px</td><td>${notes.join(' / ')}${fx.length ? '<br>' + fx.join('<br>') : ''}${craftLine}</td></tr>`;
+      rows += `<tr><td>${imgTag(w.icon, false)}<strong>${w.nameEn}</strong>${lvlTag}<br><code>${id}</code></td><td>${w.base}</td><td>${w.stat.toUpperCase()} ${w.mult}×${w.magMult ? `<br>MAG ${w.magMult}×` : ''}</td><td>${w.spd}s</td><td>${w.range}px</td><td>${notes.join(' / ')}${fx.length ? '<br>' + fx.join('<br>') : ''}${craftLine}</td></tr>`;
     }
     weapCatWrap.innerHTML += `<h3>${cat.title}</h3><div class="tbl-wrap"><table><thead><tr><th>Weapon</th><th>Base ATK</th><th>Scaling</th><th>Speed</th><th>Range</th><th>Grip, Perks &amp; Craft Recipe</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }

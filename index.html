@@ -729,7 +729,7 @@
       const rec = CRAFTING.RECIPES[id];
       const craftLine = rec ? `<br><strong>⚒️ 合成：</strong>` + Object.entries(rec.cost || {}).map(([k, v]) => k === 'gold' ? `<span style="color:#a86b08;font-weight:bold">💰 ${v}G</span>` : `${matLabel(k)} ×${v}`).join(' + ') : '';
       const lvlTag = w.free ? ' <span class="badge">Lv.1 初始</span>' : (w.reqLvl ? ` <span class="badge">Lv.${w.reqLvl}</span>` : '');
-      rows += `<tr><td>${imgTag(w.icon, false)}<strong>${w.nameZh}</strong>${lvlTag}<br><code>${id}</code></td><td>${w.base}</td><td>${w.stat.toUpperCase()} ${w.mult}×</td><td>${w.spd}s</td><td>${w.range}px</td><td>${notes.join(' / ')}${fx.length ? '<br>' + fx.join('<br>') : ''}${craftLine}</td></tr>`;
+      rows += `<tr><td>${imgTag(w.icon, false)}<strong>${w.nameZh}</strong>${lvlTag}<br><code>${id}</code></td><td>${w.base}</td><td>${w.stat.toUpperCase()} ${w.mult}×${w.magMult ? `<br>MAG ${w.magMult}×` : ''}</td><td>${w.spd}s</td><td>${w.range}px</td><td>${notes.join(' / ')}${fx.length ? '<br>' + fx.join('<br>') : ''}${craftLine}</td></tr>`;
     }
     weapCatWrap.innerHTML += `<h3>${cat.title}</h3><div class="tbl-wrap"><table><thead><tr><th>武器</th><th>基礎攻</th><th>倍率</th><th>攻速</th><th>距離</th><th>持握規則・特效・合成配方</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }

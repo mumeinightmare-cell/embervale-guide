@@ -130,12 +130,14 @@
 
   <div class="tabs">
     <button class="tab active" data-tab="hero" onclick="switchTab('hero')">🧙 我的角色 & 狀態</button>
+    <button class="tab" data-tab="skills" onclick="switchTab('skills')">⚡ 技能配置</button>
     <button class="tab" data-tab="bag" onclick="switchTab('bag')">🎒 背包素材 & 裝備</button>
     <button class="tab" data-tab="craft" onclick="switchTab('craft')">⚒️ 可合成清單 (!craftlist)</button>
     <button class="tab" data-tab="world" onclick="switchTab('world')">🌍 線上玩家 & 副本即時狀態</button>
   </div>
 
   <div id="tab-hero"></div>
+  <div id="tab-skills" style="display:none;"></div>
   <div id="tab-bag" style="display:none;"></div>
   <div id="tab-craft" style="display:none;"></div>
   <div id="tab-world" style="display:none;"></div>
@@ -231,7 +233,7 @@ function getSkillMeta(id) {
 function switchTab(t) {
   currentTab = t;
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-  ['hero', 'bag', 'craft', 'world'].forEach(k => {
+  ['hero', 'skills', 'bag', 'craft', 'world'].forEach(k => {
     document.getElementById('tab-' + k).style.display = (k === t) ? '' : 'none';
   });
   renderAll();
@@ -730,6 +732,88 @@ function renderCraftTab() {
   `;
 }
 
+function renderSkillsTab() {
+  const el = document.getElementById('tab-skills');
+  const h = getActiveHero();
+  if (!h || typeof SKILLS === 'undefined') {
+    el.innerHTML = `<div class="card empty">請先選擇角色以管理技能欄。</div>`;
+    return;
+  }
+  const st = h.stats || { str: 5, dex: 5, mag: 5, fth: 5 };
+  const slots = Array.isArray(h.slots) ? h.slots : [];
+  const STAT_META = [
+    { key: 'str', label: '⚔️ STR 力量', col: '#f87171' },
+    { key: 'dex', label: '🏹 DEX 敏捷', col: '#4ade80' },
+    { key: 'mag', label: '🔮 MAG 魔力', col: '#60a5fa' },
+    { key: 'fth', label: '✨ FTH 信仰', col: '#fde047' },
+  ];
+
+  const curSlotHtml = [0, 1, 2, 3, 4, 5].map(idx => {
+    const sid = slots[idx];
+    const sk = sid && SKILLS[sid];
+    return `<div class="item-card" style="border-color:${sk ? 'rgba(245,194,107,0.45)' : 'var(--border)'};">
+      ${sk && sk.icon ? `<img src="${esc(sk.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;font-size:13px;">${idx + 1}</div>`}
+      <div class="item-meta">
+        <div class="item-name">格 ${idx + 1}：${sk ? esc(sk.zh || sk.n) : '（空）'}</div>
+        <div class="item-sub">${sk ? `${sk.stat.toUpperCase()} ${sk.req} • CD ${sk.cd}s` : '未裝備'}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const groupsHtml = STAT_META.map(sm => {
+    const val = st[sm.key] || 5;
+    const list = Object.entries(SKILLS).filter(([, sk]) => sk.stat === sm.key).sort((a, b) => a[1].req - b[1].req);
+    const rows = list.map(([sid, sk]) => {
+      const unlocked = val >= sk.req;
+      const inSlot = slots.indexOf(sid);
+      const btns = unlocked ? [1, 2, 3, 4, 5, 6].map(n => {
+        const isCur = inSlot === (n - 1);
+        const cmd = `!change_skill${n}_${sk.stat}_${sk.req}`;
+        return `<button class="cmd-pill" style="${isCur ? 'border-color:#4ade80;color:#4ade80;' : ''}" onclick="copyCmd('${esc(cmd)}')" title="${esc(cmd)}">格${n}</button>`;
+      }).join('') : `<span style="font-size:12px;color:var(--muted);">🔒 需 ${sm.key.toUpperCase()} ${sk.req}（目前 ${val}）</span>`;
+      return `<div class="craft-row" style="${unlocked ? '' : 'opacity:0.55;'}">
+        <div style="display:flex;align-items:center;gap:10px;">
+          ${sk.icon ? `<img class="pixel-icon" src="${esc(sk.icon)}" alt="">` : ''}
+          <div>
+            <div style="font-weight:700;color:${unlocked ? '#f8fafc' : 'var(--muted)'};">${esc(sk.zh || sk.n)} <small style="color:${sm.col};">(${sm.key.toUpperCase()} ${sk.req})</small>${inSlot >= 0 ? ` <span style="color:#4ade80;font-size:11px;">[已裝於格${inSlot + 1}]</span>` : ''}</div>
+            <div style="font-size:12px;color:var(--muted);">CD ${sk.cd}s • ${esc(sk.kind.toUpperCase())} • 倍率 ${sk.pow}×</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">${btns}</div>
+      </div>`;
+    }).join('');
+    return `<div class="card" style="margin-bottom:14px;">
+      <h2 style="color:${sm.col};">${sm.label}（目前：${val} 點）</h2>
+      ${rows}
+    </div>`;
+  }).join('');
+
+  const passivesHtml = (typeof PASSIVES !== 'undefined' ? PASSIVES : []).map(p => {
+    const unlocked = (st[p.stat] || 5) >= p.req;
+    return `<div class="craft-row" style="${unlocked ? 'border-color:rgba(74,222,128,0.45);' : 'opacity:0.5;'}">
+      <div style="display:flex;align-items:center;gap:10px;">
+        ${p.icon ? `<img class="pixel-icon" src="${esc(p.icon)}" alt="">` : ''}
+        <div>
+          <div style="font-weight:700;color:${unlocked ? '#4ade80' : 'var(--muted)'};">${unlocked ? '✅' : '🔒'} ${esc(p.zh)} (${p.stat.toUpperCase()} ${p.req})</div>
+          <div style="font-size:12px;color:var(--muted);">${esc(p.desc)}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="card" style="margin-bottom:14px;">
+      <h2>⚡ 目前 6 格技能欄（點擊下方技能「格 1–6」即可直接替換，${webCtrlMode === 'exec' ? '免洗聊天室' : '複製指令'}）</h2>
+      <div class="item-grid">${curSlotHtml}</div>
+    </div>
+    ${groupsHtml}
+    <div class="card">
+      <h2>🌟 自動生效被動天賦（30 / 60 / 90 點 — 不佔技能格）</h2>
+      ${passivesHtml}
+    </div>
+  `;
+}
+
 function renderWorldTab() {
   const el = document.getElementById('tab-world');
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -795,6 +879,7 @@ function renderAll() {
     wBtn.style.color = webCtrlMode === 'exec' ? '#4ade80' : '#f5c26b';
   }
   if (currentTab === 'hero') renderHeroTab();
+  else if (currentTab === 'skills') renderSkillsTab();
   else if (currentTab === 'bag') renderBagTab();
   else if (currentTab === 'craft') renderCraftTab();
   else renderWorldTab();
