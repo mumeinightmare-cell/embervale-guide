@@ -365,15 +365,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230j"></script>
-<script src="js/skills.js?v=20261230j"></script>
-<script src="assets/enemies/enemies_assets.js?v=20261230j"></script>
-<script src="js/materials.js?v=20261230j"></script>
-<script src="js/loot.js?v=20261230j"></script>
-<script src="js/recipes.js?v=20261230j"></script>
-<script src="js/crafting.js?v=20261230j"></script>
-<script src="js/dismantle.js?v=20261230j"></script>
-<script src="js/chest.js?v=20261230j"></script>
+<script src="js/util.js?v=20261230k"></script>
+<script src="js/skills.js?v=20261230k"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230k"></script>
+<script src="js/materials.js?v=20261230k"></script>
+<script src="js/loot.js?v=20261230k"></script>
+<script src="js/recipes.js?v=20261230k"></script>
+<script src="js/crafting.js?v=20261230k"></script>
+<script src="js/dismantle.js?v=20261230k"></script>
+<script src="js/chest.js?v=20261230k"></script>
 
 <script>
 (() => {
@@ -611,17 +611,23 @@
     if (w.corruptMagConvert > 0) out.push(`<strong>★ Corrupt:</strong> Converts ${Math.round(w.corruptMagConvert * 100)}% of attack damage into Magic damage`);
     if (w.corruptRangeRoot) out.push(`<strong>★ Corrupt (Range):</strong> Roots target for ${w.corruptRangeRoot.dur || 2}s every ${w.corruptRangeRoot.cd || 10}s + skills apply ${Math.round((w.skillSlowPct || 0.05) * 100)}% Slow`);
     if (w.berserkEffect) out.push('<strong>★ Berserk:</strong> +1 stack/hit (resets after 3s out of combat); 15 hits → +5% ATK (5s), 25 hits → +15% ATK (5s)');
+    if (w.shieldReflectChance > 0) out.push(`<strong>★ Reflect Shield:</strong> ${Math.round(w.shieldReflectChance * 100)}% chance to reflect incoming enemy attack back`);
+    if (w.shieldBleedChance > 0) out.push(`<strong>★ Fang Retaliate:</strong> ${Math.round(w.shieldBleedChance * 100)}% chance on hit to inflict ${w.shieldBleedDur || 3}s Bleed`);
+    if (w.abyssalTentacleSummon > 0) out.push(`<strong>★ Faith Tentacle:</strong> ${Math.round(w.abyssalTentacleSummon * 100)}% on skill cast to summon Friendly Tentacle (5s Enemy Hallucination; Boss immune)`);
+    if (w.seaKingPullCd > 0) out.push(`<strong>★ Sea King Pull:</strong> Every ${w.seaKingPullCd}s pulls fighting enemies to you (excl. Raid Boss) + -30% DEF + 70% Phys / 30% Mag`);
     return out;
   };
   const WEAP_CATS = [
-    { key: 'sword', title: '⚔️ 1H Swords, Daggers & Axes' },
-    { key: 'twohand', title: '🗡️ Two-Handed Greatswords' },
-    { key: 'bow', title: '🏹 Bows (DEX Ranged)' },
-    { key: 'staff', title: '🪄 Staves (MAG / FTH)' },
-    { key: 'other', title: '🛡️ Shields, Clubs & Tools' },
+    { key: 'sword',     title: '⚔️ 1H Swords, Daggers & Axes' },
+    { key: 'twohand',   title: '🗡️ Two-Handed Greatswords' },
+    { key: 'bow',       title: '🏹 Bows (DEX Ranged)' },
+    { key: 'mag_staff', title: '🪄 Magic Staves (MAG)' },
+    { key: 'fth_staff', title: '✨ Holy Staves (FTH)' },
+    { key: 'shield',    title: '🛡️ Shields (Craftable Cap 35% DR)' },
+    { key: 'other',     title: '🔨 Clubs & Tools' },
   ];
-  const classifyWeapon = (id, w) => w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? 'staff' : (w.isShield || ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id)) ? 'other' : 'sword';
-  const weapBuckets = { sword: [], twohand: [], bow: [], staff: [], other: [] };
+  const classifyWeapon = (id, w) => w.isShield ? 'shield' : w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? (w.stat === 'fth' ? 'fth_staff' : 'mag_staff') : ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id) ? 'other' : 'sword';
+  const weapBuckets = { sword: [], twohand: [], bow: [], mag_staff: [], fth_staff: [], shield: [], other: [] };
   for (const [id, w] of Object.entries(CRAFTING.WEAPON_ITEMS)) { if (w.hidden) continue; weapBuckets[classifyWeapon(id, w)].push([id, w]); }
   const weapCatWrap = document.getElementById('weapCatWrap');
   for (const cat of WEAP_CATS) {

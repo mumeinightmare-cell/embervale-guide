@@ -191,11 +191,11 @@ const CRAFTING = (() => {
     fish_bone_bow:        { nameZh: '魚骨弓',         nameEn: 'FISH BONE BOW',        aliases: ['魚骨弓'],                       baseType: 'bow',     stat: 'dex', reqLvl: 12, base: 14, mult: 1.05, spd: 1.06, range: 72, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_fish_bone.png',          bleedOnHit: { chance: 0.30, dur: 2.0, flatDps: 8 } },
     fish_bone_staff:      { nameZh: '魚骨法杖',       nameEn: 'FISH BONE STAFF',      aliases: ['魚骨法杖', '魚骨杖'],           baseType: 'staff',   stat: 'mag', reqLvl: 12, base: 14, mult: 1.14, spd: 1.30, range: 64, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_fish_bone.png',        bleedOnHit: { chance: 0.30, dur: 2.0, flatDps: 8 } },
     fish_bone_shield:     { nameZh: '魚骨盾',         nameEn: 'FISH BONE SHIELD',     aliases: ['魚骨盾'],                       baseType: 'sword',   stat: 'str', reqLvl: 12, base: 10, mult: 0.72, spd: 1.05, range: 11, def: 0.19, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_fish_bone.png', bleedOnHit: { chance: 0.30, dur: 2.0, flatDps: 8 } },
-    sea_ore_sword:        { nameZh: '海礦劍',         nameEn: 'SEA ORE SWORD',        aliases: ['海礦劍', 'sea ore sword'],      baseType: 'sword',   stat: 'str', reqLvl: 50, gearTier: 'T2', base: 56, mult: 1.50, spd: 0.90, range: 14, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_sword_sea_ore.png' },
-    sea_ore_2h:           { nameZh: '海礦大劍',       nameEn: 'SEA ORE GREATSWORD',   aliases: ['海礦大劍'],                     baseType: 'twohand', stat: 'str', reqLvl: 50, gearTier: 'T2', base: 76, mult: 2.10, spd: 1.48, range: 18, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_sword_sea_ore.png' },
+    sea_ore_sword:        { nameZh: '海礦劍',         nameEn: 'SEA ORE SWORD',        aliases: ['海礦劍', 'sea ore sword'],      baseType: 'sword',   stat: 'str', reqLvl: 50, gearTier: 'T2', base: 50, mult: 1.50, spd: 0.90, range: 14, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_sword_sea_ore.png' },
+    sea_ore_2h:           { nameZh: '海礦大劍',       nameEn: 'SEA ORE GREATSWORD',   aliases: ['海礦大劍'],                     baseType: 'twohand', stat: 'str', reqLvl: 50, gearTier: 'T2', base: 69, mult: 2.10, spd: 1.48, range: 18, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_sword_sea_ore.png' },
     sea_ore_bow:          { nameZh: '海礦弓',         nameEn: 'SEA ORE BOW',          aliases: ['海礦弓'],                       baseType: 'bow',     stat: 'dex', reqLvl: 50, gearTier: 'T2', base: 58, mult: 1.48, spd: 0.94, range: 84, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_sea_ore.png' },
     sea_ore_staff:        { nameZh: '海礦法杖',       nameEn: 'SEA ORE STAFF',        aliases: ['海礦法杖', '海礦杖'],           baseType: 'staff',   stat: 'mag', reqLvl: 50, gearTier: 'T2', base: 58, mult: 1.55, spd: 1.20, range: 74, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_sea_ore.png' },
-    sea_ore_shield:       { nameZh: '海礦盾',         nameEn: 'SEA ORE SHIELD',       aliases: ['海礦盾'],                       baseType: 'sword',   stat: 'str', reqLvl: 50, gearTier: 'T2', base: 42, mult: 1.20, spd: 1.02, range: 12, def: 0.36, flatDef: 25, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_sea_ore.png' },
+    sea_ore_shield:       { nameZh: '海礦盾',         nameEn: 'SEA ORE SHIELD',       aliases: ['海礦盾'],                       baseType: 'sword',   stat: 'str', reqLvl: 50, gearTier: 'T2', base: 42, mult: 1.20, spd: 1.02, range: 12, def: 0.35, flatDef: 25, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_sea_ore.png' },
     enemy_leather_bow:    { nameZh: '強化皮革弓',     nameEn: 'REINFORCED LEATHER BOW',    aliases: ['強化皮革弓', '皮革弓'],     baseType: 'bow',     stat: 'dex', reqLvl: 24, base: 25, mult: 1.15, spd: 0.98, range: 76, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_enemy_leather.png' },
     enemy_leather_staff:  { nameZh: '強化皮革法杖',   nameEn: 'REINFORCED LEATHER STAFF',  aliases: ['強化皮革法杖', '皮革杖'],   baseType: 'staff',   stat: 'mag', reqLvl: 24, base: 25, mult: 1.22, spd: 1.26, range: 66, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_enemy_leather.png' },
     enemy_leather_shield: { nameZh: '強化皮革盾',     nameEn: 'REINFORCED LEATHER SHIELD', aliases: ['強化皮革盾', '皮革盾'],     baseType: 'sword',   stat: 'str', reqLvl: 24, base: 19, mult: 0.88, spd: 1.04, range: 11, def: 0.26, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_enemy_leather.png' },
@@ -203,12 +203,12 @@ const CRAFTING = (() => {
     enemy_bone_2h:        { nameZh: '精英哥布林硬骨大劍',   nameEn: 'ELITE GOBLIN BONE GREATSWORD', aliases: ['精英哥布林硬骨大劍', '精英硬骨大劍', '硬骨大劍'], baseType: 'twohand', stat: 'str', reqLvl: 38, base: 54, mult: 1.92, spd: 1.52, range: 17, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_sword_enemy_bone.png' },
     enemy_bone_bow:       { nameZh: '精英哥布林硬骨弓',     nameEn: 'ELITE GOBLIN BONE BOW',        aliases: ['精英哥布林硬骨弓', '精英硬骨弓', '硬骨弓'],     baseType: 'bow',     stat: 'dex', reqLvl: 38, base: 45, mult: 1.35, spd: 0.66, range: 80, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_enemy_bone.png' },
     enemy_bone_staff:     { nameZh: '精英哥布林硬骨法杖',   nameEn: 'ELITE GOBLIN BONE STAFF',      aliases: ['精英哥布林硬骨法杖', '精英硬骨法杖', '硬骨法杖'], baseType: 'staff',   stat: 'mag', reqLvl: 38, base: 42, mult: 1.40, spd: 1.24, range: 70, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_enemy_bone.png' },
-    enemy_bone_shield:    { nameZh: '精英哥布林硬骨盾',     nameEn: 'ELITE GOBLIN BONE SHIELD',     aliases: ['精英哥布林硬骨盾', '精英硬骨盾', '硬骨盾'],     baseType: 'sword',   stat: 'str', reqLvl: 38, base: 31, mult: 1.05, spd: 1.04, range: 12, def: 0.31, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_enemy_bone.png' },
+    enemy_bone_shield:    { nameZh: '精英哥布林硬骨盾',     nameEn: 'ELITE GOBLIN BONE SHIELD',     aliases: ['精英哥布林硬骨盾', '精英硬骨盾', '硬骨盾'],     baseType: 'sword',   stat: 'str', reqLvl: 38, base: 31, mult: 1.05, spd: 1.04, range: 12, def: 0.31, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_enemy_bone.png', shieldReflectChance: 0.25 },
     enemy_tooth_sword:    { nameZh: '精英哥布林利齒劍',     nameEn: 'ELITE GOBLIN FANG SWORD',      aliases: ['精英哥布林利齒劍', '精英利齒劍', '利齒劍'],     baseType: 'sword',   stat: 'str', reqLvl: 38, base: 42, mult: 1.40, spd: 0.88, range: 14, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_sword_enemy_tooth.png' },
     enemy_tooth_2h:       { nameZh: '精英哥布林利齒大劍',   nameEn: 'ELITE GOBLIN FANG GREATSWORD', aliases: ['精英哥布林利齒大劍', '精英利齒大劍', '利齒大劍'], baseType: 'twohand', stat: 'str', reqLvl: 38, base: 56, mult: 1.95, spd: 1.48, range: 17, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_sword_enemy_tooth.png' },
     enemy_tooth_bow:      { nameZh: '精英哥布林利齒弓',     nameEn: 'ELITE GOBLIN FANG BOW',        aliases: ['精英哥布林利齒弓', '精英利齒弓', '利齒弓'],     baseType: 'bow',     stat: 'dex', reqLvl: 38, base: 48, mult: 1.36, spd: 0.56, range: 80, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_enemy_tooth.png' },
     enemy_tooth_staff:    { nameZh: '精英哥布林利齒法杖',   nameEn: 'ELITE GOBLIN FANG STAFF',      aliases: ['精英哥布林利齒法杖', '精英利齒法杖', '利齒法杖'], baseType: 'staff',   stat: 'mag', reqLvl: 38, base: 43, mult: 1.42, spd: 1.22, range: 70, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_enemy_tooth.png' },
-    enemy_tooth_shield:   { nameZh: '精英哥布林利齒盾',     nameEn: 'ELITE GOBLIN FANG SHIELD',     aliases: ['精英哥布林利齒盾', '精英利齒盾', '利齒盾'],     baseType: 'sword',   stat: 'str', reqLvl: 38, base: 32, mult: 1.08, spd: 1.02, range: 12, def: 0.32, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_enemy_tooth.png' },
+    enemy_tooth_shield:   { nameZh: '精英哥布林利齒盾',     nameEn: 'ELITE GOBLIN FANG SHIELD',     aliases: ['精英哥布林利齒盾', '精英利齒盾', '利齒盾'],     baseType: 'sword',   stat: 'str', reqLvl: 38, base: 32, mult: 1.08, spd: 1.02, range: 12, def: 0.32, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_enemy_tooth.png', shieldBleedChance: 0.25, shieldBleedDur: 3.0 },
     // ---- Corrupted Forest (Grove Raid Lv.46) Weapons ----
     corrupted_branch_sword: { nameZh: '腐化樹枝單手劍', nameEn: 'CORRUPTED BRANCH SWORD',      aliases: ['腐化樹枝單手劍', '腐化單手劍'], baseType: 'sword',   stat: 'str', reqLvl: 46, base: 52, mult: 1.48, spd: 0.88, range: 14, def: 0, free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_corrupted_branch.png', corruptMagConvert: 0.10 },
     corrupted_treant_2h:    { nameZh: '腐化古樹大劍',   nameEn: 'CORRUPTED TREANT GREATSWORD', aliases: ['腐化古樹大劍', '腐化大劍'],     baseType: 'twohand', stat: 'str', reqLvl: 46, base: 72, mult: 2.30, spd: 1.60, range: 18, def: 0, free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_corrupted_treant.png', corruptMagConvert: 0.10 },
@@ -227,9 +227,15 @@ const CRAFTING = (() => {
     magma_scale_shield: { nameZh: '熔岩鱗盾',     nameEn: 'MAGMA SCALE SHIELD',        aliases: ['熔岩鱗盾', '熔岩盾', 'magma scale shield'],       baseType: 'sword',   stat: 'str', reqLvl: 50, gearTier: 'T2', base: 44, mult: 1.15, spd: 1.02, range: 12, def: 0.25, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_magma_scale.png', blockFireReflect: 80 },
     infernal_bow:       { nameZh: '煉獄弓',       nameEn: 'INFERNAL BOW',              aliases: ['煉獄弓', 'infernal bow', 'infernal_bow'],         baseType: 'bow',     stat: 'dex', reqLvl: 55, gearTier: 'T4', base: 65, mult: 1.58, spd: 0.75, range: 90, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_infernal.png', infernalBowRamp: true },
     // ---- Abyssal Sea (Lv.52-58) Drop Weapons ----
-    tattered_trident:   { nameZh: '破爛三叉戟',   nameEn: 'TATTERED TRIDENT',          aliases: ['破爛三叉戟', 'tattered trident'],                 baseType: 'sword',   stat: 'str', reqLvl: 52, gearTier: 'T2', base: 45, mult: 1.35, spd: 0.85, range: 21, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_sword_sea_ore.png' },
-    murloc_bow:         { nameZh: '魚人骨弓',     nameEn: 'MURLOC BONE BOW',           aliases: ['魚人骨弓', 'murloc bow'],                         baseType: 'bow',     stat: 'dex', reqLvl: 53, gearTier: 'T2', base: 50, mult: 1.20, spd: 0.80, range: 80, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_sea_ore.png' },
-    murloc_holy_staff:  { nameZh: '潮汐祭師聖杖', nameEn: 'TIDE PRIEST HOLY STAFF',    aliases: ['潮汐祭師聖杖', '魚人聖杖', 'murloc holy staff'],  baseType: 'staff',   stat: 'fth', reqLvl: 54, gearTier: 'T2', base: 42, mult: 1.20, spd: 1.00, range: 48, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_sea_ore.png', skillHealBonus: 0.15 },
+    tattered_trident:    { nameZh: '破爛三叉戟',   nameEn: 'TATTERED TRIDENT',          aliases: ['破爛三叉戟', 'tattered trident'],                 baseType: 'sword',   stat: 'str', reqLvl: 52, gearTier: 'T2', base: 45, mult: 1.35, spd: 0.85, range: 21, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_sword_sea_ore.png' },
+    murloc_shield:       { nameZh: '魚人盾牌',     nameEn: 'MURLOC SHIELD',             aliases: ['魚人盾牌', '魚人盾', 'murloc shield'],            baseType: 'sword',   stat: 'str', reqLvl: 53, gearTier: 'T2', base: 36, mult: 1.05, spd: 1.04, range: 12, def: 0.28, flatDef: 15, free: false, dualOk: true, twoHandOk: true, isShield: true, icon: 'assets/weapons/shield/shield_sea_ore.png' },
+    tattered_greatsword: { nameZh: '破爛巨劍',     nameEn: 'TATTERED GREATSWORD',       aliases: ['破爛巨劍', 'tattered greatsword'],                baseType: 'twohand', stat: 'str', reqLvl: 54, gearTier: 'T2', base: 64, mult: 2.00, spd: 1.50, range: 18, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_sword_sea_ore.png' },
+    shell_dagger:        { nameZh: '貝殼小刀',     nameEn: 'SHELL DAGGER',              aliases: ['貝殼小刀', '貝殼飛刀', 'shell dagger'],           baseType: 'sword',   stat: 'dex', reqLvl: 53, gearTier: 'T2', base: 44, mult: 1.40, spd: 0.62, range: 52, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_spider_fang_dagger.png' },
+    rune_dagger:         { nameZh: '符文小刀',     nameEn: 'RUNE DAGGER',               aliases: ['符文小刀', '符文飛刀', 'rune dagger'],            baseType: 'sword',   stat: 'dex', reqLvl: 55, gearTier: 'T4', base: 52, mult: 1.55, spd: 0.56, range: 56, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_corrupted_thorn_dagger.png', magSkillBonus: 0.15 },
+    murloc_bow:          { nameZh: '魚人骨弓',     nameEn: 'MURLOC BONE BOW',           aliases: ['魚人骨弓', 'murloc bow'],                         baseType: 'bow',     stat: 'dex', reqLvl: 53, gearTier: 'T2', base: 50, mult: 1.20, spd: 0.80, range: 80, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_sea_ore.png' },
+    murloc_holy_staff:   { nameZh: '潮汐祭師聖杖', nameEn: 'TIDE PRIEST HOLY STAFF',    aliases: ['潮汐祭師聖杖', '魚人聖杖', 'murloc holy staff'],  baseType: 'staff',   stat: 'fth', reqLvl: 54, gearTier: 'T2', base: 42, mult: 1.20, spd: 1.00, range: 48, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_sea_ore.png', skillHealBonus: 0.15 },
+    abyssal_faith_staff: { nameZh: '深海信仰杖',   nameEn: 'ABYSSAL FAITH STAFF',       aliases: ['深海信仰杖', '深海聖杖', 'abyssal faith staff'],  baseType: 'staff',   stat: 'fth', reqLvl: 56, gearTier: 'T4', base: 48, mult: 1.28, spd: 1.05, range: 54, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_sea_ore.png', skillHealBonus: 0.15, abyssalTentacleSummon: 0.05 },
+    sea_king_trident:    { nameZh: '海王三叉戟',   nameEn: 'SEA KING TRIDENT',          aliases: ['海王三叉戟', '海王戟', 'sea king trident'],       baseType: 'twohand', stat: 'str', reqLvl: 57, gearTier: 'T4', base: 76, mult: 2.15, spd: 1.22, range: 24, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_sword_sea_ore.png', seaKingPullCd: 10.0, armorBreakOnHit: { chance: 1.0, dur: 5.0, pct: 0.30 }, corruptMagConvert: 0.30 },
   };
 
   // ---------- Accessories (飾品 — 無等級、無品質分類) ----------
@@ -373,11 +379,35 @@ const CRAFTING = (() => {
       slot: 'body', set: 'murloc', tier: 7, gearTier: 'T2', reqLvl: 52, icon: 'assets/armors/body/body_iron.png',
       bonus: { hp: 175, def: 84 },
     },
-    sea_baron_armor: {
-      nameZh: '海魔領主重甲', nameEn: 'SEA BARON ARMOR',
-      aliases: ['海魔領主重甲', '海魔重甲', 'sea baron armor'],
-      slot: 'body', set: 'sea_baron', tier: 8, gearTier: 'T4', reqLvl: 57, icon: 'assets/armors/body/body_carapace.png',
-      bonus: { hp: 220, def: 108, dr: 0.06 },
+    murloc_heavy_armor: {
+      nameZh: '魚人重甲', nameEn: 'MURLOC HEAVY ARMOR',
+      aliases: ['魚人重甲', 'murloc heavy armor'],
+      slot: 'body', set: 'murloc_heavy', tier: 7, gearTier: 'T2', reqLvl: 53, icon: 'assets/armors/body/body_carapace.png',
+      bonus: { hp: 195, def: 94 },
+    },
+    priest_cloak: {
+      nameZh: '祭師披風', nameEn: 'PRIEST CLOAK',
+      aliases: ['祭師披風', 'priest cloak'],
+      slot: 'body', set: 'priest_cloak', tier: 7, gearTier: 'T2', reqLvl: 54, icon: 'assets/armors/body/body_goblin_wizard.png',
+      bonus: { hp: 150, def: 68, fth: 10 }, healMult: 1.08,
+    },
+    abyssal_robe: {
+      nameZh: '深海長袍', nameEn: 'ABYSSAL ROBE',
+      aliases: ['深海長袍', 'abyssal robe'],
+      slot: 'body', set: 'abyssal_robe', tier: 8, gearTier: 'T4', reqLvl: 55, icon: 'assets/armors/body/body_goblin_wizard.png',
+      bonus: { hp: 165, def: 74, mag: 12 }, magDefShredOnHit: 0.10,
+    },
+    sea_lord_helm: {
+      nameZh: '深海領主頭盔', nameEn: 'SEA LORD HELM',
+      aliases: ['深海領主頭盔', '領主頭盔', 'sea lord helm'],
+      slot: 'head', set: 'sea_lord', tier: 8, gearTier: 'T4', reqLvl: 57, icon: 'assets/armors/head/head_goblin_captain.png',
+      bonus: { hp: 150, def: 80 },
+    },
+    sea_lord_body: {
+      nameZh: '深海領主胸甲', nameEn: 'SEA LORD CHEST',
+      aliases: ['深海領主胸甲', '海魔領主重甲', '海魔重甲', 'sea lord body', 'sea lord chest', 'sea baron armor'],
+      slot: 'body', set: 'sea_lord', tier: 8, gearTier: 'T4', reqLvl: 57, icon: 'assets/armors/body/body_carapace.png',
+      bonus: { hp: 230, def: 112, dr: 0.06 },
     },
   };
 
@@ -397,6 +427,7 @@ const CRAFTING = (() => {
     corrupted_treant: { reqPieces: 2, saplingAuraSet: true, onHitFlatHeal: 10, regenPct: 0.01, name: 'CORRUPTED TREANT 2PC (SAPLING +3% AURA / +10 HP ON HIT / +1% HP/S)' },
     magma_scale:      { reqPieces: 2, burnRes: 0.40, magmaPrimeHits: 5, name: 'MAGMA SCALE 2PC (-40% BURN DMG & 5TH HIT PRIMES 3S BURN+6S WOUND)' },
     sea_ore:          { reqPieces: 2, seaOreMissChance: 0.075, debuffDurMult: 0.55, name: 'SEA ORE 2PC (7.5% ENEMY MISS & -45% DEBUFF TIMER)' },
+    sea_lord:         { reqPieces: 2, seaLordAuraStack: true, name: 'SEA LORD 2PC (STACKING -5% ATK/DEF/ASPD AURA; -1% ON BOSS)' },
   };
 
   // ---------- Crafting Recipes (loaded from dedicated js/recipes.js) ----------

@@ -444,15 +444,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230j"></script>
-<script src="js/skills.js?v=20261230j"></script>
-<script src="assets/enemies/enemies_assets.js?v=20261230j"></script>
-<script src="js/materials.js?v=20261230j"></script>
-<script src="js/loot.js?v=20261230j"></script>
-<script src="js/recipes.js?v=20261230j"></script>
-<script src="js/crafting.js?v=20261230j"></script>
-<script src="js/dismantle.js?v=20261230j"></script>
-<script src="js/chest.js?v=20261230j"></script>
+<script src="js/util.js?v=20261230k"></script>
+<script src="js/skills.js?v=20261230k"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230k"></script>
+<script src="js/materials.js?v=20261230k"></script>
+<script src="js/loot.js?v=20261230k"></script>
+<script src="js/recipes.js?v=20261230k"></script>
+<script src="js/crafting.js?v=20261230k"></script>
+<script src="js/dismantle.js?v=20261230k"></script>
+<script src="js/chest.js?v=20261230k"></script>
 
 <script>
 (() => {
@@ -694,17 +694,23 @@
     if (w.corruptMagConvert > 0) out.push(`<strong>★ 腐化：</strong>攻擊自動轉化 ${Math.round(w.corruptMagConvert * 100)}% 傷害為魔法傷害`);
     if (w.corruptRangeRoot) out.push(`<strong>★ 腐化 (Range)：</strong>每 ${w.corruptRangeRoot.cd || 10}s 定身 (Root) 敵人 ${w.corruptRangeRoot.dur || 2}s ＋ 主動技附帶 ${Math.round((w.skillSlowPct || 0.05) * 100)}% 緩速`);
     if (w.berserkEffect) out.push('<strong>★ 狂暴：</strong>每次攻擊 +1 層（3 秒未攻擊歸 0）；連續 15 次 +5% 攻 (5s)、25 次 +15% 攻 (5s)');
+    if (w.shieldReflectChance > 0) out.push(`<strong>★ 反彈盾：</strong>受擊時 ${Math.round(w.shieldReflectChance * 100)}% 機率將攻擊傷害反彈給敵人`);
+    if (w.shieldBleedChance > 0) out.push(`<strong>★ 利齒反傷：</strong>受擊時 ${Math.round(w.shieldBleedChance * 100)}% 機率令敵人流血 ${w.shieldBleedDur || 3} 秒`);
+    if (w.abyssalTentacleSummon > 0) out.push(`<strong>★ 信仰觸手：</strong>施放技能時 ${Math.round(w.abyssalTentacleSummon * 100)}% 召喚友方觸手，命中敵人觸發 5 秒幻覺（轉攻最近敵人；Boss 免疫）`);
+    if (w.seaKingPullCd > 0) out.push(`<strong>★ 海王引力：</strong>進戰每 ${w.seaKingPullCd}s 將戰鬥中敵人拉至身邊（對 Raid Boss 無效）＋ 破防 -30% ＋ 70% 物理 / 30% 魔法混合傷`);
     return out;
   };
   const WEAP_CATS = [
-    { key: 'sword', title: '⚔️ 劍類（單手劍／雙刀／飛刀／戰斧）' },
-    { key: 'twohand', title: '🗡️ 雙手劍類' },
-    { key: 'bow', title: '🏹 弓類（DEX 遠程）' },
-    { key: 'staff', title: '🪄 杖類（MAG / FTH 法杖）' },
-    { key: 'other', title: '🛡️ 其他類（盾牌／棒類／骨手／工具）' },
+    { key: 'sword',     title: '⚔️ 劍類（單手劍／雙刀／飛刀／戰斧）' },
+    { key: 'twohand',   title: '🗡️ 雙手劍類' },
+    { key: 'bow',       title: '🏹 弓類（DEX 遠程）' },
+    { key: 'mag_staff', title: '🪄 法杖類（MAG 魔法）' },
+    { key: 'fth_staff', title: '✨ 聖杖類（FTH 信仰）' },
+    { key: 'shield',    title: '🛡️ 盾牌類（可合成盾減傷上限 35%）' },
+    { key: 'other',     title: '🔨 其他類（棒類／骨手／工具）' },
   ];
-  const classifyWeapon = (id, w) => w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? 'staff' : (w.isShield || ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id)) ? 'other' : 'sword';
-  const weapBuckets = { sword: [], twohand: [], bow: [], staff: [], other: [] };
+  const classifyWeapon = (id, w) => w.isShield ? 'shield' : w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? (w.stat === 'fth' ? 'fth_staff' : 'mag_staff') : ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id) ? 'other' : 'sword';
+  const weapBuckets = { sword: [], twohand: [], bow: [], mag_staff: [], fth_staff: [], shield: [], other: [] };
   for (const [id, w] of Object.entries(CRAFTING.WEAPON_ITEMS)) { if (w.hidden) continue; weapBuckets[classifyWeapon(id, w)].push([id, w]); }
   const weapCatWrap = document.getElementById('weapCatWrap');
   for (const cat of WEAP_CATS) {

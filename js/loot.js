@@ -324,15 +324,96 @@ const LOOT = (() => {
       ],
     },
     // Abyssal Sea (Lv.52-58) — currently Gold + XP only (item drops paused until Sea gear/weapons are finalized!)
-    tidehunter:       { gold: [55, 90],   drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
-    sahuagin_guard:   { gold: [65, 105],  drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
-    murloc_berserker: { gold: [68, 110],  drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
-    murloc_slinger:   { gold: [60, 95],   drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
-    murloc_archer:    { gold: [65, 100],  drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
-    murloc_priest:    { gold: [72, 115],  drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
-    deep_summoner:    { gold: [78, 120],  drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
-    sahuagin_baron:   { gold: [220, 360], drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
-    kraken:           { gold: [650, 980], drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
+    tidehunter: {
+      gold: [55, 90],
+      drops: [
+        { id: 'fish',             chance: 1.00, qty: [1, 1] },
+        { id: 'sea_ore_raw',      chance: 0.25, qty: [1, 1] },
+        { id: 'abyssal_scale',    chance: 0.35, qty: [1, 2] },
+        { id: 'murloc_chainmail', chance: 0.15, qty: [1, 1] },
+        { id: 'tattered_trident', chance: 0.01, qty: [1, 1] },
+      ],
+    },
+    sahuagin_guard: {
+      gold: [65, 105],
+      drops: [
+        { id: 'fish',               chance: 1.00, qty: [1, 1] },
+        { id: 'sea_ore_raw',        chance: 0.25, qty: [1, 1] },
+        { id: 'abyssal_scale',      chance: 0.35, qty: [1, 2] },
+        { id: 'murloc_heavy_armor', chance: 0.10, qty: [1, 1] },
+        { id: 'murloc_shield',      chance: 0.03, qty: [1, 1] },
+      ],
+    },
+    murloc_berserker: {
+      gold: [68, 110],
+      drops: [
+        { id: 'fish',                chance: 1.00, qty: [1, 1] },
+        { id: 'sea_ore_raw',         chance: 0.25, qty: [1, 1] },
+        { id: 'abyssal_scale',       chance: 0.35, qty: [1, 2] },
+        { id: 'murloc_chainmail',    chance: 0.05, qty: [1, 1] },
+        { id: 'tattered_greatsword', chance: 0.02, qty: [1, 1] },
+      ],
+    },
+    murloc_slinger: {
+      gold: [60, 95],
+      drops: [
+        { id: 'fish',          chance: 1.00,   qty: [1, 1] },
+        { id: 'sea_ore_raw',   chance: 0.25,   qty: [1, 1] },
+        { id: 'abyssal_scale', chance: 0.35,   qty: [1, 2] },
+        { id: 'shell_dagger',  chance: 0.03,   qty: [1, 1] },
+        { id: 'rune_dagger',   chance: 0.0015, qty: [1, 1] },
+      ],
+    },
+    murloc_archer: {
+      gold: [65, 100],
+      drops: [
+        { id: 'fish',          chance: 1.00, qty: [1, 1] },
+        { id: 'sea_ore_raw',   chance: 0.25, qty: [1, 1] },
+        { id: 'abyssal_scale', chance: 0.35, qty: [1, 2] },
+        { id: 'murloc_bow',    chance: 0.10, qty: [1, 1] },
+      ],
+    },
+    murloc_priest: {
+      gold: [72, 115],
+      drops: [
+        { id: 'fish',              chance: 1.00,  qty: [1, 1] },
+        { id: 'abyssal_scale',     chance: 0.35,  qty: [1, 2] },
+        { id: 'priest_cloak',      chance: 0.05,  qty: [1, 1] },
+        { id: 'murloc_holy_staff', chance: 0.015, qty: [1, 1] },
+      ],
+    },
+    deep_summoner: {
+      gold: [78, 120],
+      drops: [
+        { id: 'fish',                chance: 1.00,  qty: [1, 1] },
+        { id: 'abyssal_scale',       chance: 0.35,  qty: [1, 2] },
+        { id: 'tidal_pearl',         chance: 0.07,  qty: [1, 1] },
+        { id: 'abyssal_faith_staff', chance: 0.015, qty: [1, 1] },
+        { id: 'abyssal_robe',        chance: 0.03,  qty: [1, 1] },
+      ],
+    },
+    sahuagin_baron: {
+      gold: [220, 360],
+      drops: [
+        { id: 'fish',             chance: 1.00,   qty: [1, 1] },
+        { id: 'abyssal_scale',    chance: 1.00,   qty: [2, 3] },
+        { id: 'tidal_pearl',      chance: 0.40,   qty: [1, 1] },
+        { id: 'sea_demon_core',   chance: 0.25,   qty: [1, 1] },
+        { id: 'sea_king_trident', chance: 0.005,  qty: [1, 1] },
+        { id: 'sea_lord_body',    chance: 0.0075, qty: [1, 1] },
+        { id: 'sea_lord_helm',    chance: 0.01,   qty: [1, 1] },
+      ],
+    },
+    kraken: {
+      gold: [650, 980],
+      drops: [
+        { id: 'fish',               chance: 1.00, qty: [1, 1] },
+        { id: 'tidal_pearl',        chance: 1.00, qty: [2, 3] },
+        { id: 'sea_demon_core',     chance: 1.00, qty: [1, 2] },
+        { id: 'kraken_heart_charm', chance: 0.35, qty: [1, 1] },
+        { id: 'kraken_tentacle',    chance: 0.03, qty: [1, 1] },
+      ],
+    },
   };
 
   function randInt(min, max) {
