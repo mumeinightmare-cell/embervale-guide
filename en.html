@@ -660,6 +660,8 @@
     goblin_captain: '★ Goblin Captain 3pc Set: +100 DEF & Party +5% ATK/DEF Aura',
     corrupted_treant: '★ Corrupted Treant 2pc Set: Skill cast summons 1 Sapling (max 1/player, 15px +3% ATK/DEF aura) + Heal +10 HP on every hit dealt + Regen 1% Max HP/s',
     magma_scale: '★ Magma Scale 2pc Set: -40% Burn Damage taken + every 5th attack primes the next hit to inflict 3s Burn + 6s Grievous Wound',
+    sea_ore: '★ Sea Ore 2pc Set: 7.5% chance for enemy attacks to MISS + -45% debuff duration',
+    sea_lord: '★ Sea Lord 2pc Set: Stacking -5% ATK/DEF/ASPD aura on attack/hit (-1% on Boss; stops if Boss clears debuffs)',
   };
   const SLOT_ORD = { head: 1, body: 2, legs: 3, accessory: 4 };
   const allArmors = [];
@@ -674,7 +676,7 @@
     { title: '🧥 Starter Village: Leather Set (Lv.1)', setKey: null, filter: a => a.set === 'leather' },
     { title: '🦴 Starter / Swamp: Bone Set (Lv.10 – Lv.20)', setKey: 'bone', filter: a => a.set === 'bone' },
     { title: '🛡️ Ironpeak Mine: Iron Set (Lv.15)', setKey: 'iron', filter: a => a.set === 'iron' },
-    { title: '👑 Boss Helmets & Unique Pieces (Lv.17 – Lv.36)', setKey: null, sortByLvl: true, filter: a => !['leather','bone','iron','enemy_leather','goblin_captain','carapace','diamond','crystal','corrupted_treant','magma_scale'].includes(a.set) && a.setGroup !== 'goblin' },
+    { title: '👑 Boss Helmets & Unique Pieces (Lv.17 – Lv.36)', setKey: null, sortByLvl: true, filter: a => ['slime_king_helm','skeleton_king_helm','miner_helm','obsidian_scorpion_helm'].includes(a.id) },
     { title: '🥾 Goblin Town Raid: Reinforced Leather Set (Lv.25)', setKey: 'enemy_leather', filter: a => a.set === 'enemy_leather' },
     { title: '🌲 Goblin Forest: Goblin Class Pieces (Lv.32 – Lv.36 · Shares 2pc)', setKey: 'goblin', sortByLvl: true, filter: a => a.setGroup === 'goblin' && a.set !== 'goblin_captain' },
     { title: '🕷️ Ironpeak Mine: Carapace Set (Lv.33)', setKey: 'carapace', filter: a => a.set === 'carapace' },
@@ -682,7 +684,10 @@
     { title: '🔮 Ironpeak Mine Endgame: Crystal Set (Lv.40)', setKey: 'crystal', filter: a => a.set === 'crystal' },
     { title: '👑 Goblin Forest Elite: Goblin Captain Set (Lv.42)', setKey: 'goblin_captain', extraSet: 'goblin', filter: a => a.set === 'goblin_captain' },
     { title: '🌳 Corrupted Forest Raid: Corrupted Treant Set (Lv.46)', setKey: 'corrupted_treant', filter: a => a.set === 'corrupted_treant' },
-    { title: '🌋 Obsidian Volcanic Rift: Magma Scale Set (Lv.50 · T2)', setKey: 'magma_scale', filter: a => a.set === 'magma_scale' },
+    { title: '🌋 Obsidian Volcanic Rift: Magma Scale Set (Lv.53)', setKey: 'magma_scale', filter: a => a.set === 'magma_scale' },
+    { title: '🌊 Abyssal Sea: Sea Ore Set (Lv.54 · T2)', setKey: 'sea_ore', filter: a => a.set === 'sea_ore' },
+    { title: '🌊 Abyssal Sea: Sea Lord Set (Lv.57 · T4)', setKey: 'sea_lord', filter: a => a.set === 'sea_lord' },
+    { title: '🌊 Abyssal Sea: Drop Armor Pieces (Lv.52 – Lv.55)', setKey: null, sortByLvl: true, filter: a => ['murloc_chainmail','murloc_heavy_armor','priest_cloak','abyssal_robe'].includes(a.id) },
   ];
   const armorCatWrap = document.getElementById('armorCatWrap');
   for (const grp of ARMOR_GROUPS) {
@@ -692,7 +697,7 @@
     let rows = '';
     for (const a of pieces) {
       const b = a.bonus || {};
-      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% Skill DMG` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% Skill CD` : '', a.raceBonus ? `+${Math.round(a.raceBonus.pct * 100)}% vs ${a.raceBonus.race.toUpperCase()}` : ''].filter(Boolean).join(' / ');
+      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.dr ? `+${Math.round(b.dr * 100)}% DR` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.moveSpeedBonus ? `Move SPD +${Math.round(a.moveSpeedBonus * 100)}%` : '', a.healMult > 1 ? `Heal ×${a.healMult}` : '', a.magDefShredOnHit ? `-${Math.round(a.magDefShredOnHit * 100)}% Mag DEF on hit` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% Skill DMG` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% Skill CD` : '', a.raceBonus ? `+${Math.round(a.raceBonus.pct * 100)}% vs ${a.raceBonus.race.toUpperCase()}` : ''].filter(Boolean).join(' / ');
       rows += `<tr><td>${imgTag(a.icon, false)}<strong>${a.nameEn}</strong><br><code>${a.id}</code></td><td><span class="badge">${(a.slot || '').toUpperCase()}</span></td><td>${st}</td><td><small>${a.source}</small></td></tr>`;
     }
     armorCatWrap.innerHTML += `<h3>${grp.title}</h3>${banner}<div class="tbl-wrap"><table><thead><tr><th style="width:28%">Armor</th><th style="width:10%">Slot</th><th style="width:32%">Stats / Perks</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table></div>`;

@@ -744,6 +744,8 @@
     goblin_captain: '★ 哥布林隊長 3 件套：DEF +100 ＋ 全隊 +5% 攻防光環（至解散）',
     corrupted_treant: '★ 腐化古樹 2 件套：施放技能召喚 1 隻小樹人（上限 1 隻、提供 15px +3% 攻防光環）＋ 每次造成傷害回復 10 HP ＋ 每秒回復 1% 最大 HP',
     magma_scale: '★ 熔岩鱗甲 2 件套：灼燒傷害減免 40% ＋ 每 5 次攻擊後，下一次攻擊附帶 3 秒灼燒＋6 秒重創（回復減半）',
+    sea_ore: '★ 海礦套裝 2 件套：7.5% 令敵人攻擊 MISS ＋ 玩家所有 Debuff 持續時間 -45%',
+    sea_lord: '★ 深海領主 2 件套：攻擊目標／被攻擊時，對對方施加可疊層光環（-5% 攻傷／防禦／攻速；對 Boss 改為 -1%，Boss 清除負面後不再施加）',
   };
   const SLOT_ZH = { head: '頭盔', body: '上身', legs: '下身', accessory: '飾品' };
   const SLOT_ORD = { head: 1, body: 2, legs: 3, accessory: 4 };
@@ -759,7 +761,7 @@
     { title: '🧥 新手村：普通皮革套裝（Lv.1）', setKey: null, filter: a => a.set === 'leather' },
     { title: '🦴 新手村／沼澤：骨頭套裝（Lv.10 – Lv.20）', setKey: 'bone', filter: a => a.set === 'bone' },
     { title: '🛡️ 礦石山／進階：鐵防具套裝（Lv.15）', setKey: 'iron', filter: a => a.set === 'iron' },
-    { title: '👑 各區 Boss 專屬頭盔與單件防具（Lv.17 – Lv.36）', setKey: null, sortByLvl: true, filter: a => !['leather','bone','iron','enemy_leather','goblin_captain','carapace','diamond','crystal','corrupted_treant','magma_scale'].includes(a.set) && a.setGroup !== 'goblin' },
+    { title: '👑 各區 Boss 專屬頭盔與單件防具（Lv.17 – Lv.36）', setKey: null, sortByLvl: true, filter: a => ['slime_king_helm','skeleton_king_helm','miner_helm','obsidian_scorpion_helm'].includes(a.id) },
     { title: '🥾 哥布林副本：強化皮革套裝（Lv.25）', setKey: 'enemy_leather', filter: a => a.set === 'enemy_leather' },
     { title: '🌲 哥布林森林：哥布林系列散件（Lv.32 – Lv.36・共享 2 件套）', setKey: 'goblin', sortByLvl: true, filter: a => a.setGroup === 'goblin' && a.set !== 'goblin_captain' },
     { title: '🕷️ 礦石山：甲殼套裝（Lv.33）', setKey: 'carapace', filter: a => a.set === 'carapace' },
@@ -767,7 +769,10 @@
     { title: '🔮 礦石山終極：水晶套裝（Lv.40）', setKey: 'crystal', filter: a => a.set === 'crystal' },
     { title: '👑 哥布林森林精英：哥布林隊長套裝（Lv.42）', setKey: 'goblin_captain', extraSet: 'goblin', filter: a => a.set === 'goblin_captain' },
     { title: '🌳 腐化森林副本：腐化古樹套裝（Lv.46）', setKey: 'corrupted_treant', filter: a => a.set === 'corrupted_treant' },
-    { title: '🌋 黑曜火山裂谷：熔岩鱗甲套裝（Lv.50・T2）', setKey: 'magma_scale', filter: a => a.set === 'magma_scale' },
+    { title: '🌋 黑曜火山裂谷：熔岩鱗甲套裝（Lv.53）', setKey: 'magma_scale', filter: a => a.set === 'magma_scale' },
+    { title: '🌊 深淵海域：海礦石套裝（Lv.54・T2）', setKey: 'sea_ore', filter: a => a.set === 'sea_ore' },
+    { title: '🌊 深淵海域：深海領主套裝（Lv.57・T4）', setKey: 'sea_lord', filter: a => a.set === 'sea_lord' },
+    { title: '🌊 深淵海域：海區散件防具（Lv.52 – Lv.55）', setKey: null, sortByLvl: true, filter: a => ['murloc_chainmail','murloc_heavy_armor','priest_cloak','abyssal_robe'].includes(a.id) },
   ];
   const armorCatWrap = document.getElementById('armorCatWrap');
   for (const grp of ARMOR_GROUPS) {
@@ -777,7 +782,7 @@
     let rows = '';
     for (const a of pieces) {
       const b = a.bonus || {};
-      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% 技能傷害` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% 技能 CD` : '', a.raceBonus ? `對 ${a.raceBonus.race.toUpperCase()} 類 +${Math.round(a.raceBonus.pct * 100)}% 傷` : ''].filter(Boolean).join(' / ');
+      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.dr ? `+${Math.round(b.dr * 100)}% DR` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.moveSpeedBonus ? `跑速 +${Math.round(a.moveSpeedBonus * 100)}%` : '', a.healMult > 1 ? `治療 ×${a.healMult}` : '', a.magDefShredOnHit ? `命中 -${Math.round(a.magDefShredOnHit * 100)}% 魔防` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% 技能傷害` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% 技能 CD` : '', a.raceBonus ? `對 ${a.raceBonus.race.toUpperCase()} 類 +${Math.round(a.raceBonus.pct * 100)}% 傷` : ''].filter(Boolean).join(' / ');
       rows += `<tr><td>${imgTag(a.icon, false)}<strong>${a.nameZh}</strong><br><code>${a.id}</code></td><td><span class="badge">${SLOT_ZH[a.slot] || a.slot}</span></td><td>${st}</td><td><small>${a.source}</small></td></tr>`;
     }
     armorCatWrap.innerHTML += `<h3>${grp.title}</h3>${banner}<div class="tbl-wrap"><table><thead><tr><th style="width:28%">防具</th><th style="width:10%">部位</th><th style="width:32%">屬性／特效</th><th>取得方式</th></tr></thead><tbody>${rows}</tbody></table></div>`;
