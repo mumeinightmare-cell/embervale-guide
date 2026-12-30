@@ -227,15 +227,15 @@ const CRAFTING = (() => {
     magma_scale_shield: { nameZh: '熔岩鱗盾',     nameEn: 'MAGMA SCALE SHIELD',        aliases: ['熔岩鱗盾', '熔岩盾', 'magma scale shield'],       baseType: 'sword',   stat: 'str', reqLvl: 50, gearTier: 'T2', base: 44, mult: 1.15, spd: 1.02, range: 12, def: 0.25, free: false, dualOk: true,  twoHandOk: true,  isShield: true, icon: 'assets/weapons/shield/shield_magma_scale.png', blockFireReflect: 80 },
     infernal_bow:       { nameZh: '煉獄弓',       nameEn: 'INFERNAL BOW',              aliases: ['煉獄弓', 'infernal bow', 'infernal_bow'],         baseType: 'bow',     stat: 'dex', reqLvl: 55, gearTier: 'T4', base: 65, mult: 1.58, spd: 0.75, range: 90, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_infernal.png', infernalBowRamp: true },
     // ---- Abyssal Sea (Lv.52-58) Drop Weapons ----
-    tattered_trident:    { nameZh: '破爛三叉戟',   nameEn: 'TATTERED TRIDENT',          aliases: ['破爛三叉戟', 'tattered trident'],                 baseType: 'sword',   stat: 'str', reqLvl: 52, gearTier: 'T2', base: 45, mult: 1.35, spd: 0.85, range: 21, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_sword_sea_ore.png' },
-    murloc_shield:       { nameZh: '魚人盾牌',     nameEn: 'MURLOC SHIELD',             aliases: ['魚人盾牌', '魚人盾', 'murloc shield'],            baseType: 'sword',   stat: 'str', reqLvl: 53, gearTier: 'T2', base: 36, mult: 1.05, spd: 1.04, range: 12, def: 0.28, flatDef: 15, free: false, dualOk: true, twoHandOk: true, isShield: true, icon: 'assets/weapons/shield/shield_sea_ore.png' },
-    tattered_greatsword: { nameZh: '破爛巨劍',     nameEn: 'TATTERED GREATSWORD',       aliases: ['破爛巨劍', 'tattered greatsword'],                baseType: 'twohand', stat: 'str', reqLvl: 54, gearTier: 'T2', base: 64, mult: 2.00, spd: 1.50, range: 18, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_sword_sea_ore.png' },
-    shell_dagger:        { nameZh: '貝殼小刀',     nameEn: 'SHELL DAGGER',              aliases: ['貝殼小刀', '貝殼飛刀', 'shell dagger'],           baseType: 'sword',   stat: 'dex', reqLvl: 53, gearTier: 'T2', base: 44, mult: 1.40, spd: 0.62, range: 52, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_spider_fang_dagger.png' },
-    rune_dagger:         { nameZh: '符文小刀',     nameEn: 'RUNE DAGGER',               aliases: ['符文小刀', '符文飛刀', 'rune dagger'],            baseType: 'sword',   stat: 'dex', reqLvl: 55, gearTier: 'T4', base: 52, mult: 1.55, spd: 0.56, range: 56, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_corrupted_thorn_dagger.png', magSkillBonus: 0.15 },
+    tattered_trident:    { nameZh: '破爛三叉戟',   nameEn: 'TATTERED TRIDENT',          aliases: ['破爛三叉戟', 'tattered trident'],                 baseType: 'sword',   stat: 'str', reqLvl: 52, gearTier: 'T2', base: 45, mult: 1.35, spd: 0.85, range: 21, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_tattered_trident.png' },
+    murloc_shield:       { nameZh: '魚人盾牌',     nameEn: 'MURLOC SHIELD',             aliases: ['魚人盾牌', '魚人盾', 'murloc shield'],            baseType: 'sword',   stat: 'str', reqLvl: 53, gearTier: 'T2', base: 36, mult: 1.05, spd: 1.04, range: 12, def: 0.28, flatDef: 15, free: false, dualOk: true, twoHandOk: true, isShield: true, icon: 'assets/weapons/shield/shield_murloc.png' },
+    tattered_greatsword: { nameZh: '破爛巨劍',     nameEn: 'TATTERED GREATSWORD',       aliases: ['破爛巨劍', 'tattered greatsword'],                baseType: 'twohand', stat: 'str', reqLvl: 54, gearTier: 'T2', base: 64, mult: 2.00, spd: 1.50, range: 18, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_tattered_greatsword.png' },
+    shell_dagger:        { nameZh: '貝殼小刀',     nameEn: 'SHELL DAGGER',              aliases: ['貝殼小刀', '貝殼飛刀', 'shell dagger'],           baseType: 'sword',   stat: 'dex', reqLvl: 53, gearTier: 'T2', base: 44, mult: 1.40, spd: 0.62, range: 52, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_shell_dagger.png' },
+    rune_dagger:         { nameZh: '符文小刀',     nameEn: 'RUNE DAGGER',               aliases: ['符文小刀', '符文飛刀', 'rune dagger'],            baseType: 'sword',   stat: 'dex', reqLvl: 55, gearTier: 'T4', base: 52, mult: 1.55, spd: 0.56, range: 56, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/1h/1h_rune_dagger.png', magSkillBonus: 0.15 },
     murloc_bow:          { nameZh: '魚人骨弓',     nameEn: 'MURLOC BONE BOW',           aliases: ['魚人骨弓', 'murloc bow'],                         baseType: 'bow',     stat: 'dex', reqLvl: 53, gearTier: 'T2', base: 50, mult: 1.20, spd: 0.80, range: 80, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/bow/bow_sea_ore.png' },
     murloc_holy_staff:   { nameZh: '潮汐祭師聖杖', nameEn: 'TIDE PRIEST HOLY STAFF',    aliases: ['潮汐祭師聖杖', '魚人聖杖', 'murloc holy staff'],  baseType: 'staff',   stat: 'fth', reqLvl: 54, gearTier: 'T2', base: 42, mult: 1.20, spd: 1.00, range: 48, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_sea_ore.png', skillHealBonus: 0.15 },
-    abyssal_faith_staff: { nameZh: '深海信仰杖',   nameEn: 'ABYSSAL FAITH STAFF',       aliases: ['深海信仰杖', '深海聖杖', 'abyssal faith staff'],  baseType: 'staff',   stat: 'fth', reqLvl: 56, gearTier: 'T4', base: 48, mult: 1.28, spd: 1.05, range: 54, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_sea_ore.png', skillHealBonus: 0.15, abyssalTentacleSummon: 0.05 },
-    sea_king_trident:    { nameZh: '海王三叉戟',   nameEn: 'SEA KING TRIDENT',          aliases: ['海王三叉戟', '海王戟', 'sea king trident'],       baseType: 'twohand', stat: 'str', reqLvl: 57, gearTier: 'T4', base: 76, mult: 2.15, spd: 1.22, range: 24, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_sword_sea_ore.png', seaKingPullCd: 10.0, armorBreakOnHit: { chance: 1.0, dur: 5.0, pct: 0.30 }, corruptMagConvert: 0.30 },
+    abyssal_faith_staff: { nameZh: '深海信仰杖',   nameEn: 'ABYSSAL FAITH STAFF',       aliases: ['深海信仰杖', '深海聖杖', 'abyssal faith staff'],  baseType: 'staff',   stat: 'fth', reqLvl: 56, gearTier: 'T4', base: 48, mult: 1.28, spd: 1.05, range: 54, def: 0,    free: false, dualOk: true,  twoHandOk: true,  icon: 'assets/weapons/staff/staff_abyssal_faith.png', skillHealBonus: 0.15, abyssalTentacleSummon: 0.05 },
+    sea_king_trident:    { nameZh: '海王三叉戟',   nameEn: 'SEA KING TRIDENT',          aliases: ['海王三叉戟', '海王戟', 'sea king trident'],       baseType: 'twohand', stat: 'str', reqLvl: 57, gearTier: 'T4', base: 76, mult: 2.15, spd: 1.22, range: 24, def: 0,    free: false, dualOk: false, twoHandOk: false, icon: 'assets/weapons/2h/2h_sea_king_trident.png', seaKingPullCd: 10.0, armorBreakOnHit: { chance: 1.0, dur: 5.0, pct: 0.30 }, corruptMagConvert: 0.30 },
   };
 
   // ---------- Accessories (飾品 — 無等級、無品質分類) ----------
@@ -376,37 +376,37 @@ const CRAFTING = (() => {
     murloc_chainmail: {
       nameZh: '魚人鎖子甲', nameEn: 'MURLOC CHAINMAIL',
       aliases: ['魚人鎖子甲', '魚人甲', 'murloc chainmail'],
-      slot: 'body', set: 'murloc', tier: 7, gearTier: 'T2', reqLvl: 52, icon: 'assets/armors/body/body_iron.png',
+      slot: 'body', set: 'murloc', tier: 7, gearTier: 'T2', reqLvl: 52, icon: 'assets/armors/body/body_murloc_chainmail.png',
       bonus: { hp: 175, def: 84 },
     },
     murloc_heavy_armor: {
       nameZh: '魚人重甲', nameEn: 'MURLOC HEAVY ARMOR',
       aliases: ['魚人重甲', 'murloc heavy armor'],
-      slot: 'body', set: 'murloc_heavy', tier: 7, gearTier: 'T2', reqLvl: 53, icon: 'assets/armors/body/body_carapace.png',
+      slot: 'body', set: 'murloc_heavy', tier: 7, gearTier: 'T2', reqLvl: 53, icon: 'assets/armors/body/body_murloc_heavy.png',
       bonus: { hp: 195, def: 94 },
     },
     priest_cloak: {
       nameZh: '祭師披風', nameEn: 'PRIEST CLOAK',
       aliases: ['祭師披風', 'priest cloak'],
-      slot: 'body', set: 'priest_cloak', tier: 7, gearTier: 'T2', reqLvl: 54, icon: 'assets/armors/body/body_goblin_wizard.png',
+      slot: 'body', set: 'priest_cloak', tier: 7, gearTier: 'T2', reqLvl: 54, icon: 'assets/armors/body/body_priest_cloak.png',
       bonus: { hp: 150, def: 68, fth: 10 }, healMult: 1.08,
     },
     abyssal_robe: {
       nameZh: '深海長袍', nameEn: 'ABYSSAL ROBE',
       aliases: ['深海長袍', 'abyssal robe'],
-      slot: 'body', set: 'abyssal_robe', tier: 8, gearTier: 'T4', reqLvl: 55, icon: 'assets/armors/body/body_goblin_wizard.png',
+      slot: 'body', set: 'abyssal_robe', tier: 8, gearTier: 'T4', reqLvl: 55, icon: 'assets/armors/body/body_abyssal_robe.png',
       bonus: { hp: 165, def: 74, mag: 12 }, magDefShredOnHit: 0.10,
     },
     sea_lord_helm: {
       nameZh: '深海領主頭盔', nameEn: 'SEA LORD HELM',
       aliases: ['深海領主頭盔', '領主頭盔', 'sea lord helm'],
-      slot: 'head', set: 'sea_lord', tier: 8, gearTier: 'T4', reqLvl: 57, icon: 'assets/armors/head/head_goblin_captain.png',
+      slot: 'head', set: 'sea_lord', tier: 8, gearTier: 'T4', reqLvl: 57, icon: 'assets/armors/head/head_sea_lord.png',
       bonus: { hp: 150, def: 80 },
     },
     sea_lord_body: {
       nameZh: '深海領主胸甲', nameEn: 'SEA LORD CHEST',
       aliases: ['深海領主胸甲', '海魔領主重甲', '海魔重甲', 'sea lord body', 'sea lord chest', 'sea baron armor'],
-      slot: 'body', set: 'sea_lord', tier: 8, gearTier: 'T4', reqLvl: 57, icon: 'assets/armors/body/body_carapace.png',
+      slot: 'body', set: 'sea_lord', tier: 8, gearTier: 'T4', reqLvl: 57, icon: 'assets/armors/body/body_sea_lord.png',
       bonus: { hp: 230, def: 112, dr: 0.06 },
     },
   };
