@@ -20,6 +20,21 @@ window.POV_VIEW = (() => {
     'raid:volcano_raid': { src: 'assets/dungeon/volcano_raid/volcano_raid_map.jpg', x: 0, y: 0, w: 720, h: 480, zh: '煉獄火山口副本', en: 'Infernal Caldera Raid', fullFit: true },
   };
 
+  // World Boss location markers shown on every big map in My POV
+  const WORLD_BOSS_MARKERS = {
+    overworld: [
+      { x: -610, y: -158, zh: '👑 遠古森靈巨樹 Lv.56', en: '👑 Ancient World Treant Lv.56', col: '#4ade80' },
+      { x: 825,  y: -210, zh: '👑 礦石蠍王 Lv.26',     en: '👑 Ore Scorpion Lv.26',         col: '#f59e0b' },
+      { x: 1113, y: -480, zh: '👑 熔岩鰻 (!summon)',    en: '👑 Lava Eel (!summon)',         col: '#fb923c' },
+    ],
+    blood_cult: [
+      { x: 2634, y: -60,  zh: '👑 鮮血大惡魔 Lv.62',    en: '👑 Arch Blood Demon Lv.62',     col: '#f87171' },
+    ],
+    sea_realm: [
+      { x: 3372, y: 32,   zh: '👑 克拉肯 Kraken Lv.58', en: '👑 Kraken Lv.58',               col: '#38bdf8' },
+    ],
+  };
+
   const MOB_SPRITES = {
     slime: 'assets/enemies/starter/slime.png',
     skeleton: 'assets/enemies/starter/skeleton.png',
@@ -435,6 +450,28 @@ window.POV_VIEW = (() => {
     } else {
       ctx.fillStyle = '#111827';
       ctx.fillRect(mapCfg.x, mapCfg.y, mapCfg.w, mapCfg.h);
+    }
+
+    // 1b) World Boss Location Markers on big maps
+    const wbList = WORLD_BOSS_MARKERS[mk] || [];
+    const wbPulse = 0.55 + 0.35 * Math.sin(Date.now() * 0.004);
+    for (const wb of wbList) {
+      ctx.save();
+      ctx.strokeStyle = wb.col;
+      ctx.globalAlpha = wbPulse * 0.85;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(wb.x, wb.y + 2, 24, 11, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 0.95;
+      ctx.font = 'bold 7px sans-serif';
+      ctx.textAlign = 'center';
+      const lbl = isEn ? wb.en : wb.zh;
+      ctx.fillStyle = 'rgba(0,0,0,0.85)';
+      ctx.fillText(lbl, wb.x + 0.6, wb.y + 18.6);
+      ctx.fillStyle = wb.col;
+      ctx.fillText(lbl, wb.x, wb.y + 18);
+      ctx.restore();
     }
 
     // 2) Enemies on the same plane (sorted by Y)
