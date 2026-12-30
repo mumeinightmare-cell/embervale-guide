@@ -131,6 +131,7 @@
 
   <div class="tabs">
     <button class="tab active" data-tab="hero" onclick="switchTab('hero')">🧙 我的角色 & 狀態</button>
+    <button class="tab" data-tab="pov" onclick="switchTab('pov')">🎥 個人視角 (My POV)</button>
     <button class="tab" data-tab="skills" onclick="switchTab('skills')">⚡ 技能配置</button>
     <button class="tab" data-tab="bag" onclick="switchTab('bag')">🎒 背包素材 & 裝備</button>
     <button class="tab" data-tab="craft" onclick="switchTab('craft')">⚒️ 可合成清單 (!craftlist)</button>
@@ -138,6 +139,7 @@
   </div>
 
   <div id="tab-hero"></div>
+  <div id="tab-pov" style="display:none;"></div>
   <div id="tab-skills" style="display:none;"></div>
   <div id="tab-bag" style="display:none;"></div>
   <div id="tab-craft" style="display:none;"></div>
@@ -149,6 +151,7 @@
 <script src="js/recipes.js?v=20261230n"></script>
 <script src="js/skills.js?v=20261230n"></script>
 <script src="js/crafting.js?v=20261231c"></script>
+<script src="js/pov.js?v=20261231a"></script>
 <script>
 const SUPABASE_URL = 'https://fdkwzsplpjytbyzhihqt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_xW_YXMmVMo6sRW-WL6lNjg_vJayq3LW';
@@ -166,6 +169,7 @@ function switchChannel(ch) {
   const u = new URL(location.href);
   u.searchParams.set('channel', currentChannel);
   history.replaceState(null, '', u.toString());
+  if (typeof POV_VIEW !== 'undefined') POV_VIEW.onChannelChanged();
   fetchSnapshot(true);
 }
 
@@ -234,10 +238,11 @@ function getSkillMeta(id) {
 function switchTab(t) {
   currentTab = t;
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-  ['hero', 'skills', 'bag', 'craft', 'world'].forEach(k => {
+  ['hero', 'pov', 'skills', 'bag', 'craft', 'world'].forEach(k => {
     document.getElementById('tab-' + k).style.display = (k === t) ? '' : 'none';
   });
   renderAll();
+  if (typeof POV_VIEW !== 'undefined') POV_VIEW.onTabActive(t === 'pov');
 }
 
 function pickHero(key) {
@@ -755,7 +760,7 @@ function renderBagTab() {
             <button class="cmd-pill" style="${webGripMode==='dual'?'border-color:#f5c26b;color:#f5c26b;':''}" onclick="setWebGrip('dual')">⚔️⚔️ 雙持/混搭(選2把)</button>
           </div>
         </div>
-        ${webGripMode === 'dual' ? `<div style="font-size:12px;color:#fde047;margin-bottom:8px;">${dualPickFirst ? `已選主手：<strong>${esc(getItemMeta(dualPickFirst).name)}</strong> → 請再點第 2 把武器／盾（點同把=雙持×2）` : '雙持模式：依序點選第 1 把（主手）＋第 2 把（副手／盾）即可混搭裝備！'}</div>` : ''}
+        ${webGripMode === 'dual' ? `<div style="font-size:12px;color:#fde047;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span>${dualPickFirst ? `已選主手：<strong>${esc(getItemMeta(dualPickFirst).name)}</strong> → 請再點第 2 把武器／盾（點同把=雙持×2）` : '雙持模式：依序點選第 1 把（主手）＋第 2 把（副手／盾）即可混搭裝備！'}</span>${dualPickFirst ? `<button class="cmd-pill" style="padding:2px 8px;font-size:11px;" onclick="setWebGrip('dual')">✕ 取消</button>` : ''}</div>` : ''}
         ${renderGearGrid(weapons, '暫無武器', true)}
         <div style="font-size:12px;font-weight:700;color:#93c5fd;margin:14px 0 8px;">🛡️ 防具 (${armors.length})</div>
         ${renderGearGrid(armors, '暫無防具（OBS 重新整理同步後會顯示所有背包防具）')}
@@ -996,6 +1001,7 @@ function renderAll() {
     wBtn.style.color = webCtrlMode === 'exec' ? '#4ade80' : '#f5c26b';
   }
   if (currentTab === 'hero') renderHeroTab();
+  else if (currentTab === 'pov') { if (typeof POV_VIEW !== 'undefined' && !document.getElementById('povCanvas')) POV_VIEW.renderContainer(document.getElementById('tab-pov')); }
   else if (currentTab === 'skills') renderSkillsTab();
   else if (currentTab === 'bag') renderBagTab();
   else if (currentTab === 'craft') renderCraftTab();
@@ -1024,6 +1030,16 @@ async function fetchSnapshot(manual = false) {
   }
 }
 
+if (typeof POV_VIEW !== 'undefined') {
+  POV_VIEW.init({
+    supabaseUrl: SUPABASE_URL,
+    supabaseKey: SUPABASE_KEY,
+    lang: 'zh',
+    getChannel: () => currentChannel,
+    getSelectedHero: () => getActiveHero(),
+    sendCmd: (c) => copyCmd(c),
+  });
+}
 fetchChannels();
 checkVerifySession();
 fetchSnapshot(false);
