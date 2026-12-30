@@ -44,21 +44,21 @@ const SKILLS = {
 // ===== Auto-Active Passives (Unlocked automatically at 30 / 60 / 90 per stat — NO skill bar needed!) =====
 const PASSIVES = [
   // STR Passives
-  { id: 'str_30', stat: 'str', req: 30, n: 'TOUGHNESS',      zh: '堅韌體魄', icon: 'assets/skills/passive_str_30.png', desc: '最大 HP 永久 +15%、普攻傷害 +25%、5% 格擋（完全擋下該次攻擊）' },
-  { id: 'str_60', stat: 'str', req: 60, n: 'BLOODLUST',      zh: '吸血戰意', icon: 'assets/skills/passive_str_60.png', desc: '近戰／STR 攻擊自動吸血 6%；受到敵人攻擊時觸發嘲諷（Taunt）、怪物傷害 -10% 與自身 DEF +40（3 秒內未再受擊則結束；與 STR 20/40 只取最高 DEF）' },
-  { id: 'str_90', stat: 'str', req: 90, n: 'UNBREAKABLE',    zh: '不屈戰神', icon: 'assets/skills/passive_str_90.png', desc: 'HP 低於 35% 時額外獲得 +15% 減傷與 +20% 攻擊力；HP 低於 1% 時觸發鎖血 5 秒（60 秒 CD）' },
+  { id: 'str_30', stat: 'str', req: 30, n: 'TOUGHNESS',      zh: '堅韌體魄', icon: 'assets/skills/passive_str_30.png', desc: '最大 HP 永久 +15%、普攻傷害 +25%、5% 格擋（完全擋下該次攻擊）', descEn: 'Permanent +15% Max HP, +25% Basic Attack DMG, and 5% Block (completely negates an incoming hit).' },
+  { id: 'str_60', stat: 'str', req: 60, n: 'BLOODLUST',      zh: '吸血戰意', icon: 'assets/skills/passive_str_60.png', desc: '近戰／STR 攻擊自動吸血 6%；受到敵人攻擊時觸發嘲諷（Taunt）、怪物傷害 -10% 與自身 DEF +40（3 秒內未再受擊則結束；與 STR 20/40 只取最高 DEF）', descEn: 'Melee / STR attacks heal for 6% of damage dealt; when hit, Taunt enemies, reduce enemy DMG by -10%, and gain +40 DEF (lasts until 3s without being hit; takes highest DEF with STR 20/40).' },
+  { id: 'str_90', stat: 'str', req: 90, n: 'UNBREAKABLE',    zh: '不屈戰神', icon: 'assets/skills/passive_str_90.png', desc: 'HP 低於 35% 時額外獲得 +15% 減傷與 +20% 攻擊力；HP 低於 1% 時觸發鎖血 5 秒（60 秒 CD）', descEn: 'Below 35% HP: gain +15% Damage Reduction & +20% ATK; dropping below 1% HP triggers 5s Undying (60s CD).' },
   // DEX Passives
-  { id: 'dex_30', stat: 'dex', req: 30, n: 'SWIFTFOOT',      zh: '疾風步伐', icon: 'assets/skills/passive_dex_30.png', desc: '移動速度 +15%、攻擊速度加快 10%、閃避率 +10%' },
-  { id: 'dex_60', stat: 'dex', req: 60, n: 'CRITICAL EYE',   zh: '致命暴擊', icon: 'assets/skills/passive_dex_60.png', desc: '所有攻擊獲得 20% 暴擊率（1.6× 傷害）；受到敵人攻擊時自動向後閃退 15px 並閃避下一次敵人攻擊（7 秒 CD）' },
-  { id: 'dex_90', stat: 'dex', req: 90, n: 'PHANTOM REFLEX', zh: '幻影殘影', icon: 'assets/skills/passive_dex_90.png', desc: '閃避敵方攻擊成功時，立即反擊造成 100% 傷害' },
+  { id: 'dex_30', stat: 'dex', req: 30, n: 'SWIFTFOOT',      zh: '疾風步伐', icon: 'assets/skills/passive_dex_30.png', desc: '移動速度 +15%、攻擊速度加快 10%、閃避率 +10%', descEn: '+15% Move Speed, +10% Attack Speed, and +10% Dodge Chance.' },
+  { id: 'dex_60', stat: 'dex', req: 60, n: 'CRITICAL EYE',   zh: '致命暴擊', icon: 'assets/skills/passive_dex_60.png', desc: '所有攻擊獲得 20% 暴擊率（1.6× 傷害）；受到敵人攻擊時自動向後閃退 15px 並閃避下一次敵人攻擊（7 秒 CD）', descEn: '20% Crit Chance (1.6× DMG) on all attacks; when hit, automatically dash back 15px and Dodge the next enemy attack (7s CD).' },
+  { id: 'dex_90', stat: 'dex', req: 90, n: 'PHANTOM REFLEX', zh: '幻影殘影', icon: 'assets/skills/passive_dex_90.png', desc: '閃避敵方攻擊成功時，立即反擊造成 100% 傷害', descEn: 'Whenever you Dodge an enemy attack, immediately counter-strike for 100% ATK damage.' },
   // MAG Passives
-  { id: 'mag_30', stat: 'mag', req: 30, n: 'ELEMENTAL FLOW', zh: '元素共鳴', icon: 'assets/skills/passive_mag_30.png', desc: '所有技能冷卻時間額外 -10%；每次技能命中均有獨立 10% 機率施加燃燒（2 秒）與 10% 機率施加冰凍（1 秒）' },
-  { id: 'mag_60', stat: 'mag', req: 60, n: 'ARCANE SURGE',   zh: '魔力湧動', icon: 'assets/skills/passive_mag_60.png', desc: '每次施放技能自動回復自身 4% 最大 HP' },
-  { id: 'mag_90', stat: 'mag', req: 90, n: 'ARCHMAGE',       zh: '大魔導師', icon: 'assets/skills/passive_mag_90.png', desc: '所有 MAG 技能傷害額外 +25%' },
+  { id: 'mag_30', stat: 'mag', req: 30, n: 'ELEMENTAL FLOW', zh: '元素共鳴', icon: 'assets/skills/passive_mag_30.png', desc: '所有技能冷卻時間額外 -10%；每次技能命中均有獨立 10% 機率施加燃燒（2 秒）與 10% 機率施加冰凍（1 秒）', descEn: '-10% Cooldown on all skills; every skill hit has an independent 10% chance to Burn (2s) and 10% chance to Freeze (1s).' },
+  { id: 'mag_60', stat: 'mag', req: 60, n: 'ARCANE SURGE',   zh: '魔力湧動', icon: 'assets/skills/passive_mag_60.png', desc: '每次施放技能自動回復自身 4% 最大 HP', descEn: 'Automatically heal yourself for 4% Max HP every time you cast a skill.' },
+  { id: 'mag_90', stat: 'mag', req: 90, n: 'ARCHMAGE',       zh: '大魔導師', icon: 'assets/skills/passive_mag_90.png', desc: '所有 MAG 技能傷害額外 +25%', descEn: '+25% bonus damage on all MAG skills.' },
   // FTH Passives
-  { id: 'fth_30', stat: 'fth', req: 30, n: 'MERCY',          zh: '慈悲之心', icon: 'assets/skills/passive_fth_30.png', desc: '所有治療技能回復量額外 +20%' },
-  { id: 'fth_60', stat: 'fth', req: 60, n: 'HOLY PULSE',     zh: '聖光脈衝', icon: 'assets/skills/passive_fth_60.png', desc: '每施放 1 次技能累積 1 層，滿 5 層清零並爆發：回復全體友方單位 FTH×2.0 血量，同時對附近敵人造成 FTH×3 魔法傷害' },
-  { id: 'fth_90', stat: 'fth', req: 90, n: 'DIVINE GRACE',   zh: '神恩庇佑', icon: 'assets/skills/passive_fth_90.png', desc: '自己與同隊隊友所受傷害額外 -10% 減傷' },
+  { id: 'fth_30', stat: 'fth', req: 30, n: 'MERCY',          zh: '慈悲之心', icon: 'assets/skills/passive_fth_30.png', desc: '所有治療技能回復量額外 +20%', descEn: '+20% bonus healing on all healing skills.' },
+  { id: 'fth_60', stat: 'fth', req: 60, n: 'HOLY PULSE',     zh: '聖光脈衝', icon: 'assets/skills/passive_fth_60.png', desc: '每施放 1 次技能累積 1 層，滿 5 層清零並爆發：回復全體友方單位 FTH×2.0 血量，同時對附近敵人造成 FTH×3 魔法傷害', descEn: 'Gain 1 stack per skill cast; at 5 stacks, unleash a Holy Pulse healing all allies for FTH×2.0 HP and dealing FTH×3 Magic DMG to nearby foes.' },
+  { id: 'fth_90', stat: 'fth', req: 90, n: 'DIVINE GRACE',   zh: '神恩庇佑', icon: 'assets/skills/passive_fth_90.png', desc: '自己與同隊隊友所受傷害額外 -10% 減傷', descEn: 'You and all teammates in your party receive -10% Damage Reduction.' },
 ];
 
 // ===== Bonus Extra Skills (do NOT take a 6-slot skill bar slot; tiny icon shown under EXP bar!) =====
@@ -67,6 +67,7 @@ const EXTRA_SKILLS = {
     id: 'revive', stat: 'fth', req: 60, n: 'REVIVE', zh: '復活術（額外技能）', cd: 45,
     icon: 'assets/skills/skill_revive.png',
     desc: 'FTH 達 60 點額外解鎖！唔佔 6 格技能欄（經驗條下方顯示細圖示）；自動或輸入 !revive @玩家名 復活同區倒地隊友（50% HP，45s CD）',
+    descEn: 'Bonus unlock at 60 FTH! Takes 0 skill slots (shown under EXP bar); auto-revives or use !revive @player to revive a downed teammate in the same zone at 50% HP (45s CD).',
   },
 };
 
@@ -136,12 +137,12 @@ const SKILL_SYS = (() => {
   // ---------- Dual-Stat 60 Extra Passives (4C2 = 6 Combinations — ALL LIVE!) ----------
   // Unlocked automatically whenever BOTH listed stats reach >= 60!
   const DUAL_PASSIVES = [
-    { id: 'str_dex_60', stats: ['str', 'dex'], req: 60, n: 'OVERPOWERED COMBO', zh: '雙修：力敏蓄勢', icon: 'assets/skills/dual_str_dex_60.png', desc: '每 5 次攻擊後，下一次攻擊或主動技能傷害提升至 250%（觸發後 7 秒 CD）', implemented: true },
-    { id: 'str_mag_60', stats: ['str', 'mag'], req: 60, n: 'SPELLBLADE INFUSION', zh: '雙修：魔武轉化', icon: 'assets/skills/dual_str_mag_60.png', desc: '普攻與非 MAG 主動技自動轉化為 70% 物理 ＋ 30% 魔法傷害（總面板不變，30% 走魔抗）', implemented: true },
-    { id: 'str_fth_60', stats: ['str', 'fth'], req: 60, n: 'AEGIS GUARDIAN', zh: '雙修：聖盾護佑', icon: 'assets/skills/dual_str_fth_60.png', desc: '為血量最低隊友吸收最多 300 HP 傷害並嘲諷攻擊者到自己（副本 2 次／Boss 戰限 1 次；主世界 60 秒 CD）', implemented: true },
-    { id: 'dex_mag_60', stats: ['dex', 'mag'], req: 60, n: 'PHASE BLINK', zh: '雙修：奧術閃步', icon: 'assets/skills/dual_dex_mag_60.png', desc: '受擊後自動閃現離開目標 30–50px（絕不穿牆或回前區），5 秒內延長攻擊距離仍可命中原目標 ＋ 50% 閃避（20 秒 CD）', implemented: true },
-    { id: 'dex_fth_60', stats: ['dex', 'fth'], req: 60, n: 'BLESSED RUSH', zh: '雙修：聖光疾行', icon: 'assets/skills/dual_dex_fth_60.png', desc: '進入戰鬥首 20 秒獲得 +75% 閃避與 +50% 攻速並隨時間遞減（副本 Boss 戰前必定刷新）', implemented: true },
-    { id: 'mag_fth_60', stats: ['mag', 'fth'], req: 60, n: 'ARCANE BARRIER', zh: '雙修：神聖奧盾', icon: 'assets/skills/dual_mag_fth_60.png', desc: '戰鬥期間每 10 秒刷新 1 層可完全抵擋 1 次敵人攻擊的護盾', implemented: true },
+    { id: 'str_dex_60', stats: ['str', 'dex'], req: 60, n: 'OVERPOWERED COMBO', zh: '雙修：力敏蓄勢', icon: 'assets/skills/dual_str_dex_60.png', desc: '每 5 次攻擊後，下一次攻擊或主動技能傷害提升至 250%（觸發後 7 秒 CD）', descEn: 'Every 5 hits empowers your next basic attack or active skill to 250% DMG (7s CD).', implemented: true },
+    { id: 'str_mag_60', stats: ['str', 'mag'], req: 60, n: 'SPELLBLADE INFUSION', zh: '雙修：魔武轉化', icon: 'assets/skills/dual_str_mag_60.png', desc: '普攻與非 MAG 主動技自動轉化為 70% 物理 ＋ 30% 魔法傷害（總面板不變，30% 走魔抗）', descEn: 'Basic attacks & non-MAG skills convert to 70% Physical + 30% Magic damage.', implemented: true },
+    { id: 'str_fth_60', stats: ['str', 'fth'], req: 60, n: 'AEGIS GUARDIAN', zh: '雙修：聖盾護佑', icon: 'assets/skills/dual_str_fth_60.png', desc: '為血量最低隊友吸收最多 300 HP 傷害並嘲諷攻擊者到自己（副本 2 次／Boss 戰限 1 次；主世界 60 秒 CD）', descEn: 'Absorb up to 300 HP damage for your lowest-HP ally and Taunt the attacker (2× per Raid / 1× per Boss; 60s Overworld CD).', implemented: true },
+    { id: 'dex_mag_60', stats: ['dex', 'mag'], req: 60, n: 'PHASE BLINK', zh: '雙修：奧術閃步', icon: 'assets/skills/dual_dex_mag_60.png', desc: '受擊後自動閃現離開目標 30–50px（絕不穿牆或回前區），5 秒內延長攻擊距離仍可命中原目標 ＋ 50% 閃避（20 秒 CD）', descEn: 'When hit, auto-blink 30–50px away (never through walls), gain extended attack range + 50% Dodge for 5s (20s CD).', implemented: true },
+    { id: 'dex_fth_60', stats: ['dex', 'fth'], req: 60, n: 'BLESSED RUSH', zh: '雙修：聖光疾行', icon: 'assets/skills/dual_dex_fth_60.png', desc: '進入戰鬥首 20 秒獲得 +75% 閃避與 +50% 攻速並隨時間遞減（副本 Boss 戰前必定刷新）', descEn: 'For the first 20s of combat, gain up to +75% Dodge & +50% Attack Speed decaying over time (resets before Raid Bosses).', implemented: true },
+    { id: 'mag_fth_60', stats: ['mag', 'fth'], req: 60, n: 'ARCANE BARRIER', zh: '雙修：神聖奧盾', icon: 'assets/skills/dual_mag_fth_60.png', desc: '戰鬥期間每 10 秒刷新 1 層可完全抵擋 1 次敵人攻擊的護盾', descEn: 'Refresh 1 barrier stack every 10s in combat that completely blocks 1 incoming enemy attack.', implemented: true },
   ];
   function hasDualPassive(hero, id) {
     const dp = DUAL_PASSIVES.find(x => x.id === id);

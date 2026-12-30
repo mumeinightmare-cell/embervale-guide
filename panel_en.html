@@ -135,6 +135,7 @@
     <button class="tab" data-tab="skills" onclick="switchTab('skills')">⚡ Skills</button>
     <button class="tab" data-tab="bag" onclick="switchTab('bag')">🎒 Bag & Gear</button>
     <button class="tab" data-tab="craft" onclick="switchTab('craft')">⚒️ Craft List (!craftlist)</button>
+    <button class="tab" data-tab="dismantle" onclick="switchTab('dismantle')">♻️ Dismantle (!dismantle)</button>
     <button class="tab" data-tab="world" onclick="switchTab('world')">🌍 Players & Live Raids</button>
   </div>
 
@@ -143,14 +144,16 @@
   <div id="tab-skills" style="display:none;"></div>
   <div id="tab-bag" style="display:none;"></div>
   <div id="tab-craft" style="display:none;"></div>
+  <div id="tab-dismantle" style="display:none;"></div>
   <div id="tab-world" style="display:none;"></div>
 </main>
 
 <script src="js/util.js?v=20261230n"></script>
 <script src="js/materials.js?v=20261230n"></script>
 <script src="js/recipes.js?v=20261230n"></script>
-<script src="js/skills.js?v=20261230n"></script>
-<script src="js/crafting.js?v=20261231c"></script>
+<script src="js/skills.js?v=20261231a"></script>
+<script src="js/crafting.js?v=20261231e"></script>
+<script src="js/dismantle.js?v=20261231a"></script>
 <script src="js/pov.js?v=20261231e"></script>
 <script>
 const SUPABASE_URL = 'https://fdkwzsplpjytbyzhihqt.supabase.co';
@@ -238,7 +241,7 @@ function getSkillMeta(id) {
 function switchTab(t) {
   currentTab = t;
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-  ['hero', 'pov', 'skills', 'bag', 'craft', 'world'].forEach(k => {
+  ['hero', 'pov', 'skills', 'bag', 'craft', 'dismantle', 'world'].forEach(k => {
     document.getElementById('tab-' + k).style.display = (k === t) ? '' : 'none';
   });
   renderAll();
@@ -937,6 +940,74 @@ function renderSkillsTab() {
   `;
 }
 
+function renderDismantleTab() {
+  const el = document.getElementById('tab-dismantle');
+  const h = getActiveHero();
+  if (!h || typeof DISMANTLE === 'undefined' || !DISMANTLE.RULES) {
+    el.innerHTML = `<div class="card empty">Select a hero first to use one-click Dismantle shortcuts.</div>`;
+    return;
+  }
+  const inv = h.inv || {};
+  const equippedSet = new Set([h.gear?.weapon, h.gear?.offhand, h.gear?.head, h.gear?.body, h.gear?.legs, h.gear?.accessory].filter(Boolean));
+  const autoSell = !!(h.toggles && h.toggles.autoSellLowerTier);
+  const ready = [], kept = [];
+
+  for (const [id, r] of Object.entries(DISMANTLE.RULES)) {
+    const isEquip = r.kind === 'weapon' || r.kind === 'armor' || r.kind === 'accessory';
+    let have = inv[id] || 0;
+    if (isEquip && have <= 0 && Array.isArray(h.crafted) && h.crafted.includes(id)) have = 1;
+    if (have <= 0) continue;
+    const isEq = equippedSet.has(id);
+    let keepMin = 0;
+    if (isEquip) {
+      if (r.kind === 'accessory') keepMin = isEq ? 1 : 0;
+      else if (autoSell) keepMin = isEq ? 1 : 0;
+      else if (r.kind === 'weapon' && typeof CRAFTING !== 'undefined' && CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id]) {
+        keepMin = CRAFTING.WEAPON_ITEMS[id].dualOk ? 2 : 1;
+      } else keepMin = 1;
+    }
+    const perBatch = Math.max(1, r.inputQty || 1);
+    const avail = isEquip ? Math.max(0, have - keepMin) : Math.floor(have / perBatch);
+    const outs = (r.outputs || []).map(o => {
+      const om = getItemMeta(o.id);
+      const qTxt = o.qty[0] === o.qty[1] ? `×${o.qty[0]}` : `×${o.qty[0]}~${o.qty[1]}`;
+      const chTxt = (o.chance != null && o.chance < 1) ? ` (${Math.round(o.chance * 100)}%)` : '';
+      return `${om.name} ${qTxt}${chTxt}`;
+    }).join(' + ');
+    const entry = { id, r, have, avail, keepMin, isEq, perBatch, outs, meta: getItemMeta(id) };
+    if (avail > 0) ready.push(entry);
+    else kept.push(entry);
+  }
+  ready.sort((a, b) => b.avail - a.avail);
+
+  const rowHtml = (it, canDo) => `
+    <div class="craft-row" style="${canDo ? 'border-color:rgba(74,222,128,0.45);' : 'opacity:0.7;'}">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+        ${it.meta.icon ? `<img class="pixel-icon" src="${esc(it.meta.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;">♻️</div>`}
+        <div style="min-width:0;">
+          <div style="font-weight:700;">${esc(it.r.nameEn || it.meta.name)} <span style="color:var(--gold);font-size:12px;">Owned ×${it.have}</span> ${canDo ? `<span style="color:var(--green);font-size:11px;">(Can dismantle ${it.avail}×)</span>` : `<span style="color:#f87171;font-size:11px;">(${it.isEq ? 'Equipped — unequip first' : (it.keepMin > 0 ? 'Keep-Safety ' + it.keepMin + '×' : 'Not enough qty')})</span>`}</div>
+          <div style="font-size:12px;color:var(--muted);">Outputs: ${esc(it.outs || '-')}</div>
+        </div>
+      </div>
+      ${canDo ? `<div style="display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0;">
+        <button class="cmd-pill" style="border-color:#4ade80;color:#4ade80;" onclick="copyCmd('!dismantle ${esc(it.id)} 1')">♻️ ×1</button>
+        ${it.avail >= 5 ? `<button class="cmd-pill" onclick="copyCmd('!dismantle ${esc(it.id)} 5')">×5</button>` : ''}
+        <button class="cmd-pill" style="border-color:#f5c26b;color:#f5c26b;" onclick="copyCmd('!dismantle ${esc(it.id)} all')">All</button>
+      </div>` : ''}
+    </div>`;
+
+  el.innerHTML = `
+    <div class="card" style="margin-bottom:14px;">
+      <h2>♻️ Quick Dismantle (${webCtrlMode === 'exec' ? 'Click to execute !dismantle live' : 'Click to copy !dismantle'})</h2>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+        Keep-Safety: dual-wield weapons keep 2, other weapons/armors keep 1 (turn on <code>!auto_sell_lowertier_set</code> to dismantle unequipped extras); unequipped accessories can be dismantled down to 0.
+      </div>
+      ${ready.length ? ready.map(it => rowHtml(it, true)).join('') : `<div class="empty">No extra dismantlable items in bag right now.</div>`}
+    </div>
+    ${kept.length ? `<div class="card"><h2>🔒 Protected / Equipped (${kept.length})</h2>${kept.map(it => rowHtml(it, false)).join('')}</div>` : ''}
+  `;
+}
+
 function renderWorldTab() {
   const el = document.getElementById('tab-world');
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -1019,6 +1090,7 @@ function renderAll() {
   else if (currentTab === 'skills') renderSkillsTab();
   else if (currentTab === 'bag') renderBagTab();
   else if (currentTab === 'craft') renderCraftTab();
+  else if (currentTab === 'dismantle') renderDismantleTab();
   else renderWorldTab();
 }
 

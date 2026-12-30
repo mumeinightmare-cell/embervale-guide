@@ -157,7 +157,7 @@ const DISMANTLE = (() => {
     },
     obsidian_venom_charm: {
       kind: 'accessory', nameZh: '黑曜毒尾護符', nameEn: 'OBSIDIAN VENOM CHARM',
-      aliases: ['obsidian_venom_charm', 'venom charm', '黑曜毒尾護符'],
+      aliases: ['obsidian_venom_charm', 'obsidian venom charm', 'venom charm', '黑曜毒尾護符', '毒尾護符', '黑曜護符'],
       outputs: [{ id: 'obsidian_pearl', chance: 1.0, qty: [1, 1] }],
     },
     thunder_core_necklace: {
@@ -199,21 +199,26 @@ const DISMANTLE = (() => {
     const q = String(query || '').trim().toLowerCase();
     if (!q) return null;
     if (RULES[q]) return { id: q, ...RULES[q] };
+    const norm = s => String(s || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
+    const qn = norm(q);
     for (const [id, r] of Object.entries(RULES)) {
-      if ((r.nameEn && r.nameEn.toLowerCase() === q) ||
-          (r.nameZh && r.nameZh.toLowerCase() === q) ||
-          (r.aliases && r.aliases.some(a => a.toLowerCase() === q))) {
+      if (norm(id) === qn ||
+          (r.nameEn && (r.nameEn.toLowerCase() === q || norm(r.nameEn) === qn)) ||
+          (r.nameZh && (r.nameZh.toLowerCase() === q || norm(r.nameZh) === qn)) ||
+          (r.aliases && r.aliases.some(a => a.toLowerCase() === q || norm(a) === qn))) {
         return { id, ...r };
       }
     }
     return null;
   }
 
-  // Smart Keep-Safety: dual-wieldable weapons keep 2, other weapons/armors/accessories keep 1 (unless hero.autoSellLowerTier is ON)
+  // Smart Keep-Safety: dual-wieldable weapons keep 2, other weapons/armors keep 1 (unless hero.autoSellLowerTier is ON).
+  // Accessories only protect 1 copy if currently equipped — unequipped accessories (e.g. obsidian_venom_charm) can be dismantled down to 0!
   function keepCountFor(hero, rule) {
     const isEquip = rule.kind === 'weapon' || rule.kind === 'armor' || rule.kind === 'accessory';
     if (!isEquip) return 0;
     const isEquipped = !!(hero.gear && Object.values(hero.gear).includes(rule.id));
+    if (rule.kind === 'accessory') return isEquipped ? 1 : 0;
     if (hero.autoSellLowerTier) return isEquipped ? 1 : 0;
     if (rule.kind === 'weapon' && typeof CRAFTING !== 'undefined' && CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[rule.id]) {
       return CRAFTING.WEAPON_ITEMS[rule.id].dualOk ? 2 : 1;
@@ -235,11 +240,14 @@ const DISMANTLE = (() => {
     let batches = 0;
     let consumed = 0;
     if (isEquip) {
-      const invCnt = hero.inv[r.id] || 0;
+      let invCnt = hero.inv[r.id] || 0;
+      if (invCnt <= 0 && Array.isArray(hero.crafted) && hero.crafted.includes(r.id)) invCnt = 1;
       const keepMin = keepCountFor(hero, r);
       const avail = Math.max(0, invCnt - keepMin);
       if (avail <= 0) {
-        floater(hero.x, hero.y - 24, invCnt > 0 ? ('KEEPING ' + keepMin + 'X') : 'NOT OWNED', PAL.hp);
+        const isEq = !!(hero.gear && Object.values(hero.gear).includes(r.id));
+        const reason = invCnt > 0 ? (isEq ? 'UNEQUIP FIRST' : ('KEEPING ' + keepMin + 'X')) : 'NOT OWNED';
+        floater(hero.x, hero.y - 24, reason, PAL.hp);
         return false;
       }
       batches = Math.min(avail, times);
