@@ -324,15 +324,15 @@ const LOOT = (() => {
       ],
     },
     // Abyssal Sea (Lv.52-58) — currently Gold + XP only (item drops paused until Sea gear/weapons are finalized!)
-    tidehunter:       { gold: [55, 90],   drops: [] },
-    sahuagin_guard:   { gold: [65, 105],  drops: [] },
-    murloc_berserker: { gold: [68, 110],  drops: [] },
-    murloc_slinger:   { gold: [60, 95],   drops: [] },
-    murloc_archer:    { gold: [65, 100],  drops: [] },
-    murloc_priest:    { gold: [72, 115],  drops: [] },
-    deep_summoner:    { gold: [78, 120],  drops: [] },
-    sahuagin_baron:   { gold: [220, 360], drops: [] },
-    kraken:           { gold: [650, 980], drops: [] },
+    tidehunter:       { gold: [55, 90],   drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
+    sahuagin_guard:   { gold: [65, 105],  drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
+    murloc_berserker: { gold: [68, 110],  drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
+    murloc_slinger:   { gold: [60, 95],   drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
+    murloc_archer:    { gold: [65, 100],  drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
+    murloc_priest:    { gold: [72, 115],  drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
+    deep_summoner:    { gold: [78, 120],  drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
+    sahuagin_baron:   { gold: [220, 360], drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
+    kraken:           { gold: [650, 980], drops: [{ id: 'fish', chance: 1.0, qty: [1, 1] }] },
   };
 
   function randInt(min, max) {

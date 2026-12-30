@@ -335,10 +335,20 @@
 
   <!-- ==================== PAGE 3: SKILLS & PASSIVES ==================== -->
   <section class="panel hidden" data-page-sec="skills">
-    <h2>⚡ 玩家技能與被動天賦</h2>
+    <h2>⚡ 技能與被動天賦</h2>
     <div class="note">
       • <strong>主動技能（10 / 20[AoE] / 40 / 50[AoE] / 70 / 80 / 100 點解鎖，每屬性 7 個）</strong>：20 與 50 點必為無友軍傷害 AoE；達標即用 <code>!change_skill{1-6}_{stat}_{點數}</code> 自由裝備。<br>
-      • <strong>自動被動天賦（30 / 60 / 90 點解鎖）</strong>：達標即<strong>永久自動生效</strong>，唔佔技能格！<br>• <strong>雙屬性 60 點額外被動（共 6 種雙修組合）</strong>：任意兩項能力同時達到 <strong>60 點</strong>，自動額外解鎖專屬雙修被動！
+      • <strong>自動被動天賦（30 / 60 / 90 點解鎖）</strong>：達標即<strong>永久自動生效</strong>，唔佔技能格！<br>
+      • <strong>雙屬性 60 點額外被動（共 6 種雙修組合）</strong>：任意兩項能力同時達到 <strong>60 點</strong>，自動額外解鎖專屬雙修被動！
+    </div>
+    <div class="stat-box" style="border-color:#b07d1a;background:#fff4d2;">
+      <h2 style="color:#8a5a08;border-color:#b07d1a;">🏆 單一屬性極限滿點（All-In Lv.60 · 182 點）專屬加成</h2>
+      <div class="pgrid">
+        <div class="pcard" style="border-color:#c04838;"><div><div><span class="ptag" style="background:#c04838;">STR 全點滿（最高 182）</span><strong>極限減傷</strong></div><div style="margin-top:3px;color:#5c3921;">隨 STR 投資遞增，最高額外獲得 <strong>+30% 傷害減免（DR）</strong>，打造頂級坦度。</div></div></div>
+        <div class="pcard" style="border-color:#3a8c4e;"><div><div><span class="ptag" style="background:#3a8c4e;">DEX 全點滿（最高 182）</span><strong>極限閃避</strong></div><div style="margin-top:3px;color:#5c3921;">隨 DEX 投資遞增，最高額外獲得 <strong>+30% 閃避率</strong>（再疊加 DEX 90 被動 +10% 閃避）。</div></div></div>
+        <div class="pcard" style="border-color:#3b73b9;"><div><div><span class="ptag" style="background:#3b73b9;">MAG 全點滿（最高 182）</span><strong>極限技傷＆減冷卻</strong></div><div style="margin-top:3px;color:#5c3921;">最高額外獲得 <strong>+30% 技能傷害</strong> 與 <strong>-20% 技能冷卻（CDR）</strong>（再疊加 MAG 90 被動 -10% CD）。</div></div></div>
+        <div class="pcard" style="border-color:#b07d1a;"><div><div><span class="ptag" style="background:#b07d1a;">FTH 全點滿（182 點）</span><strong>永久群體聖光光環</strong></div><div style="margin-top:3px;color:#5c3921;">達到 182 FTH 時，隊伍群體 Buff 轉為<strong>永久常駐</strong>（離隊或解散時解除）。</div></div></div>
+      </div>
     </div>
     <div class="sub-tabs" id="skillSubTabs">
       <button class="sub-tab active" data-st="all">全部 4 屬性</button>
@@ -434,15 +444,15 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230i"></script>
-<script src="js/skills.js?v=20261230i"></script>
-<script src="assets/enemies/enemies_assets.js?v=20261230i"></script>
-<script src="js/materials.js?v=20261230i"></script>
-<script src="js/loot.js?v=20261230i"></script>
-<script src="js/recipes.js?v=20261230i"></script>
-<script src="js/crafting.js?v=20261230i"></script>
-<script src="js/dismantle.js?v=20261230i"></script>
-<script src="js/chest.js?v=20261230i"></script>
+<script src="js/util.js?v=20261230j"></script>
+<script src="js/skills.js?v=20261230j"></script>
+<script src="assets/enemies/enemies_assets.js?v=20261230j"></script>
+<script src="js/materials.js?v=20261230j"></script>
+<script src="js/loot.js?v=20261230j"></script>
+<script src="js/recipes.js?v=20261230j"></script>
+<script src="js/crafting.js?v=20261230j"></script>
+<script src="js/dismantle.js?v=20261230j"></script>
+<script src="js/chest.js?v=20261230j"></script>
 
 <script>
 (() => {
@@ -704,6 +714,7 @@
     for (const [id, w] of list) {
       const notes = [];
       if (w.isShield) notes.push(`減傷 ${Math.round(w.def * 100)}%`);
+      if (w.flatDef) notes.push(`+${w.flatDef} DEF`);
       if (w.twoHandDef) notes.push(`雙手 +${Math.round(w.twoHandDef * 100)}% 減傷`);
       notes.push(w.dualOk ? '可雙持／混搭' : '不可雙持');
       if (w.twoHandOk) notes.push('可雙手 (×1.5)');

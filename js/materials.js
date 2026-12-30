@@ -121,8 +121,9 @@ const MATERIALS = (() => {
     tattered_trident:         { zh: '破爛三叉戟',   en: 'TATTERED TRIDENT',         category: 'weapon',    col: '#38bdf8', icon: 'assets/weapons/1h/1h_sword_sea_ore.png' },
     murloc_bow:               { zh: '魚人骨弓',     en: 'MURLOC BONE BOW',          category: 'weapon',    col: '#38bdf8', icon: 'assets/weapons/bow/bow_sea_ore.png' },
     murloc_holy_staff:        { zh: '潮汐祭師聖杖', en: 'TIDE PRIEST HOLY STAFF',   category: 'weapon',    col: '#67e8f9', icon: 'assets/weapons/staff/staff_sea_ore.png' },
+    murloc_chainmail:         { zh: '魚人鎖子甲',   en: 'MURLOC CHAINMAIL',         category: 'armor',     col: '#38bdf8', icon: 'assets/armors/body/body_iron.png' },
     sea_baron_armor:          { zh: '海魔領主重甲', en: 'SEA BARON ARMOR',          category: 'armor',     col: '#6366f1', icon: 'assets/armors/body/body_carapace.png' },
-    kraken_heart_charm:       { zh: '深淵海怪之心', en: 'KRAKEN HEART CHARM',       category: 'accessory', col: '#818cf8', icon: 'assets/accessories/thunder_core_necklace.png' },
+    kraken_heart_charm:       { zh: '深淵海怪之心', en: 'KRAKEN HEART',             category: 'monster',   col: '#818cf8', icon: 'assets/materials/sea_demon_core.png' },
     // Dismantle / Salvage Exclusive Materials
     bone_dust:                { zh: '骨粉',         en: 'BONE DUST',                category: 'dismantle', col: '#e5ddd0', icon: 'assets/materials/bone_dust.png' },
     bone_essence:             { zh: '骨粉精華',     en: 'BONE ESSENCE',             category: 'dismantle', col: '#fef08a', icon: 'assets/materials/bone_essence.png' },

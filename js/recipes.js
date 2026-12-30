@@ -259,12 +259,12 @@ const CRAFT_RECIPES = {
   enemy_bone_bow:    { nameZh: '精英哥布林硬骨弓',   nameEn: 'ELITE GOBLIN BONE BOW',        aliases: ['精英哥布林硬骨弓', '精英硬骨弓', '硬骨弓'],     kind: 'weapon', icon: 'assets/weapons/bow/bow_enemy_bone.png',          cost: { enemy_bone: 18, iron: 10, enemy_leather: 14, magic_crystal: 8, gold: 9000 } },
   enemy_bone_staff:  { nameZh: '精英哥布林硬骨法杖', nameEn: 'ELITE GOBLIN BONE STAFF',      aliases: ['精英哥布林硬骨法杖', '精英硬骨法杖', '硬骨法杖'], kind: 'weapon', icon: 'assets/weapons/staff/staff_enemy_bone.png',        cost: { enemy_bone: 18, iron: 10, enemy_leather: 10, magic_crystal: 10, gold: 9200 } },
   enemy_bone_shield: { nameZh: '精英哥布林硬骨盾',   nameEn: 'ELITE GOBLIN BONE SHIELD',     aliases: ['精英哥布林硬骨盾', '精英硬骨盾', '硬骨盾'],     kind: 'weapon', icon: 'assets/weapons/shield/shield_enemy_bone.png',       cost: { enemy_bone: 20, iron: 14, enemy_leather: 12, mithril_ore: 14, gold: 9200 } },
-  // Elite Goblin Fang Series (Lv.38 — 精英哥布林硬骨 + 鐵錠 + 強化皮革 + 魔法水晶 / 秘銀礦石)
-  enemy_tooth_sword:  { nameZh: '精英哥布林利齒劍',   nameEn: 'ELITE GOBLIN FANG SWORD',      aliases: ['精英哥布林利齒劍', '精英利齒劍', '利齒劍'],     kind: 'weapon', icon: 'assets/weapons/1h/1h_sword_enemy_tooth.png', cost: { enemy_bone: 18, iron: 12, enemy_leather: 10, mithril_ore: 12, gold: 8500 } },
-  enemy_tooth_2h:     { nameZh: '精英哥布林利齒大劍', nameEn: 'ELITE GOBLIN FANG GREATSWORD', aliases: ['精英哥布林利齒大劍', '精英利齒大劍', '利齒大劍'], kind: 'weapon', icon: 'assets/weapons/2h/2h_sword_enemy_tooth.png', cost: { enemy_bone: 26, iron: 16, enemy_leather: 14, mithril_ore: 18, gold: 10500 } },
-  enemy_tooth_bow:    { nameZh: '精英哥布林利齒弓',   nameEn: 'ELITE GOBLIN FANG BOW',        aliases: ['精英哥布林利齒弓', '精英利齒弓', '利齒弓'],     kind: 'weapon', icon: 'assets/weapons/bow/bow_enemy_tooth.png',          cost: { enemy_bone: 18, iron: 10, enemy_leather: 14, magic_crystal: 8, gold: 9000 } },
-  enemy_tooth_staff:  { nameZh: '精英哥布林利齒法杖', nameEn: 'ELITE GOBLIN FANG STAFF',      aliases: ['精英哥布林利齒法杖', '精英利齒法杖', '利齒法杖'], kind: 'weapon', icon: 'assets/weapons/staff/staff_enemy_tooth.png',        cost: { enemy_bone: 18, iron: 10, enemy_leather: 10, magic_crystal: 10, gold: 9200 } },
-  enemy_tooth_shield: { nameZh: '精英哥布林利齒盾',   nameEn: 'ELITE GOBLIN FANG SHIELD',     aliases: ['精英哥布林利齒盾', '精英利齒盾', '利齒盾'],     kind: 'weapon', icon: 'assets/weapons/shield/shield_enemy_tooth.png',       cost: { enemy_bone: 20, iron: 14, enemy_leather: 12, mithril_ore: 14, gold: 9200 } },
+  // Elite Goblin Fang Series (Lv.38 — 精英哥布林利齒 + 鐵錠 + 強化皮革 + 魔法水晶 / 秘銀礦石)
+  enemy_tooth_sword:  { nameZh: '精英哥布林利齒劍',   nameEn: 'ELITE GOBLIN FANG SWORD',      aliases: ['精英哥布林利齒劍', '精英利齒劍', '利齒劍'],     kind: 'weapon', icon: 'assets/weapons/1h/1h_sword_enemy_tooth.png', cost: { enemy_tooth: 18, iron: 12, enemy_leather: 10, mithril_ore: 12, gold: 8500 } },
+  enemy_tooth_2h:     { nameZh: '精英哥布林利齒大劍', nameEn: 'ELITE GOBLIN FANG GREATSWORD', aliases: ['精英哥布林利齒大劍', '精英利齒大劍', '利齒大劍'], kind: 'weapon', icon: 'assets/weapons/2h/2h_sword_enemy_tooth.png', cost: { enemy_tooth: 26, iron: 16, enemy_leather: 14, mithril_ore: 18, gold: 10500 } },
+  enemy_tooth_bow:    { nameZh: '精英哥布林利齒弓',   nameEn: 'ELITE GOBLIN FANG BOW',        aliases: ['精英哥布林利齒弓', '精英利齒弓', '利齒弓'],     kind: 'weapon', icon: 'assets/weapons/bow/bow_enemy_tooth.png',          cost: { enemy_tooth: 18, iron: 10, enemy_leather: 14, magic_crystal: 8, gold: 9000 } },
+  enemy_tooth_staff:  { nameZh: '精英哥布林利齒法杖', nameEn: 'ELITE GOBLIN FANG STAFF',      aliases: ['精英哥布林利齒法杖', '精英利齒法杖', '利齒法杖'], kind: 'weapon', icon: 'assets/weapons/staff/staff_enemy_tooth.png',        cost: { enemy_tooth: 18, iron: 10, enemy_leather: 10, magic_crystal: 10, gold: 9200 } },
+  enemy_tooth_shield: { nameZh: '精英哥布林利齒盾',   nameEn: 'ELITE GOBLIN FANG SHIELD',     aliases: ['精英哥布林利齒盾', '精英利齒盾', '利齒盾'],     kind: 'weapon', icon: 'assets/weapons/shield/shield_enemy_tooth.png',       cost: { enemy_tooth: 20, iron: 14, enemy_leather: 12, mithril_ore: 14, gold: 9200 } },
   // [CLOSED] Diamond Weapon Series (diamond_sword / diamond_2h / diamond_bow / diamond_staff / diamond_shield) — 暫不開放合成！
 
   // ---- Corrupted Forest (Grove Raid Lv.46) Armor Set — 素材×2, 30,000G each ----
@@ -319,21 +319,21 @@ const CRAFT_RECIPES = {
   magma_helm: {
     nameZh: '熔岩鱗甲頭盔', nameEn: 'MAGMA SCALE HELM',
     aliases: ['熔岩鱗甲頭盔', '熔岩頭盔', 'magma helm', 'magma scale helm'],
-    kind: 'armor', slot: 'head', set: 'magma_scale', tier: 7, gearTier: 'T2', reqLvl: 50, icon: 'assets/armors/head/head_magma_scale.png',
+    kind: 'armor', slot: 'head', set: 'magma_scale', tier: 7, reqLvl: 53, icon: 'assets/armors/head/head_magma_scale.png',
     bonus: { hp: 120, def: 68 },
     cost: { magma_scale: 20, flame_core: 5, flame_horseshoe: 1, gold: 22000 },
   },
   magma_body: {
     nameZh: '熔岩鱗甲胸甲', nameEn: 'MAGMA SCALE CHEST',
     aliases: ['熔岩鱗甲胸甲', '熔岩胸甲', 'magma body', 'magma chest', 'magma scale chest'],
-    kind: 'armor', slot: 'body', set: 'magma_scale', tier: 7, gearTier: 'T2', reqLvl: 50, icon: 'assets/armors/body/body_magma_scale.png',
+    kind: 'armor', slot: 'body', set: 'magma_scale', tier: 7, reqLvl: 53, icon: 'assets/armors/body/body_magma_scale.png',
     bonus: { hp: 185, def: 92 },
     cost: { magma_scale: 35, flame_core: 15, lava_eel_heart: 1, lava_fang: 10, gold: 32000 },
   },
   magma_legs: {
     nameZh: '熔岩鱗甲護腿', nameEn: 'MAGMA SCALE LEGS',
     aliases: ['熔岩鱗甲護腿', '熔岩護腿', 'magma legs', 'magma scale legs'],
-    kind: 'armor', slot: 'legs', set: 'magma_scale', tier: 7, gearTier: 'T2', reqLvl: 50, icon: 'assets/armors/legs/legs_magma_scale.png',
+    kind: 'armor', slot: 'legs', set: 'magma_scale', tier: 7, reqLvl: 53, icon: 'assets/armors/legs/legs_magma_scale.png',
     bonus: { hp: 145, def: 76 },
     cost: { magma_scale: 27, flame_core: 10, flame_horseshoe: 2, gold: 26000 },
   },
