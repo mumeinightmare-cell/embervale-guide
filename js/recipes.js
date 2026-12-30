@@ -25,7 +25,7 @@ const CRAFT_RECIPES = {
     nameZh: '鐵錠', nameEn: 'IRON INGOT',
     aliases: ['鐵錠', 'iron ingot', 'ironingot', 'iron'],
     kind: 'item', icon: 'assets/materials/iron.png',
-    cost: { ore: 20, stone: 10 },
+    cost: { ore: 20, stone: 10, bone_essence: 4 },
   },
   mithril_ingot: {
     nameZh: '秘銀錠', nameEn: 'MITHRIL INGOT',

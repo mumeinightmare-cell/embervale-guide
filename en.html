@@ -242,15 +242,7 @@
       <div class="card-mini"><h4>🌳 Region 4: Northern Ancient Grove (Lv.36 – Lv.47)</h4><small>Command: <code>!grove [top|mid|bot]</code>. Neutral mobs (retaliate when hit); 3 Lv.47 Treant Elders guard top/mid/bot. Portal: Corrupted Forest (Lv.45).</small></div>
       <div class="card-mini"><h4>🌋 Region 5: Obsidian Volcanic Rift (Lv.48 – Lv.54)</h4><small>Command: <code>!lava [top|mid|bot]</code> / <code>!tp lava</code>. Regional ×3 Terrain Burn (mitigate via <code>!use cooling_tonic</code>); summon Lv.54 Lava Eel via <code>!summon lava_eel</code>.</small></div>
       <div class="card-mini"><h4>🩸 Region 6: Blood Cult Sanctum (Lv.56 – Lv.62)</h4><small>Command: <code>!blood [top|mid|bot]</code> / <code>!tp blood</code> (enter via North Dark Abyss Portal). Open endgame hunting zone with 3 Lv.61 Blood Bishops &amp; Lv.62 Arch Blood Demon.</small></div>
-      <div class="card-mini"><h4>🌊 Region 7: Abyssal Sea (Lv.52 – Lv.58)</h4><small>Command: <code>!sea</code> / <code>!tp sea</code> (enter via Campfire Blue Sea Portal). Open seabed zone — NE reef crystals allow <code>!mine</code> for Raw Sea Ore; mobs currently drop Gold &amp; XP only.</small></div>
-    </div>
-
-    <h2>🎯 Category Common Drops (Inherited Automatically)</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th style="width:28%">Enemy Category</th><th>Common Drops &amp; Rates</th></tr></thead>
-        <tbody id="catLootBody"></tbody>
-      </table>
+      <div class="card-mini"><h4>🌊 Region 7: Abyssal Sea (Lv.52 – Lv.58)</h4><small>Command: <code>!sea</code> / <code>!tp sea</code> (enter via Campfire Blue Sea Portal). Open seabed zone — NE reef crystals allow <code>!mine</code> for Raw Sea Ore; random 5-murloc packs, 3 Sahuagin Barons &amp; Lv.58 Kraken.</small></div>
     </div>
 
     <h2>🐾 Regional Bestiary &amp; Drop Tables (Low → High Level)</h2>
@@ -369,11 +361,11 @@
 <script src="js/util.js?v=20261230l"></script>
 <script src="js/skills.js?v=20261230l"></script>
 <script src="assets/enemies/enemies_assets.js?v=20261230l"></script>
-<script src="js/materials.js?v=20261230m"></script>
-<script src="js/loot.js?v=20261230m"></script>
-<script src="js/recipes.js?v=20261230m"></script>
-<script src="js/crafting.js?v=20261230m"></script>
-<script src="js/dismantle.js?v=20261230l"></script>
+<script src="js/materials.js?v=20261230n"></script>
+<script src="js/loot.js?v=20261230n"></script>
+<script src="js/recipes.js?v=20261230n"></script>
+<script src="js/crafting.js?v=20261230n"></script>
+<script src="js/dismantle.js?v=20261230n"></script>
 <script src="js/chest.js?v=20261230l"></script>
 
 <script>
@@ -396,12 +388,6 @@
   };
 
   // 1. World & Regional Drops
-  const catLootBody = document.getElementById('catLootBody');
-  const CAT_EN = { skeleton: 'All Skeletons (skeleton)', goblin: 'All Goblins (goblin)' };
-  for (const [cid, tbl] of Object.entries(LOOT.CATEGORY_TABLES)) {
-    catLootBody.innerHTML += `<tr><td><strong>${CAT_EN[cid] || cid}</strong></td><td>${tbl.drops.map(fmtDrop).join('<br>') || '—'}</td></tr>`;
-  }
-
   const MOB_REGIONS = [
     {
       title: '🌿 Region 1: Starter Village & Swamp (Lv.1 – Lv.10)',

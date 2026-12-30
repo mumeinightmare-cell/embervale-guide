@@ -323,14 +323,6 @@
       <div class="card-mini"><h4>🌊 第 7 區：深淵海域 ABYSSAL SEA（Lv.52 – Lv.58）</h4><small>指令 <code>!sea [top|mid|bot]</code> / <code>!tp sea</code>（經營地深海傳送門進入）。東北礁岩可 <code>!mine</code> 採集海礦原石；隨機 5 隻魚人成群出沒，上中下石陣鎮守 3 位 Lv.57 海魔領主精英，最西祭壇盤踞 Lv.58 克拉肯 (Kraken) 野王。</small></div>
     </div>
 
-    <h2>🎯 怪物類別共通掉落（全類別自動繼承）</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th style="width:28%">敵人類別</th><th>共通掉落物與機率</th></tr></thead>
-        <tbody id="catLootBody"></tbody>
-      </table>
-    </div>
-
     <h2>🐾 分地區怪物圖鑑與掉落表（按地區難度由低至高）</h2>
     <div id="regionLootWrap"></div>
   </section>
@@ -449,11 +441,11 @@
 <script src="js/util.js?v=20261230l"></script>
 <script src="js/skills.js?v=20261230l"></script>
 <script src="assets/enemies/enemies_assets.js?v=20261230l"></script>
-<script src="js/materials.js?v=20261230m"></script>
-<script src="js/loot.js?v=20261230m"></script>
-<script src="js/recipes.js?v=20261230m"></script>
-<script src="js/crafting.js?v=20261230m"></script>
-<script src="js/dismantle.js?v=20261230l"></script>
+<script src="js/materials.js?v=20261230n"></script>
+<script src="js/loot.js?v=20261230n"></script>
+<script src="js/recipes.js?v=20261230n"></script>
+<script src="js/crafting.js?v=20261230n"></script>
+<script src="js/dismantle.js?v=20261230n"></script>
 <script src="js/chest.js?v=20261230l"></script>
 
 <script>
@@ -476,12 +468,6 @@
   };
 
   // ==================== 1. WORLD & REGIONAL DROPS ====================
-  const catLootBody = document.getElementById('catLootBody');
-  const CAT_ZH = { skeleton: '所有骷髏類（skeleton）', goblin: '所有哥布林類（goblin）' };
-  for (const [cid, tbl] of Object.entries(LOOT.CATEGORY_TABLES)) {
-    catLootBody.innerHTML += `<tr><td><strong>${CAT_ZH[cid] || cid}</strong></td><td>${tbl.drops.map(fmtDrop).join('<br>') || '—'}</td></tr>`;
-  }
-
   function makeStarterSprite(id) {
     const cv = document.createElement('canvas'); cv.width = 16; cv.height = 16;
     const c = cv.getContext('2d');
@@ -535,65 +521,57 @@
     {
       title: '🌳 第 4 區：北面高草樹精林・古樹密林（Lv.36 – Lv.47）',
       mobs: [
-        { id: 'treant', zh: '樹精 (Lv.36–41)', src: 'assets/enemies/treant_forest/treant.png' },
-        { id: 'flower_sprite', zh: '花妖 (Lv.38–44・遠程＋25%中毒)', src: 'assets/enemies/treant_forest/flower_sprite.png' },
-        { id: 'treant_elder', zh: '樹精長老 野王×3 (Lv.47｜5s強化+30%攻&吸5%血｜>50px纏繞250傷+刷新被動)', src: 'assets/enemies/treant_forest/treant_elder.png' },
+        { id: 'treant', zh: '樹精 (Lv.36–41)', traits: ['中立怪（受擊才反擊）'], src: 'assets/enemies/treant_forest/treant.png' },
+        { id: 'flower_sprite', zh: '花妖 (Lv.38–44)', traits: ['中立怪（受擊才反擊）', '遠程攻擊', '25% 機率施加中毒'], src: 'assets/enemies/treant_forest/flower_sprite.png' },
+        { id: 'treant_elder', zh: '樹精長老 野王×3 (Lv.47)', traits: ['每 5 秒強化（+30% 攻、5% 吸血）', '距離 >50px 觸發纏繞（250 傷＋刷新被動）', '免擊退'], src: 'assets/enemies/treant_forest/treant_elder.png' },
       ],
     },
     {
       title: '🌋 第 5 區：黑曜火山裂谷・OBSIDIAN VOLCANIC RIFT（Lv.48 – Lv.54｜!lava / !火山｜區域灼燒×3地形傷・!use cooling_tonic 減免・!summon lava_eel 召喚野王）',
       mobs: [
-        { id: 'fire_lizard', zh: '火蜥蜴 (Lv.48–50・近/遠雙棲＋30%灼燒3s)', src: 'assets/enemies/volcano/fire_lizard.png' },
-        { id: 'fire_elemental', zh: '火元素 (Lv.50–52・僅受30%物傷＋50%物攻Miss＋30%魔減＋免物理擊退)', src: 'assets/enemies/volcano/fire_elemental.png' },
-        { id: 'lava_hound', zh: '熔岩獵犬 (Lv.49–51・普攻5s 2%流血｜死亡300地形爆+5s灼燒+召5幼犬)', src: 'assets/enemies/volcano/lava_hound.png' },
-        { id: 'lava_pup', zh: '熔岩幼犬 (Lv.48・獵犬亡語召喚)', src: 'assets/enemies/volcano/lava_pup.png' },
-        { id: 'flame_steed', zh: '烈焰馬 精英 (Lv.53・3倍跑速留3s火軌｜5s CD 2s鎖定最遠80%減傷免控衝鋒)', src: 'assets/enemies/volcano/flame_steed.png' },
-        { id: 'lava_eel', zh: '熔岩鰻 召喚野王 (Lv.54・!summon lava_eel 消耗誘餌｜限時2分鐘未擊殺潛回岩漿｜5分鐘CD｜召喚方優先集火)', src: 'assets/enemies/volcano/boss_lava_eel.png' },
+        { id: 'fire_lizard', zh: '火蜥蜴 (Lv.48–50)', traits: ['近／遠雙棲攻擊', '30% 機率施加 3 秒灼燒'], src: 'assets/enemies/volcano/fire_lizard.png' },
+        { id: 'fire_elemental', zh: '火元素 (Lv.50–52)', traits: ['僅受 30% 物理傷害', '50% 物理攻擊 Miss', '30% 魔法減傷、免物理擊退'], src: 'assets/enemies/volcano/fire_elemental.png' },
+        { id: 'lava_hound', zh: '熔岩獵犬 (Lv.49–51)', traits: ['普攻附加 5 秒 2% 流血', '死亡 300 火系地形爆＋5 秒灼燒', '亡語召喚 5 隻熔岩幼犬'], src: 'assets/enemies/volcano/lava_hound.png' },
+        { id: 'lava_pup', zh: '熔岩幼犬 (Lv.48)', traits: ['由熔岩獵犬亡語召喚'], src: 'assets/enemies/volcano/lava_pup.png' },
+        { id: 'flame_steed', zh: '烈焰馬 精英 (Lv.53)', traits: ['3 倍跑速，移動留下 3 秒火軌', '5 秒 CD：鎖定最遠玩家衝鋒（2 秒 80% 減傷＋免控）'], src: 'assets/enemies/volcano/flame_steed.png' },
+        { id: 'lava_eel', zh: '熔岩鰻 召喚野王 (Lv.54)', traits: ['!summon lava_eel 消耗誘餌召喚（5 分鐘 CD）', '限時 2 分鐘未擊殺潛回岩漿', '召喚方優先集火，場內其他怪自動退避'], src: 'assets/enemies/volcano/boss_lava_eel.png' },
       ],
     },
     {
       title: '🩸 第 6 區：鮮血教團領地・BLOOD CULT SANCTUM（Lv.56 – Lv.62｜!blood / !鮮血｜終局高經驗開放狩獵區）',
       mobs: [
-        { id: 'blood_imp', zh: '小惡魔 (Lv.57–59｜HP 4,200 / ATK 390 / DEF 360｜惡魔抗性 20%物減+30%魔減｜遠程 52px)', src: 'assets/enemies/blood_cult/blood_imp.png', goldText: '95 G · 2,200 XP', note: '惡魔單位（20% 物理減傷＋30% 魔法減傷）' },
-        { id: 'blood_cultist_melee', zh: '鮮血教徒・近戰 (Lv.58–60｜HP 5,600 / ATK 450 / DEF 440｜2%吸血｜死亡自爆100不分敵我)', src: 'assets/enemies/blood_cult/blood_cultist_melee.png', goldText: '115 G · 2,550 XP', note: '教團單位（2% 吸血＋死亡 45px 內不分敵我爆炸 100 傷害）' },
-        { id: 'blood_cultist_aoe', zh: '鮮血教徒・遠攻AOE (Lv.58–60｜HP 4,400 / ATK 420 / DEF 330｜遠程75px AOE 36px｜2%吸血｜死亡自爆100)', src: 'assets/enemies/blood_cult/blood_cultist_aoe.png', goldText: '120 G · 2,650 XP', note: '教團單位（遠程 AOE＋2% 吸血＋死亡 45px 不分敵我爆炸 100 傷害）' },
-        { id: 'blood_thrall', zh: '鮮血奴僕 (Lv.57–59｜HP 3,900 / ATK 350 / DEF 310｜2%吸血｜死亡自爆100＋召喚 Lv.56 鮮血惡魔)', src: 'assets/enemies/blood_cult/blood_thrall.png', goldText: '100 G · 2,300 XP', note: '亡語召喚 1 隻 Lv.56 鮮血惡魔＋死亡 45px 不分敵我爆炸 100 傷害' },
-        { id: 'blood_demon', zh: '鮮血惡魔 (Lv.56｜HP 5,200 / ATK 440 / DEF 410｜奴僕亡語召喚｜20%物減+30%魔減)', src: 'assets/enemies/blood_cult/blood_demon.png', goldText: '85 G · 1,850 XP', note: '鮮血奴僕死亡召喚；惡魔單位（20% 物理減傷＋30% 魔法減傷）' },
-        { id: 'blood_bishop', zh: '鮮血主教 精英×3 (Lv.61｜HP 18,500 / ATK 680 / DEF 650｜每3次強化普攻命中友方爆炸300 r=25｜死亡自爆750)', src: 'assets/enemies/blood_cult/blood_bishop.png', goldText: '360 G · 7,200 XP', note: '免擊退・2% 吸血・每 3 下強化普攻命中每個友方單位爆炸 300 傷 (r=25px)・死亡 55px 不分敵我自爆 750 傷' },
-        { id: 'arch_blood_demon', zh: '鮮血大惡魔 區域Boss (Lv.62｜HP 42,000 / ATK 880 / DEF 780｜AOE 45px｜20%物減+30%魔減+2%吸血｜死亡自爆1000)', src: 'assets/enemies/blood_cult/arch_blood_demon.png', goldText: '900 G · 18,000 XP', note: '盤踞東祭壇；免擊退・20% 物減＋30% 魔減＋2% 吸血・死亡 65px 不分敵我自爆 1,000 傷' },
+        { id: 'blood_imp', zh: '小惡魔 (Lv.57–59)', traits: ['惡魔抗性（20% 物減＋30% 魔減）', '遠程 52px 攻擊'], src: 'assets/enemies/blood_cult/blood_imp.png', goldText: '95 G · 2,200 XP' },
+        { id: 'blood_cultist_melee', zh: '鮮血教徒・近戰 (Lv.58–60)', traits: ['攻擊附帶 2% 吸血', '死亡 45px 內不分敵我自爆 100 傷'], src: 'assets/enemies/blood_cult/blood_cultist_melee.png', goldText: '115 G · 2,550 XP' },
+        { id: 'blood_cultist_aoe', zh: '鮮血教徒・遠攻AOE (Lv.58–60)', traits: ['遠程 75px 範圍 AOE（r=36px）', '攻擊附帶 2% 吸血', '死亡 45px 內不分敵我自爆 100 傷'], src: 'assets/enemies/blood_cult/blood_cultist_aoe.png', goldText: '120 G · 2,650 XP' },
+        { id: 'blood_thrall', zh: '鮮血奴僕 (Lv.57–59)', traits: ['攻擊附帶 2% 吸血', '死亡自爆 100 傷＋亡語召喚 Lv.56 鮮血惡魔'], src: 'assets/enemies/blood_cult/blood_thrall.png', goldText: '100 G · 2,300 XP' },
+        { id: 'blood_demon', zh: '鮮血惡魔 (Lv.56)', traits: ['由鮮血奴僕亡語召喚', '惡魔抗性（20% 物減＋30% 魔減）'], src: 'assets/enemies/blood_cult/blood_demon.png', goldText: '85 G · 1,850 XP' },
+        { id: 'blood_bishop', zh: '鮮血主教 精英×3 (Lv.61)', traits: ['免擊退、2% 吸血', '每 3 下強化普攻命中友方觸發 300 傷爆炸（r=25px）', '死亡 55px 內不分敵我自爆 750 傷'], src: 'assets/enemies/blood_cult/blood_bishop.png', goldText: '360 G · 7,200 XP' },
+        { id: 'arch_blood_demon', zh: '鮮血大惡魔 區域Boss (Lv.62)', traits: ['免擊退、AOE 45px、2% 吸血', '惡魔抗性（20% 物減＋30% 魔減）', '死亡 65px 內不分敵我自爆 1,000 傷'], src: 'assets/enemies/blood_cult/arch_blood_demon.png', goldText: '900 G · 18,000 XP' },
       ],
     },
     {
       title: '🌊 第 7 區：深淵海域・ABYSSAL SEA（Lv.52 – Lv.58｜!sea / !tp sea｜礁岩 !mine 採海礦原石｜隨機 5 隻魚人群｜全怪 100% 必掉魚×1）',
       mobs: [
-        { id: 'tidehunter',       zh: '潮汐獵手 (Lv.52–54｜直線穿透攻擊，前後站一起會同時被打中)', src: 'assets/enemies/sea/tidehunter.png' },
-        { id: 'sahuagin_guard',   zh: '重甲魚人 (Lv.53–55｜高防坦克魚人)', src: 'assets/enemies/sea/sahuagin_guard.png' },
-        { id: 'murloc_berserker', zh: '魚人狂戰士 (Lv.53–55｜普攻 -15% DEF)', src: 'assets/enemies/sea/murloc_berserker.png' },
-        { id: 'murloc_slinger',   zh: '魚人投石手 (Lv.52–54｜遠程 64px・10% Root 禁 Dash/閃現)', src: 'assets/enemies/sea/murloc_slinger.png' },
-        { id: 'murloc_archer',    zh: '魚人弓手 (Lv.53–55｜遠程 76px)', src: 'assets/enemies/sea/murloc_archer.png' },
-        { id: 'murloc_priest',    zh: '魚人祭師 (Lv.54–56｜每5秒補隊友12%血)', src: 'assets/enemies/sea/murloc_priest.png' },
-        { id: 'deep_summoner',    zh: '深海喚潮者 (Lv.54–56｜遠程AOE -30%防・召3觸手命中觸發5s幻覺不分敵我)', src: 'assets/enemies/sea/deep_summoner.png' },
-        { id: 'sahuagin_baron',   zh: '海魔領主 精英×3 (Lv.57｜受擊光環全體傷-25%/能力-5%・AOE・抓取鎖定5s禁技能)', src: 'assets/enemies/sea/sahuagin_baron.png' },
-        { id: 'kraken',           zh: 'Kraken 區域野王 (Lv.58｜AOE 48px・免擊退)', src: 'assets/enemies/sea/kraken.png' },
+        { id: 'tidehunter',       zh: '潮汐獵手 (Lv.52–54)', traits: ['直線穿透攻擊（前後站一起會同時被打中）'], src: 'assets/enemies/sea/tidehunter.png' },
+        { id: 'sahuagin_guard',   zh: '重甲魚人 (Lv.53–55)', traits: ['高防坦克型近戰單位'], src: 'assets/enemies/sea/sahuagin_guard.png' },
+        { id: 'murloc_berserker', zh: '魚人狂戰士 (Lv.53–55)', traits: ['高速連擊', '普攻施加 -15% DEF 破防'], src: 'assets/enemies/sea/murloc_berserker.png' },
+        { id: 'murloc_slinger',   zh: '魚人投石手 (Lv.52–54)', traits: ['遠程 64px 攻擊', '10% 機率定身（Root，禁 Dash／閃現）'], src: 'assets/enemies/sea/murloc_slinger.png' },
+        { id: 'murloc_archer',    zh: '魚人弓手 (Lv.53–55)', traits: ['遠程 76px 物理射擊'], src: 'assets/enemies/sea/murloc_archer.png' },
+        { id: 'murloc_priest',    zh: '魚人祭師 (Lv.54–56)', traits: ['遠程輔助', '每 5 秒治療附近友方魚人 12% 最大 HP'], src: 'assets/enemies/sea/murloc_priest.png' },
+        { id: 'deep_summoner',    zh: '深海喚潮者 (Lv.54–56)', traits: ['遠程 AOE 附帶 -30% DEF 破防', '召喚 3 隻觸手（命中即引發 5 秒幻覺，不分敵我）', '脫戰 8 秒自動收回召喚物'], src: 'assets/enemies/sea/deep_summoner.png' },
+        { id: 'sahuagin_baron',   zh: '海魔領主 精英×3 (Lv.57)', traits: ['受擊光環：附近友方傷害 -25%、全能力 -5%', '範圍 AOE、免擊退', '抓取鎖定目標 5 秒（只能普攻禁技能）'], src: 'assets/enemies/sea/sahuagin_baron.png' },
+        { id: 'kraken',           zh: 'Kraken 區域野王 (Lv.58)', traits: ['範圍 AOE（r=48px）', '免擊退'], src: 'assets/enemies/sea/kraken.png' },
       ],
     },
   ];
 
   const regionWrap = document.getElementById('regionLootWrap');
   const eaCanvases = [];
-  function splitMobLabel(raw, note) {
-    // Extract clean "Name (Lv.xx)" vs traits/skills into separate rightmost column!
-    let name = raw, traits = note || '';
-    const m = raw.match(/^([^(（]+)[(（]([^)）]+)[)）]$/);
-    if (m) {
-      const base = m[1].trim();
-      const parts = m[2].split(/[｜|・]/).map(s => s.trim()).filter(Boolean);
-      const lvlPart = parts.find(p => /^Lv\./i.test(p)) || '';
-      const extra = parts.filter(p => p !== lvlPart);
-      name = lvlPart ? `${base} (${lvlPart})` : base;
-      if (extra.length) traits = traits ? (extra.join('｜') + '；' + traits) : extra.join('｜');
+  function formatMobTraits(mob) {
+    if (Array.isArray(mob.traits) && mob.traits.length) {
+      return mob.traits.map(t => `• ${t}`).join('<br>');
     }
-    return { name, traits: traits || '—' };
+    return '—';
   }
   for (const reg of MOB_REGIONS) {
     let rows = '';
@@ -601,12 +579,12 @@
       const merged = LOOT.getTable({ enemyId: mob.id, type: mob.id });
       const g = mob.goldText || (merged && merged.gold ? `${merged.gold[0]}–${merged.gold[1]} G` : '—');
       const dStr = merged && merged.drops.length ? merged.drops.map(fmtDrop).join('<br>') : '<small style="color:#6b5c49;">（目前僅掉金幣＋經驗）</small>';
-      const info = splitMobLabel(mob.zh, mob.note);
+      const traitHtml = formatMobTraits(mob);
       let spriteHtml = '';
       if (mob.src) spriteHtml = `<img class="mob-px" src="${encodeURI(mob.src)}" alt="">`;
       else if (mob.kind === 'starter') spriteHtml = `<img class="mob-px" src="${makeStarterSprite(mob.id)}" alt="">`;
       else { const cid = 'ea_' + mob.id; spriteHtml = `<canvas id="${cid}" class="mob-px" width="32" height="32"></canvas>`; eaCanvases.push({ cid, id: mob.id }); }
-      rows += `<tr><td><div class="mob-cell">${spriteHtml}<div><strong>${info.name}</strong><br><code>${mob.id}</code></div></div></td><td style="white-space:nowrap">${g}</td><td>${dStr}</td><td><small>${info.traits}</small></td></tr>`;
+      rows += `<tr><td><div class="mob-cell">${spriteHtml}<div><strong>${mob.zh}</strong><br><code>${mob.id}</code></div></div></td><td style="white-space:nowrap">${g}</td><td>${dStr}</td><td><small>${traitHtml}</small></td></tr>`;
     }
     regionWrap.innerHTML += `<h3>${reg.title}</h3><div class="tbl-wrap"><table><thead><tr><th style="width:24%">怪物</th><th style="width:11%">金幣</th><th style="width:33%">掉落物與機率</th><th style="width:32%">技能／效果／特性</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
@@ -763,7 +741,7 @@
     { title: '🧥 新手村：普通皮革套裝（Lv.1）', setKey: null, filter: a => a.set === 'leather' },
     { title: '🦴 新手村／沼澤：骨頭套裝（Lv.10 – Lv.20）', setKey: 'bone', filter: a => a.set === 'bone' },
     { title: '🛡️ 礦石山／進階：鐵防具套裝（Lv.15）', setKey: 'iron', filter: a => a.set === 'iron' },
-    { title: '👑 各區 Boss 專屬頭盔與單件防具（Lv.17 – Lv.36）', setKey: null, sortByLvl: true, filter: a => ['slime_king_helm','skeleton_king_helm','miner_helm','obsidian_scorpion_helm'].includes(a.id) },
+    { title: '👑 Boss 專屬頭盔與單件防具（Lv.17 – Lv.36）', setKey: null, sortByLvl: true, filter: a => ['slime_king_helm','skeleton_king_helm','miner_helm','obsidian_scorpion_helm'].includes(a.id) },
     { title: '🥾 哥布林副本：強化皮革套裝（Lv.25）', setKey: 'enemy_leather', filter: a => a.set === 'enemy_leather' },
     { title: '🌲 哥布林森林：哥布林系列散件（Lv.32 – Lv.36・共享 2 件套）', setKey: 'goblin', sortByLvl: true, filter: a => a.setGroup === 'goblin' && a.set !== 'goblin_captain' },
     { title: '🕷️ 礦石山：甲殼套裝（Lv.33）', setKey: 'carapace', filter: a => a.set === 'carapace' },

@@ -159,6 +159,29 @@ const DISMANTLE = (() => {
     },
   };
 
+  // ---- Auto-Register Mineral-Tier Gear Dismantle Rules (鐵 / 鑽石 / 海礦) ----
+  // Rule: Refunds 40% of its ore/ingot cost ONLY (iron / diamond / sea_ore); NEVER refunds monster materials!
+  if (typeof CRAFT_RECIPES !== 'undefined') {
+    const ORE_KEYS = ['sea_ore', 'diamond', 'iron'];
+    for (const [rid, rec] of Object.entries(CRAFT_RECIPES)) {
+      if (RULES[rid] || !rec || (rec.kind !== 'weapon' && rec.kind !== 'armor')) continue;
+      if (!/^(iron|diamond|sea_ore)_/.test(rid)) continue;
+      const cost = rec.cost || {};
+      const oreMat = ORE_KEYS.find(k => (cost[k] || 0) > 0) || (rid.startsWith('iron_') ? 'iron' : null);
+      if (!oreMat) continue;
+      const baseCost = cost[oreMat] || (cost.ore ? Math.ceil(cost.ore / 5) : 5);
+      const retQty = Math.max(1, Math.round(baseCost * 0.40));
+      RULES[rid] = {
+        kind: rec.kind,
+        nameZh: rec.nameZh || rid,
+        nameEn: rec.nameEn || rid.toUpperCase(),
+        aliases: [rid, ...(rec.aliases || [])],
+        mineralGear40: true,
+        outputs: [{ id: oreMat, chance: 1.0, qty: [retQty, retQty] }],
+      };
+    }
+  }
+
   function randInt(min, max) {
     if (max <= min) return min;
     return min + Math.floor(Math.random() * (max - min + 1));
