@@ -89,14 +89,16 @@ const CHEST = (() => {
       ],
     },
     volcano_raid: {
+      name: 'INFERNAL CALDERA CHEST',
       gold: [350, 650],
       xpBonusPct: 0.40,
       rolls: 2,
       pool: [
-        { id: 'infernal_ash',    name: 'INFERNAL ASH',    qty: [1, 2], weight: 32, rarity: 'RARE',     col: '#fb923c' },
-        { id: 'magma_scale',     name: 'MAGMA SCALE',     qty: [4, 7], weight: 26, rarity: 'UNCOMMON', col: '#ea580c' },
-        { id: 'flame_core',      name: 'FLAME CORE',      qty: [2, 4], weight: 24, rarity: 'RARE',     col: '#facc15' },
-        { id: 'flame_horseshoe', name: 'FLAME HORSESHOE', qty: [1, 2], weight: 18, rarity: 'EPIC',     col: '#fb923c' },
+        { id: 'infernal_ash',      name: 'INFERNAL ASH',      qty: [1, 2], weight: 32, rarity: 'RARE',   col: '#fb923c' },
+        { id: 'flame_core',        name: 'FLAME CORE',        qty: [2, 4], weight: 24, rarity: 'RARE',   col: '#facc15' },
+        { id: 'infernal_bat_wing', name: 'INFERNAL BAT WING', qty: [1, 2], weight: 24, rarity: 'RARE',   col: '#f97316' },
+        { id: 'seraph_feather',    name: 'SERAPH FEATHER',    qty: [1, 1], weight: 12, rarity: 'EPIC',   col: '#fde047' },
+        { id: 'purifying_ember',   name: 'PURIFYING EMBER',   qty: [1, 1], weight: 8,  rarity: 'EPIC',   col: '#38bdf8' },
       ],
       extraDrops: [
         { id: 'obsidian_god_core', name: 'OBSIDIAN GOD CORE', qty: [1, 1], chance: 0.50, rarity: 'EPIC',   col: '#ef4444' },

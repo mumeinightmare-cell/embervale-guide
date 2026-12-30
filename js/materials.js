@@ -105,6 +105,7 @@ const MATERIALS = (() => {
     flamebringer_charm:       { zh: '烈焰使者護符', en: 'FLAMEBRINGER CHARM',       category: 'accessory', col: '#f97316', icon: 'assets/accessories/flamebringer_charm.png' },
     // Volcano Raid (Infernal Caldera, Lv.55) Materials, Weapon & Accessory
     infernal_ash:             { zh: '煉獄灰燼',     en: 'INFERNAL ASH',             category: 'raid',      col: '#fb923c', icon: 'assets/materials/infernal_ash.png' },
+    infernal_bat_wing:        { zh: '煉獄蝙蝠翅膀', en: 'INFERNAL BAT WING',        category: 'raid',      col: '#f97316', icon: 'assets/materials/infernal_bat_wing.png' },
     obsidian_god_core:        { zh: '黑曜神核',     en: 'OBSIDIAN GOD CORE',        category: 'raid',      col: '#ef4444', icon: 'assets/materials/obsidian_god_core.png' },
     seraph_feather:           { zh: '煉天使羽毛',   en: 'SERAPH FEATHER',           category: 'raid',      col: '#fde047', icon: 'assets/materials/seraph_feather.png' },
     purifying_ember:          { zh: '淨化火種',     en: 'PURIFYING EMBER',          category: 'raid',      col: '#38bdf8', icon: 'assets/materials/purifying_ember.png' },

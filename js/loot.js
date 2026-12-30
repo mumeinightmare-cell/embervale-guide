@@ -307,6 +307,12 @@ const LOOT = (() => {
       ],
     },
     // Volcano Raid (Infernal Caldera, Lv.55) Final Boss Direct Drops (separate from Clear Chest!)
+    infernal_bat: {
+      gold: [35, 65],
+      drops: [
+        { id: 'infernal_bat_wing', chance: 0.45, qty: [1, 1] },
+      ],
+    },
     infernal_seraph: {
       gold: [450, 700],
       drops: [
