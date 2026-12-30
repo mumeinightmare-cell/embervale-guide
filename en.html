@@ -169,7 +169,7 @@
           <tr><td><code>!forest</code> / <code>!mountain</code> / <code>!swamp</code> / <code>!grove</code> / <code>!lava</code> / <code>!blood</code></td><td>Travel to overworld regions (supports <code>top|mid|bot</code> &amp; mob target); <code>!lava</code> goes to Lv.48–54 Volcanic Rift; <code>!blood</code> enters Lv.56–62 Blood Cult Sanctum</td></tr>
           <tr><td><code>!tp &lt;location&gt; [top|mid|bot]</code></td><td>Pay Gold based on distance (<code>dist × 0.25G</code>, min 10G) to teleport to <code>camp/forest/swamp/mine/grove/lava/blood</code></td></tr>
           <tr><td><code>!chop</code> <code>!mine</code> <code>!fish</code> <code>!camp</code></td><td>Idle gathering loops: Wood / Ore / Fish / Campfire Rest (5% HP/s)</td></tr>
-          <tr><td><code>!summon lava_eel</code></td><td>Consume 1 <code>lava_eel_bait</code> in Volcanic Rift to summon Lv.54 Lava Eel (60s limit, 5m global CD)</td></tr>
+          <tr><td><code>!summon lava_eel</code></td><td>Consume 1 <code>lava_eel_bait</code> in Volcanic Rift to summon Lv.54 Lava Eel (2m limit, 5m global CD; summoning party/solo auto-focuses boss)</td></tr>
           <tr><td><code>!team</code> / <code>!join group @leader</code></td><td>Form or join a 2–6 player party</td></tr>
           <tr><td><code>!raid swamp|forest|mine|grove</code> / <code>!solo ...</code></td><td>Start a 2–6p Team Raid (5:00 limit) or Solo Raid (6:30 limit, independent CD per dungeon)</td></tr>
           <tr><td><code>!heal pillar 1-5</code> / <code>!destory_root</code></td><td>Raid mechanics: break Goblin Warlord heal pillars / leader unlocks Corrupted Forest's 3 purple roots</td></tr>
@@ -443,7 +443,7 @@
         { id: 'lava_hound', en: 'Lava Hound (Lv.49–51 · 5s 2% Bleed · Death: 300 Terrain Blast + 5s Burn + 5 Lava Pups)', src: 'assets/enemies/volcano/lava_hound.png' },
         { id: 'lava_pup', en: 'Lava Pup (Lv.48 · Spawned by Lava Hound)', src: 'assets/enemies/volcano/lava_pup.png' },
         { id: 'flame_steed', en: 'Flame Steed Elite (Lv.53 · 3× Speed 3s Fire Trail · 5s CD 2s Lock-On 80% DR CC-Immune Charge)', src: 'assets/enemies/volcano/flame_steed.png' },
-        { id: 'lava_eel', en: 'Lava Eel Summon Boss (Lv.54 · !summon lava_eel w/ Bait · 60s Limit · 5m CD)', src: 'assets/enemies/volcano/boss_lava_eel.png' },
+        { id: 'lava_eel', en: 'Lava Eel Summon Boss (Lv.54 · !summon lava_eel w/ Bait · 2m Limit · 5m CD · Auto-Focus)', src: 'assets/enemies/volcano/boss_lava_eel.png' },
       ],
     },
     {
@@ -683,7 +683,7 @@
       eff = '!use cooling_tonic: 30m +25 DEF, Volcano burn ×3→×1; non-Volcano burn ×0.5 & bleed -2s (min 1s; survives raids, clears on death)';
     } else if (id === 'lava_eel_bait') {
       tag = 'Boss Bait';
-      eff = 'Consumed by !summon lava_eel in Volcanic Rift to summon Lv.54 Lava Eel (60s limit · 5m CD)';
+      eff = 'Consumed by !summon lava_eel in Volcanic Rift to summon Lv.54 Lava Eel (2m limit · 5m CD · summoner auto-focuses boss)';
     }
     craftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(r.icon, false)}<div><strong>${r.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge">${tag}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
   }

@@ -248,7 +248,7 @@
           <tr><td><code>!forest</code> / <code>!mountain</code> / <code>!swamp</code> / <code>!grove</code> / <code>!lava</code> / <code>!blood</code></td><td>前往各大野外地區討伐（支援 <code>top|mid|bot</code> 選路及指定怪名）；<code>!lava</code> 前往 Lv.48–54 黑曜火山裂谷；<code>!blood</code> 經北面黑暗傳送門進入 Lv.56–62 鮮血教團領地</td></tr>
           <tr><td><code>!tp &lt;地點&gt; [top|mid|bot]</code> / <code>!傳送</code></td><td>花費 Gold 按距離快速傳送（<code>距離 × 0.25G</code>，最低 10G；支援 <code>camp/forest/swamp/mine/grove/lava/blood</code>；<code>!tp blood</code> 按到教團傳送門距離計費）</td></tr>
           <tr><td><code>!chop</code> <code>!mine</code> <code>!fish</code> <code>!camp</code></td><td>掛機採集：斬樹（木頭）／挖礦（礦石）／釣魚（魚）／篝火回血（5%/s）</td></tr>
-          <tr><td><code>!summon lava_eel</code> / <code>!召喚 熔岩鰻</code></td><td>於火山裂谷消耗 1 個 <code>熔岩鰻誘餌</code> 召喚 Lv.54 熔岩鰻野王（60 秒限時、全域 5 分鐘 CD）</td></tr>
+          <tr><td><code>!summon lava_eel</code> / <code>!召喚 熔岩鰻</code></td><td>於火山裂谷消耗 1 個 <code>熔岩鰻誘餌</code> 召喚 Lv.54 熔岩鰻野王（限時 2 分鐘、全域 5 分鐘 CD；召喚隊伍／單人自動優先集火不打小怪）</td></tr>
           <tr><td><code>!team</code> / <code>!join group @隊長</code></td><td>建立或加入 2–6 人隊伍共同打怪與攻略副本</td></tr>
           <tr><td><code>!raid swamp|forest|mine|grove</code> / <code>!solo ...</code></td><td>發起團隊副本（2–6 人，限時 5 分鐘）或單人挑戰副本（限時 6 分 30 秒，各副本獨立 CD）</td></tr>
           <tr><td><code>!heal pillar 1-5</code> / <code>!destory_root</code></td><td>副本專屬機制指令：哥布林王戰破壞回血柱 / 腐化森林副本由隊長解鎖 3 條紫色腐化樹根</td></tr>
@@ -534,7 +534,7 @@
         { id: 'lava_hound', zh: '熔岩獵犬 (Lv.49–51・普攻5s 2%流血｜死亡300地形爆+5s灼燒+召5幼犬)', src: 'assets/enemies/volcano/lava_hound.png' },
         { id: 'lava_pup', zh: '熔岩幼犬 (Lv.48・獵犬亡語召喚)', src: 'assets/enemies/volcano/lava_pup.png' },
         { id: 'flame_steed', zh: '烈焰馬 精英 (Lv.53・3倍跑速留3s火軌｜5s CD 2s鎖定最遠80%減傷免控衝鋒)', src: 'assets/enemies/volcano/flame_steed.png' },
-        { id: 'lava_eel', zh: '熔岩鰻 召喚野王 (Lv.54・!summon lava_eel 消耗誘餌｜限時60秒未擊殺潛回岩漿｜5分鐘CD)', src: 'assets/enemies/volcano/boss_lava_eel.png' },
+        { id: 'lava_eel', zh: '熔岩鰻 召喚野王 (Lv.54・!summon lava_eel 消耗誘餌｜限時2分鐘未擊殺潛回岩漿｜5分鐘CD｜召喚方優先集火)', src: 'assets/enemies/volcano/boss_lava_eel.png' },
       ],
     },
     {
@@ -769,7 +769,7 @@
       eff = '!use cooling_tonic：30 分鐘 +25 DEF、火山灼燒 ×3→×1；非火山灼燒 ×0.5＆流血 -2 秒（最低 1 秒，出入副本不消失、死亡清除）';
     } else if (id === 'lava_eel_bait') {
       tag = '野王誘餌';
-      eff = '於火山裂谷輸入 !summon lava_eel 消耗 1 個，召喚 Lv.54 熔岩鰻野王（限時 60 秒・5 分鐘 CD）';
+      eff = '於火山裂谷輸入 !summon lava_eel 消耗 1 個，召喚 Lv.54 熔岩鰻野王（限時 2 分鐘・5 分鐘 CD・召喚方優先集火）';
     }
     craftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(r.icon, false)}<div><strong>${r.nameZh}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge">${tag}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
   }
