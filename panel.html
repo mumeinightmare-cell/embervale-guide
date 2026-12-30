@@ -141,11 +141,11 @@
   <div id="tab-world" style="display:none;"></div>
 </main>
 
-<script src="js/util.js?v=20261230h"></script>
-<script src="js/materials.js?v=20261230h"></script>
-<script src="js/recipes.js?v=20261230h"></script>
-<script src="js/skills.js?v=20261230h"></script>
-<script src="js/crafting.js?v=20261230h"></script>
+<script src="js/util.js?v=20261230m"></script>
+<script src="js/materials.js?v=20261230m"></script>
+<script src="js/recipes.js?v=20261230m"></script>
+<script src="js/skills.js?v=20261230m"></script>
+<script src="js/crafting.js?v=20261230m"></script>
 <script>
 const SUPABASE_URL = 'https://fdkwzsplpjytbyzhihqt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_xW_YXMmVMo6sRW-WL6lNjg_vJayq3LW';
@@ -253,9 +253,55 @@ function selectFirstMatch() {
   if (hit) pickHero(hit.key);
 }
 
+let webCtrlMode = localStorage.getItem('embervale_web_ctrl_mode') || 'exec'; // 'exec' = direct Supabase queue (no chat spam) | 'copy' = clipboard
+function toggleWebCtrlMode() {
+  webCtrlMode = (webCtrlMode === 'exec') ? 'copy' : 'exec';
+  localStorage.setItem('embervale_web_ctrl_mode', webCtrlMode);
+  showToast(webCtrlMode === 'exec' ? '🚀 模式：網頁直接搖控執行（免洗聊天室）' : '📋 模式：僅複製指令到剪貼簿');
+  renderAll();
+}
+function showToast(msg, isErr = false) {
+  let t = document.getElementById('evToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'evToast';
+    t.style.cssText = 'position:fixed;bottom:18px;right:18px;z-index:999;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.45);transition:opacity 0.25s;';
+    document.body.appendChild(t);
+  }
+  t.style.background = isErr ? '#7f1d1d' : '#14532d';
+  t.style.border = isErr ? '1px solid #f87171' : '1px solid #4ade80';
+  t.style.color = '#f8fafc';
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => { t.style.opacity = '0'; }, 3200);
+}
+async function sendWebCmd(cmd) {
+  const h = getActiveHero();
+  if (!h) { showToast('請先選擇角色！', true); return; }
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/enqueue_web_command`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY },
+      body: JSON.stringify({ p_channel: currentChannel, p_hero: h.name, p_plat: h.plat || 'tw', p_command: cmd })
+    });
+    const data = await res.json();
+    if (res.ok && data && data.ok) {
+      showToast(`🚀 已送出至遊戲：${cmd}（2 秒內自動生效，免洗聊天室）`);
+      setTimeout(() => fetchSnapshot(false), 3000);
+    } else {
+      showToast(`⚠️ 送出失敗 (${(data && data.error) || res.status})，已複製指令`, true);
+      navigator.clipboard?.writeText(cmd).catch(() => {});
+    }
+  } catch (e) {
+    showToast('⚠️ 連線失敗，已複製指令：' + cmd, true);
+    navigator.clipboard?.writeText(cmd).catch(() => {});
+  }
+}
 function copyCmd(cmd) {
+  if (webCtrlMode === 'exec') { sendWebCmd(cmd); return; }
   navigator.clipboard?.writeText(cmd).catch(() => {});
-  alert('Copied command: ' + cmd);
+  showToast('📋 已複製指令：' + cmd);
 }
 
 function fmtSec(sec) {
@@ -574,13 +620,35 @@ function renderBagTab() {
   }).join('') + `</div>` : `<div style="color:var(--muted);font-size:13px;padding:6px 0 12px;">${emptyTxt}</div>`;
 
   el.innerHTML = `
+    <div class="card" style="margin-bottom:14px;">
+      <h2>🎮 網頁搖控器（Web Controller — 免洗 Twitch 聊天室）</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <button class="cmd-pill" onclick="copyCmd('!auto')">🤖 !auto 開關</button>
+        <button class="cmd-pill" onclick="copyCmd('!autorespawn')">🔄 !autorespawn</button>
+        <button class="cmd-pill" onclick="copyCmd('!auto_upgrade_set')">⬆️ !auto_upgrade_set</button>
+        <button class="cmd-pill" onclick="copyCmd('!set1')">🎒 !set1</button>
+        <button class="cmd-pill" onclick="copyCmd('!set2')">🎒 !set2</button>
+        <button class="cmd-pill" onclick="copyCmd('!set3')">🎒 !set3</button>
+        <button class="cmd-pill" onclick="copyCmd('!set4')">🎒 !set4</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button class="cmd-pill" onclick="copyCmd('!camp')">🏕️ 營地</button>
+        <button class="cmd-pill" onclick="copyCmd('!fight')">🌿 新手/沼澤</button>
+        <button class="cmd-pill" onclick="copyCmd('!forest')">🌲 哥布林林</button>
+        <button class="cmd-pill" onclick="copyCmd('!mountain')">⛰️ 礦石山</button>
+        <button class="cmd-pill" onclick="copyCmd('!grove')">🌳 古樹林</button>
+        <button class="cmd-pill" onclick="copyCmd('!lava')">🌋 火山裂谷</button>
+        <button class="cmd-pill" onclick="copyCmd('!sea')">🌊 深淵海域</button>
+        <button class="cmd-pill" onclick="copyCmd('!blood')">🩸 鮮血教團</button>
+      </div>
+    </div>
     <div class="grid-2">
       <div class="card">
         <h2>📦 背包素材 (${matEntries.length} 種)</h2>
         <div class="item-grid">${matHtml}</div>
       </div>
       <div class="card">
-        <h2>🛡️ 裝備總覽 (${totalGearCount} 件) <small style="font-size:11px;color:var(--muted);">點擊複製 !equip</small></h2>
+        <h2>🛡️ 裝備總覽 (${totalGearCount} 件) <small style="font-size:11px;color:var(--muted);">${webCtrlMode === 'exec' ? '點擊直接穿戴 !equip（免洗聊天室）' : '點擊複製 !equip'}</small></h2>
         <div style="font-size:12px;font-weight:700;color:#fca5a5;margin:4px 0 8px;">⚔️ 武器 (${weapons.length})</div>
         ${renderGearGrid(weapons, '暫無武器')}
         <div style="font-size:12px;font-weight:700;color:#93c5fd;margin:14px 0 8px;">🛡️ 防具 (${armors.length})</div>
@@ -629,7 +697,7 @@ function renderCraftTab() {
           <div style="font-size:12px;color:var(--muted);">Gold: ${goldNeed.toLocaleString()}G</div>
         </div>
       </div>
-      <button class="cmd-pill" onclick="copyCmd('${esc(cmd)}')">📋 ${esc(cmd)}</button>
+      <button class="cmd-pill" onclick="copyCmd('${esc(cmd)}')">${webCtrlMode === 'exec' ? '🚀 立即合成' : '📋 ' + esc(cmd)}</button>
     </div>`;
   }).join('') : `<div class="empty">目前未有素材足夠即時合成的裝備或藥水。</div>`;
 
@@ -711,6 +779,20 @@ function renderAll() {
     document.getElementById('syncInfo').textContent = `Last Sync: ${ago < 60 ? ago + 's ago' : Math.round(ago / 60) + 'm ago'} (${new Date(SNAP.updatedAt * 1000).toLocaleTimeString()})`;
   } else {
     document.getElementById('syncInfo').textContent = 'Waiting for streamer game to push first live snapshot...';
+  }
+  const statusBar = document.querySelector('.status-bar');
+  if (statusBar && !document.getElementById('webCtrlBtn')) {
+    const b = document.createElement('button');
+    b.id = 'webCtrlBtn';
+    b.className = 'btn';
+    b.onclick = toggleWebCtrlMode;
+    statusBar.appendChild(b);
+  }
+  const wBtn = document.getElementById('webCtrlBtn');
+  if (wBtn) {
+    wBtn.textContent = webCtrlMode === 'exec' ? '🎮 網頁直接搖控：ON（免洗聊天室）' : '📋 點擊模式：僅複製指令';
+    wBtn.style.borderColor = webCtrlMode === 'exec' ? '#4ade80' : '#f5c26b';
+    wBtn.style.color = webCtrlMode === 'exec' ? '#4ade80' : '#f5c26b';
   }
   if (currentTab === 'hero') renderHeroTab();
   else if (currentTab === 'bag') renderBagTab();
