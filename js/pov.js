@@ -18,6 +18,9 @@ window.POV_VIEW = (() => {
     'raid:goblin_town': { src: 'assets/dungeon/goblin_town/goblin_town_custom.png', x: 0, y: 0, w: 768, h: 384, zh: '哥布林城鎮副本', en: 'Goblin Town Raid' },
     'raid:treant_sanctum': { src: 'assets/dungeon/corrupted_forest/treant_dungeon_map.png', x: 0, y: 0, w: 768, h: 432, zh: '枯萎樹聖殿副本', en: 'Withered Sanctum Raid' },
     'raid:volcano_raid': { src: 'assets/dungeon/volcano_raid/volcano_raid_map.jpg', x: 0, y: 0, w: 720, h: 480, zh: '煉獄火山口副本', en: 'Infernal Caldera Raid', fullFit: true },
+    'raid:ghost_captain_f1': { src: 'assets/dungeon/ghost_captain/ghost_ship_floor1_storm.jpg', x: 0, y: 0, w: 440, h: 660, zh: '幽靈船長・第一層甲板', en: 'Ghost Ship F1: Storm Deck', fullFit: true },
+    'raid:ghost_captain_f2': { src: 'assets/dungeon/ghost_captain/ghost_ship_floor2_hold.jpg', x: 0, y: 0, w: 440, h: 660, zh: '幽靈船長・第二層船艙', en: 'Ghost Ship F2: Lantern Hold', fullFit: true },
+    'raid:ghost_captain_f3': { src: 'assets/dungeon/ghost_captain/ghost_ship_floor3_captain.jpg', x: 0, y: 0, w: 440, h: 660, zh: '幽靈船長・第三層船長室', en: "Ghost Ship F3: Captain's Chamber", fullFit: true },
   };
 
   // World Boss location markers shown on every big map in My POV
@@ -107,6 +110,12 @@ window.POV_VIEW = (() => {
     sea_tentacle: 'assets/enemies/sea/sea_tentacle.png',
     sahuagin_baron: 'assets/enemies/sea/sahuagin_baron.png',
     kraken: 'assets/enemies/sea/kraken.png',
+    // Ghost Captain 3-Floor Raid
+    ghost_quartermaster: 'assets/dungeon/ghost_captain/boss_ghost_quartermaster.png',
+    ghost_first_mate: 'assets/dungeon/ghost_captain/boss_ghost_first_mate.png',
+    ghost_captain_mord: 'assets/dungeon/ghost_captain/boss_ghost_captain.png',
+    cursed_sailor: 'assets/dungeon/ghost_captain/cursed_sailor.png',
+    ghost_clone: 'assets/dungeon/ghost_captain/cursed_sailor.png',
   };
 
   // Exact 24x24 spritesheet cell index matching in-game assets/敵人/哥布林.png (ENEMIES_ART)

@@ -317,7 +317,7 @@ const CRAFTING = (() => {
     grove_luck_charm: {
       nameZh: '森靈四葉草護符', nameEn: 'GROVE LUCK CHARM',
       aliases: ['森靈四葉草護符', '四葉草護符', '森靈護符', 'grove luck charm', 'grove_luck_charm'],
-      slot: 'accessory', gearTier: 'T4', icon: 'assets/accessories/treant_king_dewdrop.png',
+      slot: 'accessory', gearTier: 'T4', icon: 'assets/accessories/grove_luck_charm.png',
       bonus: { str: 2, dex: 2, mag: 2, fth: 2 },
       luckDropChance: 0.03,
       dropLocation: '古樹樹精林野外 Boss「遠古森靈巨樹 (Lv.56)」— 0.05% 極稀有掉落',
@@ -325,7 +325,7 @@ const CRAFTING = (() => {
     murloc_cloak: {
       nameZh: '魚人斗篷', nameEn: 'MURLOC CLOAK',
       aliases: ['魚人斗篷', 'murloc cloak', 'murloc_cloak'],
-      slot: 'accessory', gearTier: 'T3', icon: 'assets/materials/goblin_cloak.png',
+      slot: 'accessory', gearTier: 'T3', icon: 'assets/accessories/murloc_cloak.png',
       bonus: { dex: 5 },
       murlocDmgRed: 0.25,
       dropLocation: '深淵海域合成（迷彩布料×5 + 深海鱗片×45 + 海礦石×5 + 潮汐珍珠粉末×5 + 18,000G）',
@@ -445,19 +445,19 @@ const CRAFTING = (() => {
     spirit_treant_helm: {
       nameZh: '靈樹冠冕', nameEn: 'SPIRIT TREANT HELM',
       aliases: ['靈樹冠冕', '靈樹頭盔', 'spirit treant helm'],
-      slot: 'head', set: 'spirit_treant', tier: 9, gearTier: 'T4', reqLvl: 58, icon: 'assets/armors/head/head_corrupted_treant.png',
+      slot: 'head', set: 'spirit_treant', tier: 9, gearTier: 'T4', reqLvl: 58, icon: 'assets/armors/head/head_spirit_treant.png',
       bonus: { hp: 145, def: 76, fth: 6 }, autoCleanseCd: 10,
     },
     spirit_treant_body: {
       nameZh: '靈樹聖甲', nameEn: 'SPIRIT TREANT CHEST',
       aliases: ['靈樹聖甲', '靈樹胸甲', 'spirit treant body', 'spirit treant chest'],
-      slot: 'body', set: 'spirit_treant', tier: 9, gearTier: 'T4', reqLvl: 58, icon: 'assets/armors/body/body_corrupted_treant.png',
+      slot: 'body', set: 'spirit_treant', tier: 9, gearTier: 'T4', reqLvl: 58, icon: 'assets/armors/body/body_spirit_treant.png',
       bonus: { hp: 225, def: 110, dr: 0.05 }, hitRootChance: 0.20, hitRootDur: 1.5,
     },
     spirit_treant_legs: {
       nameZh: '靈樹護腿', nameEn: 'SPIRIT TREANT LEGS',
       aliases: ['靈樹護腿', 'spirit treant legs'],
-      slot: 'legs', set: 'spirit_treant', tier: 9, gearTier: 'T4', reqLvl: 58, icon: 'assets/armors/legs/legs_corrupted_treant.png',
+      slot: 'legs', set: 'spirit_treant', tier: 9, gearTier: 'T4', reqLvl: 58, icon: 'assets/armors/legs/legs_spirit_treant.png',
       bonus: { hp: 165, def: 82 }, moveSpdMult: 1.10, lowHpHealPct: 0.15, lowHpHealCd: 45,
     },
   };
