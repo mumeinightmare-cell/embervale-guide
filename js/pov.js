@@ -36,31 +36,66 @@ window.POV_VIEW = (() => {
   };
 
   const MOB_SPRITES = {
+    // Starter / Swamp
     slime: 'assets/enemies/starter/slime.png',
     skeleton: 'assets/enemies/starter/skeleton.png',
     goblin: 'assets/enemies/starter/goblin.png',
+    golem: 'assets/enemies/starter/golem.png',
     slime_king: 'assets/dungeon/swamp_ruins/slime_king.png',
     skeleton_king: 'assets/dungeon/swamp_ruins/skeleton_king.png',
+    // Ironpeak Mine & Mine Cavern Raid
     acid_slime: 'assets/enemies/mine/acid_slime.png',
     ore_slime: 'assets/enemies/mine/ore_slime.png',
     cave_spider: 'assets/enemies/mine/cave_spider.png',
+    cave_bat: 'assets/enemies/mine/cave_bat.png',
+    iron_golem: 'assets/enemies/mine/iron_golem.png',
+    crystal_golem: 'assets/enemies/mine/crystal_golem.png',
+    rock_worm: 'assets/enemies/mine/rock_worm.png',
+    undead_miner: 'assets/enemies/mine/undead_miner.png',
+    ore_scorpion: 'assets/enemies/mine/ore_scorpion.png',
     mine_boss_1: 'assets/dungeon/mine_cavern/boss_dreadbore_worm.png',
     mine_boss_2: 'assets/dungeon/mine_cavern/boss_obsidian_scorpion.png',
     mine_boss_3: 'assets/dungeon/mine_cavern/boss_amethyst_conductor.png',
+    // Goblin Forest & Goblin Town Raid
+    dgob: 'assets/enemies/starter/goblin.png',
+    goblin_archer: 'assets/enemies/starter/goblin.png',
+    goblin_mage: 'assets/enemies/starter/goblin.png',
+    goblin_shield: 'assets/enemies/starter/goblin.png',
+    goblin_priest: 'assets/enemies/starter/goblin.png',
+    goblin_assassin: 'assets/enemies/starter/goblin.png',
+    goblin_captain: 'assets/enemies/starter/goblin.png',
     goblin_warlord: 'assets/dungeon/goblin_town/boss_goblin_warlord.png',
+    // Ancient Grove & Withered Sanctum Raid
     treant: 'assets/enemies/treant_forest/treant.png',
     treant_elder: 'assets/enemies/treant_forest/treant_elder.png',
     corrupted_treant: 'assets/enemies/treant_forest/corrupted_treant.png',
     flower_sprite: 'assets/enemies/treant_forest/flower_sprite.png',
+    corrupted_flower_sprite: 'assets/enemies/treant_forest/flower_sprite.png',
     ancient_world_treant: 'assets/enemies/treant_forest/ancient_world_treant.png',
     grove_blossom: 'assets/enemies/treant_forest/grove_blossom.png',
+    withered_heart_treant: 'assets/dungeon/corrupted_forest/boss_ash_heart_treant.png',
     ash_heart_treant: 'assets/dungeon/corrupted_forest/boss_ash_heart_treant.png',
+    treant_root: 'assets/dungeon/corrupted_forest/pillars/pillar_02_floating_obelisk.png',
+    // Obsidian Rift Volcano & Infernal Caldera Raid
     fire_lizard: 'assets/enemies/volcano/fire_lizard.png',
     fire_elemental: 'assets/enemies/volcano/fire_elemental.png',
+    flame_steed: 'assets/enemies/volcano/flame_steed.png',
+    lava_hound: 'assets/enemies/volcano/lava_hound.png',
+    lava_pup: 'assets/enemies/volcano/lava_pup.png',
     lava_eel: 'assets/enemies/volcano/boss_lava_eel.png',
     infernal_seraph: 'assets/dungeon/volcano_raid/boss_infernal_seraph.png',
     infernal_bat: 'assets/dungeon/volcano_raid/infernal_bat.png',
     obsidian_pillar: 'assets/dungeon/volcano_raid/obsidian_pillar.png',
+    infernal_pillar: 'assets/dungeon/volcano_raid/obsidian_pillar.png',
+    // Blood Cult Sanctum
+    blood_cultist_melee: 'assets/enemies/blood_cult/blood_cultist_melee.png',
+    blood_cultist_aoe: 'assets/enemies/blood_cult/blood_cultist_aoe.png',
+    blood_thrall: 'assets/enemies/blood_cult/blood_thrall.png',
+    blood_imp: 'assets/enemies/blood_cult/blood_imp.png',
+    blood_bishop: 'assets/enemies/blood_cult/blood_bishop.png',
+    blood_demon: 'assets/enemies/blood_cult/blood_demon.png',
+    arch_blood_demon: 'assets/enemies/blood_cult/arch_blood_demon.png',
+    // Abyssal Sea
     tidehunter: 'assets/enemies/sea/tidehunter.png',
     sahuagin_guard: 'assets/enemies/sea/sahuagin_guard.png',
     murloc_berserker: 'assets/enemies/sea/murloc_berserker.png',
@@ -86,11 +121,21 @@ window.POV_VIEW = (() => {
   }
 
   function getGearIcon(id) {
-    if (!id || typeof CRAFTING === 'undefined') return '';
-    const src = (CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id])
-      || (CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id])
-      || (CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id]);
-    return (src && src.icon) ? src.icon : '';
+    if (!id) return '';
+    if (typeof CRAFTING !== 'undefined') {
+      const src = (CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id])
+        || (CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id])
+        || (CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id])
+        || (CRAFTING.RECIPES && CRAFTING.RECIPES[id]);
+      if (src && src.icon) return src.icon;
+    }
+    if (typeof CRAFT_RECIPES !== 'undefined' && CRAFT_RECIPES[id] && CRAFT_RECIPES[id].icon) {
+      return CRAFT_RECIPES[id].icon;
+    }
+    if (typeof MATERIALS !== 'undefined' && MATERIALS.LIST && MATERIALS.LIST[id] && MATERIALS.LIST[id].icon) {
+      return MATERIALS.LIST[id].icon;
+    }
+    return '';
   }
 
   let active = false;

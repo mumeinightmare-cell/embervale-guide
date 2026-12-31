@@ -154,7 +154,7 @@
 <script src="js/skills.js?v=20261231a"></script>
 <script src="js/crafting.js?v=20261231e"></script>
 <script src="js/dismantle.js?v=20261231a"></script>
-<script src="js/pov.js?v=20261231e"></script>
+<script src="js/pov.js?v=20261231f"></script>
 <script>
 const SUPABASE_URL = 'https://fdkwzsplpjytbyzhihqt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_xW_YXMmVMo6sRW-WL6lNjg_vJayq3LW';
@@ -316,24 +316,43 @@ async function startVerifyFlow() {
 
 let webGripMode = '1h'; // '1h' | '2h' | 'dual'
 let dualPickFirst = null;
+function isWeaponDualOk(id) {
+  if (!id || typeof CRAFTING === 'undefined' || !CRAFTING.WEAPON_ITEMS) return true;
+  const w = CRAFTING.WEAPON_ITEMS[id];
+  if (!w) return true;
+  return w.dualOk !== false && w.baseType !== 'bow' && w.baseType !== 'twohand';
+}
 function setWebGrip(mode) {
   webGripMode = mode;
   dualPickFirst = null;
   renderBagTab();
 }
-function clickWeaponCard(id) {
+function clickWeaponCard(id, qty = 1) {
   if (webGripMode === '2h') {
     copyCmd('!equip 2h ' + id);
     return;
   }
   if (webGripMode === 'dual') {
+    if (!isWeaponDualOk(id)) {
+      const m = getItemMeta(id);
+      showToast(`🚫 "${m.name}" cannot be dual-wielded (bows & 2H greatswords cannot dual-wield)!`, true);
+      return;
+    }
     if (!dualPickFirst) {
       dualPickFirst = id;
       const m = getItemMeta(id);
-      showToast(`⚔️ Main hand selected: "${m.name}" — now click your 2nd weapon or shield!`);
+      showToast(`⚔️ Left Hand (Main) selected: "${m.name}" — now pick Right Hand (click same for dual ×2)!`);
       renderBagTab();
     } else {
       const w1 = dualPickFirst;
+      if (w1 === id) {
+        const wDef = (typeof CRAFTING !== 'undefined' && CRAFTING.WEAPON_ITEMS) ? CRAFTING.WEAPON_ITEMS[id] : null;
+        if (!(wDef && wDef.free) && qty < 2) {
+          const m = getItemMeta(id);
+          showToast(`⚠️ Dual-wielding two "${m.name}" requires x2 copies (you have x${qty})!`, true);
+          return;
+        }
+      }
       dualPickFirst = null;
       const cmd = (w1 === id) ? ('!equip 2 ' + w1) : ('!equip ' + w1 + ' ' + id);
       copyCmd(cmd);
@@ -342,6 +361,11 @@ function clickWeaponCard(id) {
     return;
   }
   copyCmd('!equip ' + id);
+}
+function confirmResetStats() {
+  if (confirm('Reset all stat points (!reset)? All allocated STR/DEX/MAG/FTH points will be refunded as free points.')) {
+    copyCmd('!reset');
+  }
 }
 
 function toggleWebCtrlMode() {
@@ -483,8 +507,18 @@ function renderHeroTab() {
     ['goblin_town', 'Goblin Town'],
     ['mine_cavern', 'Mine Cavern'],
     ['treant_sanctum', 'Corrupted Forest'],
+    ['volcano_raid', 'Infernal Caldera'],
   ];
-  const cdHtml = dungeons.map(([did, dname]) => {
+  const extraBoxHtml = `
+    <div class="craft-row" style="margin-bottom:8px;border-color:rgba(192,132,252,0.55);background:rgba(192,132,252,0.08);">
+      <strong style="color:#d8b4fe;">🎟️ Extra Raid Entries</strong>
+      <div style="display:flex;gap:8px;font-size:12px;align-items:center;">
+        <span class="pill" style="color:${(h.extraRaids || 0) > 0 ? '#d8b4fe' : 'var(--muted)'};border-color:rgba(192,132,252,0.5);font-weight:800;">Extra Raids: ${h.extraRaids || 0}</span>
+        ${(h.extraRevives || 0) > 0 ? `<span class="pill" style="color:#67e8f9;border-color:rgba(103,232,249,0.5);font-weight:700;">✨ Revives: ${h.extraRevives}</span>` : ''}
+      </div>
+    </div>
+  `;
+  const cdHtml = extraBoxHtml + dungeons.map(([did, dname]) => {
     const rCd = (h.raidCds && h.raidCds[did]) || 0;
     const sCd = (h.soloCds && h.soloCds[did]) || 0;
     return `<div class="craft-row" style="margin-bottom:6px;">
@@ -712,15 +746,16 @@ function renderBagTab() {
   const renderGearGrid = (list, emptyTxt, isWeapon = false) => list.length ? `<div class="item-grid">` + list.map(([id, qty]) => {
     const m = getItemMeta(id);
     const isEq = equippedSet.has(id);
+    const dualBlocked = isWeapon && webGripMode === 'dual' && !isWeaponDualOk(id);
     const isPicked = isWeapon && webGripMode === 'dual' && dualPickFirst === id;
     const cmd = '!equip ' + id;
-    const clickAttr = isWeapon ? `clickWeaponCard('${esc(id)}')` : `copyCmd('${esc(cmd)}')`;
-    const borderCss = isPicked ? 'border-color:#f5c26b;box-shadow:0 0 0 1px #f5c26b;' : (isEq ? 'border-color:rgba(74,222,128,0.65);' : '');
-    return `<div class="item-card" style="${borderCss}cursor:pointer;" onclick="${clickAttr}" title="${isWeapon ? 'Click to equip weapon' : 'Click to run/copy ' + esc(cmd)}">
+    const clickAttr = isWeapon ? `clickWeaponCard('${esc(id)}', ${Number(qty) || 1})` : `copyCmd('${esc(cmd)}')`;
+    const borderCss = isPicked ? 'border-color:#f5c26b;box-shadow:0 0 0 1px #f5c26b;' : (dualBlocked ? 'opacity:0.45;border-color:rgba(248,113,113,0.4);' : (isEq ? 'border-color:rgba(74,222,128,0.65);' : ''));
+    return `<div class="item-card" style="${borderCss}cursor:${dualBlocked ? 'not-allowed' : 'pointer'};" onclick="${clickAttr}" title="${dualBlocked ? 'Cannot dual-wield this weapon type' : (isWeapon ? 'Click to equip weapon' : 'Click to run/copy ' + esc(cmd))}">
       ${m.icon ? `<img src="${esc(m.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;font-size:14px;">⚔️</div>`}
       <div class="item-meta">
         <div class="item-name" title="${esc(m.name)}">${esc(m.name)}</div>
-        <div class="item-sub">${isPicked ? `<span style="color:var(--gold);font-weight:700;">MAIN HAND · x${qty}</span>` : (isEq ? `<span style="color:var(--green);font-weight:700;">EQUIPPED</span> <span style="color:var(--gold);font-weight:700;">x${qty}</span>` : `<span style="color:var(--muted);">x${qty}</span>`)}</div>
+        <div class="item-sub">${dualBlocked ? `<span style="color:#f87171;font-weight:700;">🚫 No Dual</span> · x${qty}` : (isPicked ? `<span style="color:var(--gold);font-weight:700;">LEFT HAND (Click again = ×2) · x${qty}</span>` : (isEq ? `<span style="color:var(--green);font-weight:700;">EQUIPPED</span> <span style="color:var(--gold);font-weight:700;">x${qty}</span>` : `<span style="color:var(--muted);">x${qty}</span>`))}</div>
       </div>
     </div>`;
   }).join('') + `</div>` : `<div style="color:var(--muted);font-size:13px;padding:6px 0 12px;">${emptyTxt}</div>`;
@@ -763,7 +798,11 @@ function renderBagTab() {
             <button class="cmd-pill" style="${webGripMode==='dual'?'border-color:#f5c26b;color:#f5c26b;':''}" onclick="setWebGrip('dual')">⚔️⚔️ Dual/Mix (Pick 2)</button>
           </div>
         </div>
-        ${webGripMode === 'dual' ? `<div style="font-size:12px;color:#fde047;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span>${dualPickFirst ? `Main Hand: <strong>${esc(getItemMeta(dualPickFirst).name)}</strong> → click 2nd weapon/shield (click same = dual ×2)` : 'Dual Mode: click 1st weapon (Main Hand) then 2nd weapon/shield (Offhand)!'}</span>${dualPickFirst ? `<button class="cmd-pill" style="padding:2px 8px;font-size:11px;" onclick="setWebGrip('dual')">✕ Cancel</button>` : ''}</div>` : ''}
+        ${webGripMode === 'dual' ? `<div style="font-size:12px;color:#fde047;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(245,194,107,0.08);border:1px solid rgba(245,194,107,0.3);border-radius:8px;padding:7px 10px;">
+          <span class="pill" style="color:${dualPickFirst ? '#4ade80' : '#fde047'};">🖐️ Left Hand (Main): ${dualPickFirst ? esc(getItemMeta(dualPickFirst).name) : 'Pick 1st'}</span>
+          <span class="pill" style="color:#94a3b8;">🤚 Right Hand (Off): ${dualPickFirst ? 'Pick 2nd (same = ×2)' : 'Waiting'}</span>
+          ${dualPickFirst ? `<button class="cmd-pill" style="padding:2px 8px;font-size:11px;" onclick="setWebGrip('dual')">✕ Reset</button>` : '<span style="color:var(--muted);font-size:11px;">* Bows & 2H Greatswords cannot dual-wield; other weapons can be equipped in both hands (requires x2) or mixed!</span>'}
+        </div>` : ''}
         ${renderGearGrid(weapons, 'No weapons', true)}
         <div style="font-size:12px;font-weight:700;color:#93c5fd;margin:14px 0 8px;">🛡️ Armors (${armors.length})</div>
         ${renderGearGrid(armors, 'No armors yet')}
@@ -927,7 +966,36 @@ function renderSkillsTab() {
     </div>`;
   }).join('');
 
+  const freePts = Math.max(0, Number(h.pts) || 0);
+  const statAllocHtml = STAT_META.map(sm => {
+    const val = st[sm.key] || 5;
+    const dis = freePts <= 0 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : '';
+    const mkBtn = (amt, lbl) => {
+      const actual = Math.min(freePts, amt);
+      return `<button class="cmd-pill" ${dis} onclick="copyCmd('!${sm.key} ${actual}')">${lbl}</button>`;
+    };
+    return `<div class="craft-row" style="margin-bottom:6px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <strong style="color:${sm.col};min-width:130px;">${sm.label}</strong>
+        <span class="pill" style="font-size:14px;font-weight:800;color:#f8fafc;">${val}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">
+        ${mkBtn(1, '+1')}
+        ${mkBtn(5, '+5')}
+        ${mkBtn(10, '+10')}
+        ${mkBtn(freePts || 1, 'ALL')}
+      </div>
+    </div>`;
+  }).join('');
+
   el.innerHTML = `
+    <div class="card" style="margin-bottom:14px;">
+      <h2>
+        <span>📊 Stat Allocation & Reset <span class="pill" style="margin-left:6px;color:${freePts > 0 ? '#4ade80' : 'var(--muted)'};">Free Points: +${freePts}</span></span>
+        <button class="cmd-pill" style="border-color:rgba(248,113,113,0.65);color:#fca5a5;" onclick="confirmResetStats()">🔄 Reset All Stats (!reset)</button>
+      </h2>
+      ${statAllocHtml}
+    </div>
     <div class="card" style="margin-bottom:14px;">
       <h2>⚡ Active 6 Skill Slots (Click S1–S6 below to swap — ${webCtrlMode === 'exec' ? 'No Chat Spam' : 'Copy Mode'})</h2>
       <div class="item-grid">${curSlotHtml}</div>

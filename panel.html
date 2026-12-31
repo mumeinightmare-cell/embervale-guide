@@ -154,7 +154,7 @@
 <script src="js/skills.js?v=20261231a"></script>
 <script src="js/crafting.js?v=20261231e"></script>
 <script src="js/dismantle.js?v=20261231a"></script>
-<script src="js/pov.js?v=20261231e"></script>
+<script src="js/pov.js?v=20261231f"></script>
 <script>
 const SUPABASE_URL = 'https://fdkwzsplpjytbyzhihqt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_xW_YXMmVMo6sRW-WL6lNjg_vJayq3LW';
@@ -316,24 +316,43 @@ async function startVerifyFlow() {
 
 let webGripMode = '1h'; // '1h' | '2h' | 'dual'
 let dualPickFirst = null;
+function isWeaponDualOk(id) {
+  if (!id || typeof CRAFTING === 'undefined' || !CRAFTING.WEAPON_ITEMS) return true;
+  const w = CRAFTING.WEAPON_ITEMS[id];
+  if (!w) return true;
+  return w.dualOk !== false && w.baseType !== 'bow' && w.baseType !== 'twohand';
+}
 function setWebGrip(mode) {
   webGripMode = mode;
   dualPickFirst = null;
   renderBagTab();
 }
-function clickWeaponCard(id) {
+function clickWeaponCard(id, qty = 1) {
   if (webGripMode === '2h') {
     copyCmd('!equip 2h ' + id);
     return;
   }
   if (webGripMode === 'dual') {
+    if (!isWeaponDualOk(id)) {
+      const m = getItemMeta(id);
+      showToast(`🚫 「${m.name}」屬於不可雙持武器類型（弓 / 雙手巨劍無法雙持）！`, true);
+      return;
+    }
     if (!dualPickFirst) {
       dualPickFirst = id;
       const m = getItemMeta(id);
-      showToast(`⚔️ 已選主手「${m.name}」，請再點選第 2 把武器或盾！`);
+      showToast(`⚔️ 左手（主手）已選「${m.name}」，請再點右手（副手）— 可再點同一把雙持×2！`);
       renderBagTab();
     } else {
       const w1 = dualPickFirst;
+      if (w1 === id) {
+        const wDef = (typeof CRAFTING !== 'undefined' && CRAFTING.WEAPON_ITEMS) ? CRAFTING.WEAPON_ITEMS[id] : null;
+        if (!(wDef && wDef.free) && qty < 2) {
+          const m = getItemMeta(id);
+          showToast(`⚠️ 雙持同一把「${m.name}」需要擁有 2 把（目前 x${qty}）！`, true);
+          return;
+        }
+      }
       dualPickFirst = null;
       const cmd = (w1 === id) ? ('!equip 2 ' + w1) : ('!equip ' + w1 + ' ' + id);
       copyCmd(cmd);
@@ -342,6 +361,11 @@ function clickWeaponCard(id) {
     return;
   }
   copyCmd('!equip ' + id);
+}
+function confirmResetStats() {
+  if (confirm('確定要重置所有能力值（!reset）嗎？所有已分配點數將會全數退還為自由點數。')) {
+    copyCmd('!reset');
+  }
 }
 
 function toggleWebCtrlMode() {
@@ -483,8 +507,18 @@ function renderHeroTab() {
     ['goblin_town', 'Goblin Town 哥布林城鎮'],
     ['mine_cavern', 'Mine Cavern 礦石山洞窟'],
     ['treant_sanctum', 'Corrupted Forest 腐化森林'],
+    ['volcano_raid', 'Infernal Caldera 煉獄火山口'],
   ];
-  const cdHtml = dungeons.map(([did, dname]) => {
+  const extraBoxHtml = `
+    <div class="craft-row" style="margin-bottom:8px;border-color:rgba(192,132,252,0.55);background:rgba(192,132,252,0.08);">
+      <strong style="color:#d8b4fe;">🎟️ Extra 副本入場次數</strong>
+      <div style="display:flex;gap:8px;font-size:12px;align-items:center;">
+        <span class="pill" style="color:${(h.extraRaids || 0) > 0 ? '#d8b4fe' : 'var(--muted)'};border-color:rgba(192,132,252,0.5);font-weight:800;">Extra Raid：${h.extraRaids || 0} 次</span>
+        ${(h.extraRevives || 0) > 0 ? `<span class="pill" style="color:#67e8f9;border-color:rgba(103,232,249,0.5);font-weight:700;">✨ 復活：${h.extraRevives}</span>` : ''}
+      </div>
+    </div>
+  `;
+  const cdHtml = extraBoxHtml + dungeons.map(([did, dname]) => {
     const rCd = (h.raidCds && h.raidCds[did]) || 0;
     const sCd = (h.soloCds && h.soloCds[did]) || 0;
     return `<div class="craft-row" style="margin-bottom:6px;">
@@ -712,15 +746,16 @@ function renderBagTab() {
   const renderGearGrid = (list, emptyTxt, isWeapon = false) => list.length ? `<div class="item-grid">` + list.map(([id, qty]) => {
     const m = getItemMeta(id);
     const isEq = equippedSet.has(id);
+    const dualBlocked = isWeapon && webGripMode === 'dual' && !isWeaponDualOk(id);
     const isPicked = isWeapon && webGripMode === 'dual' && dualPickFirst === id;
     const cmd = '!equip ' + id;
-    const clickAttr = isWeapon ? `clickWeaponCard('${esc(id)}')` : `copyCmd('${esc(cmd)}')`;
-    const borderCss = isPicked ? 'border-color:#f5c26b;box-shadow:0 0 0 1px #f5c26b;' : (isEq ? 'border-color:rgba(74,222,128,0.65);' : '');
-    return `<div class="item-card" style="${borderCss}cursor:pointer;" onclick="${clickAttr}" title="${isWeapon ? '點擊裝備武器' : '點擊複製 ' + esc(cmd)}">
+    const clickAttr = isWeapon ? `clickWeaponCard('${esc(id)}', ${Number(qty) || 1})` : `copyCmd('${esc(cmd)}')`;
+    const borderCss = isPicked ? 'border-color:#f5c26b;box-shadow:0 0 0 1px #f5c26b;' : (dualBlocked ? 'opacity:0.45;border-color:rgba(248,113,113,0.4);' : (isEq ? 'border-color:rgba(74,222,128,0.65);' : ''));
+    return `<div class="item-card" style="${borderCss}cursor:${dualBlocked ? 'not-allowed' : 'pointer'};" onclick="${clickAttr}" title="${dualBlocked ? '此武器類型不可雙持' : (isWeapon ? '點擊裝備武器' : '點擊複製 ' + esc(cmd))}">
       ${m.icon ? `<img src="${esc(m.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;font-size:14px;">⚔️</div>`}
       <div class="item-meta">
         <div class="item-name" title="${esc(m.name)}">${esc(m.name)}</div>
-        <div class="item-sub">${isPicked ? `<span style="color:var(--gold);font-weight:700;">主手已選 · x${qty}</span>` : (isEq ? `<span style="color:var(--green);font-weight:700;">EQUIPPED</span> <span style="color:var(--gold);font-weight:700;">x${qty}</span>` : `<span style="color:var(--muted);">x${qty}</span>`)}</div>
+        <div class="item-sub">${dualBlocked ? `<span style="color:#f87171;font-weight:700;">🚫 不可雙持</span> · x${qty}` : (isPicked ? `<span style="color:var(--gold);font-weight:700;">左手已選（再點=雙持×2）· x${qty}</span>` : (isEq ? `<span style="color:var(--green);font-weight:700;">EQUIPPED</span> <span style="color:var(--gold);font-weight:700;">x${qty}</span>` : `<span style="color:var(--muted);">x${qty}</span>`))}</div>
       </div>
     </div>`;
   }).join('') + `</div>` : `<div style="color:var(--muted);font-size:13px;padding:6px 0 12px;">${emptyTxt}</div>`;
@@ -763,7 +798,11 @@ function renderBagTab() {
             <button class="cmd-pill" style="${webGripMode==='dual'?'border-color:#f5c26b;color:#f5c26b;':''}" onclick="setWebGrip('dual')">⚔️⚔️ 雙持/混搭(選2把)</button>
           </div>
         </div>
-        ${webGripMode === 'dual' ? `<div style="font-size:12px;color:#fde047;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span>${dualPickFirst ? `已選主手：<strong>${esc(getItemMeta(dualPickFirst).name)}</strong> → 請再點第 2 把武器／盾（點同把=雙持×2）` : '雙持模式：依序點選第 1 把（主手）＋第 2 把（副手／盾）即可混搭裝備！'}</span>${dualPickFirst ? `<button class="cmd-pill" style="padding:2px 8px;font-size:11px;" onclick="setWebGrip('dual')">✕ 取消</button>` : ''}</div>` : ''}
+        ${webGripMode === 'dual' ? `<div style="font-size:12px;color:#fde047;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(245,194,107,0.08);border:1px solid rgba(245,194,107,0.3);border-radius:8px;padding:7px 10px;">
+          <span class="pill" style="color:${dualPickFirst ? '#4ade80' : '#fde047'};">🖐️ 左手(主手)：${dualPickFirst ? esc(getItemMeta(dualPickFirst).name) : '請點選'}</span>
+          <span class="pill" style="color:#94a3b8;">🤚 右手(副手)：${dualPickFirst ? '請點選（可再點同把×2）' : '等待左手'}</span>
+          ${dualPickFirst ? `<button class="cmd-pill" style="padding:2px 8px;font-size:11px;" onclick="setWebGrip('dual')">✕ 重選</button>` : '<span style="color:var(--muted);font-size:11px;">※ 弓與雙手巨劍不可雙持；其餘武器可左右手各選同一把（需擁有 x2）或混搭！</span>'}
+        </div>` : ''}
         ${renderGearGrid(weapons, '暫無武器', true)}
         <div style="font-size:12px;font-weight:700;color:#93c5fd;margin:14px 0 8px;">🛡️ 防具 (${armors.length})</div>
         ${renderGearGrid(armors, '暫無防具（OBS 重新整理同步後會顯示所有背包防具）')}
@@ -913,7 +952,36 @@ function renderSkillsTab() {
     </div>`;
   }).join('');
 
+  const freePts = Math.max(0, Number(h.pts) || 0);
+  const statAllocHtml = STAT_META.map(sm => {
+    const val = st[sm.key] || 5;
+    const dis = freePts <= 0 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : '';
+    const mkBtn = (amt, lbl) => {
+      const actual = Math.min(freePts, amt);
+      return `<button class="cmd-pill" ${dis} onclick="copyCmd('!${sm.key} ${actual}')">${lbl}</button>`;
+    };
+    return `<div class="craft-row" style="margin-bottom:6px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <strong style="color:${sm.col};min-width:110px;">${sm.label}</strong>
+        <span class="pill" style="font-size:14px;font-weight:800;color:#f8fafc;">${val}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;">
+        ${mkBtn(1, '+1')}
+        ${mkBtn(5, '+5')}
+        ${mkBtn(10, '+10')}
+        ${mkBtn(freePts || 1, 'ALL')}
+      </div>
+    </div>`;
+  }).join('');
+
   el.innerHTML = `
+    <div class="card" style="margin-bottom:14px;">
+      <h2>
+        <span>📊 能力值配點 & 重置 <span class="pill" style="margin-left:6px;color:${freePts > 0 ? '#4ade80' : 'var(--muted)'};">剩餘自由點數：+${freePts}</span></span>
+        <button class="cmd-pill" style="border-color:rgba(248,113,113,0.65);color:#fca5a5;" onclick="confirmResetStats()">🔄 重置所有能力值 (!reset)</button>
+      </h2>
+      ${statAllocHtml}
+    </div>
     <div class="card" style="margin-bottom:14px;">
       <h2>⚡ 目前 6 格技能欄（點擊下方技能「格 1–6」即可直接替換，${webCtrlMode === 'exec' ? '免洗聊天室' : '複製指令'}）</h2>
       <div class="item-grid">${curSlotHtml}</div>
