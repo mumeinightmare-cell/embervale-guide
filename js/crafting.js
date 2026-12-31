@@ -910,7 +910,7 @@ const CRAFTING = (() => {
 
     const isDualShield = (grip === 'dual' && !!item.isShield);
     const isTwoHandShield = (grip === '2h' && !!item.isShield);
-    const atkGripMult = isDualShield ? 0.3 : isTwoHandShield ? (item.twoHandAtkMult || 0.5) : (grip === 'dual' ? 2.0 : grip === '2h' ? 1.5 : 1.0);
+    const atkGripMult = isDualShield ? 0.3 : isTwoHandShield ? (item.twoHandAtkMult || 0.5) : (grip === 'dual' ? 2.0 : (grip === '2h' && item.twoHandOk) ? 1.5 : 1.0);
     let defDr = item.def || 0;
     if (isDualShield) defDr = Math.min(0.60, (item.def || 0.20) * 1.25); // Dual Shields: 1st shield 100% + 2nd shield x0.25!
     else if (grip === '1h' && item.id === 'sword') defDr = 0.20; // default sword+shield
