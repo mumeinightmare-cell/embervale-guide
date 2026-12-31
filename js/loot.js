@@ -329,7 +329,7 @@ const LOOT = (() => {
         { id: 'magma_scale',    chance: 1.00, qty: [3, 6] },
       ],
     },
-    // Volcano Raid (Infernal Caldera, Lv.55) Final Boss Direct Drops (separate from Clear Chest!)
+    // Volcano Raid (Infernal Caldera, Lv.55) Adds & Final Boss Direct Drops (separate from Clear Chest!)
     infernal_bat: {
       gold: [35, 65],
       drops: [
@@ -427,6 +427,29 @@ const LOOT = (() => {
         { id: 'sea_lord_helm',    chance: 0.01,   qty: [1, 1] },
       ],
     },
+    // Ghost Captain Raid Final Boss direct drops (Floor 3: Ghost Captain Mord)
+    ghost_captain_mord: {
+      gold: [750, 1100],
+      drops: [
+        { id: 'ghost_coin',        chance: 1.00, qty: [3, 3] },
+        { id: 'cursed_compass',    chance: 0.12, qty: [1, 1] },
+        { id: 'purifying_ember',   chance: 0.08, qty: [1, 1] },
+      ],
+    },
+    // Grove World Boss (Lv.56 Ancient World Treant): 100% 3~5 Ancient Spirit Wood split evenly + Soul/Spirit Treant Set/Luck Charm
+    ancient_world_treant: {
+      gold: [650, 950],
+      drops: [
+        { id: 'ancient_spirit_soul', chance: 0.015,  qty: [1, 1] },
+        { id: 'spirit_treant_helm',  chance: 0.005,  qty: [1, 1] },
+        { id: 'spirit_treant_body',  chance: 0.0025, qty: [1, 1] },
+        { id: 'spirit_treant_legs',  chance: 0.005,  qty: [1, 1] },
+        { id: 'grove_luck_charm',    chance: 0.0005, qty: [1, 1] },
+      ],
+      partySplitDrops: [
+        { id: 'ancient_spirit_wood', chance: 1.00, qty: [3, 5] },
+      ],
+    },
     kraken: {
       gold: [650, 980],
       drops: [
@@ -490,6 +513,9 @@ const LOOT = (() => {
       }
       const isAccDrop = typeof CRAFTING !== 'undefined' && CRAFTING.ACCESSORY_ITEMS && !!CRAFTING.ACCESSORY_ITEMS[itemId];
       receiver.inv[itemId] = (receiver.inv[itemId] || 0) + qty;
+      if (isGlobalUniqueT7(itemId)) {
+        claimGlobalUniqueT7(itemId, receiver.key, receiver.name);
+      }
       if (isAccDrop) {
         if (!receiver.gear) receiver.gear = { weapon: null, grip: '1h', head: null, body: null, legs: null, accessory: null, potion: null };
         if (!receiver.gear.accessory) receiver.gear.accessory = itemId;
@@ -550,18 +576,45 @@ const LOOT = (() => {
     }
     const dropsList = raidExtraDrops.length ? [...table.drops, ...raidExtraDrops] : table.drops;
 
+    // World Boss Party-Split Drops (100% guaranteed pool of e.g. 3~5 materials split evenly among participating party!)
+    if (Array.isArray(table.partySplitDrops) && table.partySplitDrops.length && recipients.length) {
+      for (const sd of table.partySplitDrops) {
+        if (Math.random() > (sd.chance ?? 1)) continue;
+        const totalPool = randInt(sd.qty[0], sd.qty[1]);
+        const order = recipients.slice().sort(() => Math.random() - 0.5);
+        const shares = new Map();
+        for (let i = 0; i < totalPool; i++) {
+          const rec = order[i % order.length];
+          shares.set(rec, (shares.get(rec) || 0) + 1);
+        }
+        const meta = typeof MATERIALS !== 'undefined' ? MATERIALS.get(sd.id) : null;
+        const label = meta ? (meta.en || meta.zh || sd.id) : sd.id.toUpperCase();
+        for (const [rec, qty] of shares.entries()) {
+          giveItemTo(rec, sd.id, qty);
+          dropped.push({ id: sd.id, qty, to: rec.name, meta });
+          floater(rec.x, rec.y - 26, '+' + qty + ' ' + label, meta?.col || PAL.parch1);
+        }
+      }
+    }
+
     // PERSONAL LOOT (Both Raid & Overworld): every participating player rolls EVERY material/item drop independently!
     for (const receiver of recipients) {
       let heroFloats = 0;
+      const luckPct = (typeof CRAFTING !== 'undefined' && CRAFTING.gearBonus) ? (CRAFTING.gearBonus(receiver).luckDropChance || 0) : 0;
       for (const d of dropsList) {
         if (d.forestOnly && !enemy.forestGoblin) continue;
         if (d.questId && !(Array.isArray(receiver.quests) && receiver.quests.includes(d.questId))) continue;
+        // T7 Unique Server Quota Gate: if remaining === 0 (already dropped & held on server), CANNOT drop again until dismantled!
+        if (isGlobalUniqueT7(d.id) && !canDropGlobalUniqueT7(d.id)) continue;
         // Strict unique-item cap (e.g. lost_necklace: player can NEVER own more than 1!)
         const metaCheck = typeof MATERIALS !== 'undefined' ? MATERIALS.get(d.id) : null;
         const capOwned = d.maxOwned || (metaCheck && metaCheck.maxOwned) || 0;
         if (capOwned > 0 && ((receiver.inv[d.id] || 0) >= capOwned || (receiver.gear && receiver.gear.accessory === d.id))) continue;
-        if (Math.random() > d.chance) continue;
-        const qty = randInt(d.qty[0], d.qty[1]);
+        // Luck (e.g. +3% Luck Charm): multiplicative drop chance (1% -> 1.03%, NOT 4%) + independent 3% chance for +1 bonus qty!
+        const effChance = Math.min(1.0, d.chance * (1 + luckPct));
+        if (Math.random() > effChance) continue;
+        let qty = randInt(d.qty[0], d.qty[1]);
+        if (luckPct > 0 && !isGlobalUniqueT7(d.id) && !(capOwned > 0) && Math.random() < luckPct) qty += 1;
         const meta = typeof MATERIALS !== 'undefined' ? MATERIALS.get(d.id) : null;
         const label = meta ? (meta.en || meta.zh || d.id) : d.id.toUpperCase();
         giveItemTo(receiver, d.id, qty);
@@ -575,5 +628,147 @@ const LOOT = (() => {
     return { goldTotal, goldEach, dropped };
   }
 
-  return { CATEGORY_TABLES, TABLES, getTable, dropForEnemy };
+  // ---------- Unified T1–T7 Tier System & T7 Global Unique Guard (Whole Save Only 1!) ----------
+  const TIER_DEFS = {
+    T1: { tier: 1, zh: '普通', en: 'COMMON',    col: '#cbd5e1' },
+    T2: { tier: 2, zh: '精良', en: 'UNCOMMON',  col: '#4ade80' },
+    T3: { tier: 3, zh: '稀有', en: 'RARE',      col: '#60a5fa' },
+    T4: { tier: 4, zh: '史詩', en: 'EPIC',      col: '#c084fc' },
+    T5: { tier: 5, zh: '傳說', en: 'LEGENDARY', col: '#f59e0b' },
+    T6: { tier: 6, zh: '神話', en: 'MYTHIC',    col: '#ef4444' },
+    T7: { tier: 7, zh: '唯一', en: 'UNIQUE',    col: '#fde047', globalUnique: true },
+  };
+  const T7_OWNER_KEY = 'embervale_t7_unique_owners';
+
+  function isGlobalUniqueT7(itemId) {
+    if (!itemId) return false;
+    if (typeof CRAFTING !== 'undefined') {
+      const def = (CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[itemId])
+        || (CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[itemId])
+        || (CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[itemId]);
+      if (def && (def.gearTier === 'T7' || def.globalUnique)) return true;
+    }
+    if (typeof MATERIALS !== 'undefined' && MATERIALS.LIST && MATERIALS.LIST[itemId]) {
+      const m = MATERIALS.LIST[itemId];
+      if (m.gearTier === 'T7' || m.globalUnique) return true;
+    }
+    return false;
+  }
+
+  function stripItemFromHeroObj(obj, itemId) {
+    if (!obj) return false;
+    let had = false;
+    if (obj.inv && (obj.inv[itemId] || 0) > 0) { delete obj.inv[itemId]; had = true; }
+    if (Array.isArray(obj.crafted) && obj.crafted.includes(itemId)) {
+      obj.crafted = obj.crafted.filter(id => id !== itemId);
+      had = true;
+    }
+    if (obj.gear) {
+      for (const sl of ['weapon', 'offhand', 'head', 'body', 'legs', 'accessory']) {
+        if (obj.gear[sl] === itemId) {
+          obj.gear[sl] = null;
+          if (sl === 'weapon') obj.gear.grip = '1h';
+          had = true;
+        }
+      }
+    }
+    if (obj.gearSets) {
+      for (const preset of Object.values(obj.gearSets)) {
+        if (!preset || !preset.gear) continue;
+        for (const sl of ['weapon', 'offhand', 'head', 'body', 'legs', 'accessory']) {
+          if (preset.gear[sl] === itemId) preset.gear[sl] = null;
+        }
+      }
+    }
+    return had;
+  }
+
+  // Whole-Save T7 Unique Server Quota Rule:
+  // Every T7 Unique item starts with server drop quota = 1.
+  // Once it drops -> quota becomes 0 (NO MORE DROPS anywhere on the server!).
+  // Only when the owner dismantles it does quota return to 1 (re-enabling server drop).
+  // If the owner transfers it to another player, quota stays 0 (still only 1 exists on server).
+  function loadT7Quota() {
+    try { return JSON.parse(localStorage.getItem(T7_OWNER_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function saveT7Quota(map) {
+    try { localStorage.setItem(T7_OWNER_KEY, JSON.stringify(map || {})); } catch (_) {}
+  }
+  function countItemAcrossServer(itemId) {
+    let count = 0;
+    const seenKeys = new Set();
+    if (typeof S !== 'undefined' && S.heroes) {
+      for (const [k, oh] of S.heroes) {
+        seenKeys.add(k);
+        const eq = oh.gear && Object.values(oh.gear).includes(itemId);
+        const n = (oh.inv && oh.inv[itemId]) || 0;
+        if (n > 0 || eq) count += Math.max(1, n);
+      }
+    }
+    if (typeof loadAll === 'function') {
+      try {
+        for (const [k, d] of Object.entries(loadAll())) {
+          if (seenKeys.has(k) || !d) continue;
+          const eq = d.gear && Object.values(d.gear).includes(itemId);
+          const n = (d.inv && d.inv[itemId]) || 0;
+          if (n > 0 || eq) count += Math.max(1, n);
+        }
+      } catch (_) {}
+    }
+    return count;
+  }
+  function canDropGlobalUniqueT7(itemId) {
+    if (!itemId) return false;
+    const qMap = loadT7Quota();
+    const rec = qMap[itemId];
+    if (rec && rec.remaining <= 0) return false;
+    if (countItemAcrossServer(itemId) >= 1) {
+      qMap[itemId] = { remaining: 0, ownerKey: (rec && rec.ownerKey) || 'existing', updatedAt: Date.now() };
+      saveT7Quota(qMap);
+      return false;
+    }
+    return true;
+  }
+  function claimGlobalUniqueT7(itemId, ownerKey, ownerName) {
+    if (!itemId || !ownerKey) return;
+    if (typeof S !== 'undefined' && S.heroes) {
+      const h = S.heroes.get(ownerKey);
+      if (h && h.inv && (h.inv[itemId] || 0) > 1) h.inv[itemId] = 1;
+    }
+    const qMap = loadT7Quota();
+    qMap[itemId] = { remaining: 0, ownerKey, ownerName: ownerName || ownerKey, claimedAt: Date.now() };
+    saveT7Quota(qMap);
+    if (typeof log === 'function') {
+      log(`[T7 唯一] ${String(ownerName || ownerKey).toUpperCase()} 獲得全服唯一 ${itemId.toUpperCase()}（全服剩餘配額: 0）`, '#fde047');
+    }
+  }
+  function releaseGlobalUniqueT7(itemId, byName) {
+    if (!itemId || !isGlobalUniqueT7(itemId)) return;
+    // Only reopen quota = 1 if nobody else on the server still holds a copy
+    if (countItemAcrossServer(itemId) > 0) return;
+    const qMap = loadT7Quota();
+    qMap[itemId] = { remaining: 1, ownerKey: null, ownerName: null, releasedAt: Date.now() };
+    saveT7Quota(qMap);
+    if (typeof log === 'function') {
+      log(`[T7 唯一] ${String(byName || 'PLAYER').toUpperCase()} 分解了 ${itemId.toUpperCase()} — 全服重新開放掉落（剩餘配額: 1）！`, '#fde047');
+    }
+  }
+  function transferGlobalUniqueT7(itemId, fromHero, toHero) {
+    if (!itemId || !fromHero || !toHero || !isGlobalUniqueT7(itemId)) return false;
+    if (!stripItemFromHeroObj(fromHero, itemId)) return false;
+    if (!toHero.inv) toHero.inv = { wood: 0, ore: 0, fish: 0, gold: 0 };
+    toHero.inv[itemId] = 1;
+    const qMap = loadT7Quota();
+    qMap[itemId] = { remaining: 0, ownerKey: toHero.key, ownerName: toHero.name, transferredAt: Date.now() };
+    saveT7Quota(qMap);
+    if (typeof log === 'function') {
+      log(`[T7 唯一] ${fromHero.name.toUpperCase()} 將 ${itemId.toUpperCase()} 轉讓給 ${toHero.name.toUpperCase()}（剩餘配額維持: 0）`, '#fde047');
+    }
+    return true;
+  }
+
+  return {
+    CATEGORY_TABLES, TABLES, TIER_DEFS, getTable, dropForEnemy,
+    isGlobalUniqueT7, canDropGlobalUniqueT7, claimGlobalUniqueT7, releaseGlobalUniqueT7, transferGlobalUniqueT7,
+  };
 })();

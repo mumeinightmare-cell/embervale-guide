@@ -453,12 +453,12 @@
 <script src="js/util.js?v=20261230l"></script>
 <script src="js/skills.js?v=20261230l"></script>
 <script src="assets/enemies/enemies_assets.js?v=20261230l"></script>
-<script src="js/materials.js?v=20261230n"></script>
-<script src="js/loot.js?v=20261230n"></script>
-<script src="js/recipes.js?v=20261230n"></script>
-<script src="js/crafting.js?v=20261231e"></script>
-<script src="js/dismantle.js?v=20261230n"></script>
-<script src="js/chest.js?v=20261230l"></script>
+<script src="js/materials.js?v=20261231c"></script>
+<script src="js/loot.js?v=20261231c"></script>
+<script src="js/recipes.js?v=20261231c"></script>
+<script src="js/crafting.js?v=20261231i"></script>
+<script src="js/dismantle.js?v=20261231c"></script>
+<script src="js/chest.js?v=20261231c"></script>
 
 <script>
 (() => {
@@ -536,6 +536,7 @@
         { id: 'treant', zh: '樹精 (Lv.36–41)', traits: ['中立怪（受擊才反擊）'], src: 'assets/enemies/treant_forest/treant.png' },
         { id: 'flower_sprite', zh: '花妖 (Lv.38–44)', traits: ['中立怪（受擊才反擊）', '遠程攻擊', '25% 機率施加中毒'], src: 'assets/enemies/treant_forest/flower_sprite.png' },
         { id: 'treant_elder', zh: '樹精長老 野王×3 (Lv.47)', traits: ['每 5 秒強化（+30% 攻、5% 吸血）', '距離 >50px 觸發纏繞（250 傷＋刷新被動）', '免擊退'], src: 'assets/enemies/treant_forest/treant_elder.png' },
+        { id: 'ancient_world_treant', zh: '👑 遠古森靈巨樹 野外 Boss (Lv.56)', traits: ['固定不動・AOE 打 3 目標・常駐 30% 技能反傷（補血期 75%、30% 狂暴 85%）', '20 秒 CD 點名 2 人（20px 範圍 40% 重創 5s＋Boss 吸血 100%）', '50% HP 召 3 隻治療花靈（中幻覺改為每 3s 扣 Boss 0.5% Max HP＋補最低血玩家 2%）', '30% HP 狂暴：扇形暈 3s（5s 防連暈）＋攻 +30%＋攻速 +25%'], src: 'assets/enemies/treant_forest/ancient_world_treant.png' },
       ],
     },
     {
@@ -756,6 +757,8 @@
     goblin: '★ 哥布林 2 件套：主屬性 ×1.15 倍 ＋ 受擊自動向後閃退 5px',
     goblin_captain: '★ 哥布林隊長 3 件套：DEF +100 ＋ 全隊 +5% 攻防光環（至解散）',
     corrupted_treant: '★ 腐化古樹 2 件套：施放技能召喚 1 隻小樹人（上限 1 隻、提供 15px +3% 攻防光環）＋ 每次造成傷害回復 10 HP ＋ 每秒回復 1% 最大 HP',
+    ancient_treant: '★ 古樹庇護 2 件套：淨化樹苗提供全隊 +5% ATK/DEF 光環 ＋ 受到所有減防／破甲／腐蝕效果 -45%',
+    spirit_treant: '★ 靈樹套 2 件套：30% 技能反傷（不反彈真實傷害與固定傷害）',
     magma_scale: '★ 熔岩鱗甲 2 件套：灼燒傷害減免 40% ＋ 每 5 次攻擊後，下一次攻擊附帶 3 秒灼燒＋6 秒重創（回復減半）',
     sea_ore: '★ 海礦套裝 2 件套：7.5% 令敵人攻擊 MISS ＋ 玩家所有 Debuff 持續時間 -45%',
     sea_lord: '★ 深海領主 2 件套：攻擊目標／被攻擊時，對對方施加可疊層光環（-5% 攻傷／防禦／攻速；對 Boss 改為 -1%，Boss 清除負面後不再施加）',
@@ -782,10 +785,12 @@
     { title: '🔮 礦石山終極：水晶套裝（Lv.40）', setKey: 'crystal', filter: a => a.set === 'crystal' },
     { title: '👑 哥布林森林精英：哥布林隊長套裝（Lv.42）', setKey: 'goblin_captain', extraSet: 'goblin', filter: a => a.set === 'goblin_captain' },
     { title: '🌳 腐化森林副本：腐化古樹套裝（Lv.46）', setKey: 'corrupted_treant', filter: a => a.set === 'corrupted_treant' },
+    { title: '🌿 古樹淨化：淨化古樹套裝（Lv.50・T3）', setKey: 'ancient_treant', filter: a => a.set === 'ancient_treant' },
     { title: '🌋 黑曜火山裂谷：熔岩鱗甲套裝（Lv.53）', setKey: 'magma_scale', filter: a => a.set === 'magma_scale' },
     { title: '🌊 深淵海域：海礦石套裝（Lv.54・T2）', setKey: 'sea_ore', filter: a => a.set === 'sea_ore' },
     { title: '🌊 深淵海域：深海領主套裝（Lv.57・T4）', setKey: 'sea_lord', filter: a => a.set === 'sea_lord' },
     { title: '🌊 深淵海域：海區散件防具（Lv.52 – Lv.55）', setKey: null, sortByLvl: true, filter: a => ['murloc_chainmail','murloc_heavy_armor','priest_cloak','abyssal_robe'].includes(a.id) },
+    { title: '👑 古樹野王：靈樹套裝（Lv.58・T4）', setKey: 'spirit_treant', filter: a => a.set === 'spirit_treant' },
   ];
   const armorCatWrap = document.getElementById('armorCatWrap');
   for (const grp of ARMOR_GROUPS) {
@@ -795,7 +800,7 @@
     let rows = '';
     for (const a of pieces) {
       const b = a.bonus || {};
-      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.dr ? `+${Math.round(b.dr * 100)}% DR` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.moveSpeedBonus ? `跑速 +${Math.round(a.moveSpeedBonus * 100)}%` : '', a.healMult > 1 ? `治療 ×${a.healMult}` : '', a.magDefShredOnHit ? `命中 -${Math.round(a.magDefShredOnHit * 100)}% 魔防` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% 技能傷害` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% 技能 CD` : '', a.raceBonus ? `對 ${a.raceBonus.race.toUpperCase()} 類 +${Math.round(a.raceBonus.pct * 100)}% 傷` : ''].filter(Boolean).join(' / ');
+      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.dr ? `+${Math.round(b.dr * 100)}% DR` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.moveSpeedBonus ? `跑速 +${Math.round(a.moveSpeedBonus * 100)}%` : '', a.moveSpdMult > 1 ? `跑速 +${Math.round((a.moveSpdMult - 1) * 100)}%` : '', a.autoCleanseCd ? `每 ${a.autoCleanseCd}s 自動淨化 1 負面` : '', a.hitRootChance ? `被擊 ${Math.round(a.hitRootChance * 100)}% 定身敵人 ${a.hitRootDur || 1.5}s` : '', a.lowHpHealPct ? `血量 <40% 自動回 ${Math.round(a.lowHpHealPct * 100)}% HP (${a.lowHpHealCd || 45}s CD)` : '', a.healMult > 1 ? `治療 ×${a.healMult}` : '', a.magDefShredOnHit ? `命中 -${Math.round(a.magDefShredOnHit * 100)}% 魔防` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% 技能傷害` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% 技能 CD` : '', a.raceBonus ? `對 ${a.raceBonus.race.toUpperCase()} 類 +${Math.round(a.raceBonus.pct * 100)}% 傷` : ''].filter(Boolean).join(' / ');
       rows += `<tr><td>${imgTag(a.icon, false)}<strong>${a.nameZh}</strong><br><code>${a.id}</code></td><td><span class="badge">${SLOT_ZH[a.slot] || a.slot}</span></td><td>${st}</td><td><small>${a.source}</small></td></tr>`;
     }
     armorCatWrap.innerHTML += `<h3>${grp.title}</h3>${banner}<div class="tbl-wrap"><table><thead><tr><th style="width:28%">防具</th><th style="width:10%">部位</th><th style="width:32%">屬性／特效</th><th>取得方式</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -804,7 +809,15 @@
     let accRows = '';
     for (const [id, ac] of Object.entries(CRAFTING.ACCESSORY_ITEMS)) {
       const fx = [];
-      if (ac.bonus && ac.bonus.fth) fx.push(`FTH +${ac.bonus.fth}`);
+      if (ac.bonus && ac.bonus.str && ac.bonus.dex && ac.bonus.mag && ac.bonus.fth) fx.push(`全能力值 +${ac.bonus.str}`);
+      else {
+        if (ac.bonus && ac.bonus.str) fx.push(`STR +${ac.bonus.str}`);
+        if (ac.bonus && ac.bonus.dex) fx.push(`DEX +${ac.bonus.dex}`);
+        if (ac.bonus && ac.bonus.mag) fx.push(`MAG +${ac.bonus.mag}`);
+        if (ac.bonus && ac.bonus.fth) fx.push(`FTH +${ac.bonus.fth}`);
+      }
+      if (ac.luckDropChance) fx.push(`+${Math.round(ac.luckDropChance * 100)}% Luck（掉落率乘算 ×${(1 + ac.luckDropChance).toFixed(2)} ＋ 獨立 ${Math.round(ac.luckDropChance * 100)}% 額外 +1 掉落量）`);
+      if (ac.murlocDmgRed) fx.push(`受到魚人類／深海敵人傷害 -${Math.round(ac.murlocDmgRed * 100)}%`);
       if (ac.dr) fx.push(`減傷 +${Math.round(ac.dr * 100)}%`);
       if (ac.healMult > 1) fx.push(`全治療效果 ×${ac.healMult}`);
       if (ac.healGrantDrPct) fx.push(`受到治療後獲得 1 次 ${Math.round(ac.healGrantDrPct * 100)}% 傷害減免（下次受擊消耗）`);
@@ -970,6 +983,23 @@
         { who: '👑 Boss：煉獄熾天使（稀有掉落・與寶箱分開）', items: ['seraph_feather', 'purifying_ember', 'infernal_bow', 'lost_necklace'], qty: '×1', chance: '羽毛 10% / 火種 5% / 煉獄弓 2.5% / 失落的項鍊 0.5%', note: '煉獄弓僅 Boss 掉落不入寶箱；失落的項鍊每人上限最多 1 個' },
       ],
     },
+    ghost_captain_raid: {
+      order: 6, titleZh: '幽靈船長號（三層副本・2~6人）', titleEn: "GHOST CAPTAIN'S GALLEON", cap: 'Lv.60 同步｜2–6 人（三層推進）',
+      cmd: '!raid ghost / !solo ghost',
+      map: 'assets/dungeon/ghost_captain/ghost_ship_floor3_captain.jpg',
+      hideDrops: true,
+      bosses: [
+        { name: '第一層 Mini Boss：Lv.59 火藥大副（暴風雨甲板）', role: '每 8 秒向最遠玩家滾出爆炸桶（擊退＋可疊層 -5% 最大生命上限，持續至離開副本）；擊殺開啟一層傳送門', img: 'assets/dungeon/ghost_captain/boss_ghost_quartermaster.png' },
+        { name: '第二層 Mini Boss：Lv.59 迷霧大副（藍燈船艙）', role: '75% / 50% / 25% 血量進入海霧隱身（20 秒窗口），擊殺詛咒水手與補師充能靈魂燈籠破霧（6 秒易傷）；擊殺開啟通往三層傳送門', img: 'assets/dungeon/ghost_captain/boss_ghost_first_mate.png' },
+        { name: '第三層 Final Boss：Lv.60 幽靈船長・莫德（DEF 800）', role: '入場 3 秒後自高台跳落開戰｜普攻 +30% 傷、技能 -80% 減傷｜每 5 刀對最遠玩家開槍 550 傷＋5s 燃燒（無視閃避）｜≥2 Debuff 食橙回 10%＋清負面＋30% 攻速 10s｜50% 鎖血 1v1 分身決鬥', img: 'assets/dungeon/ghost_captain/boss_ghost_captain.png' },
+      ],
+      mechanics: [
+        '<strong>三層船艙線性推進</strong>：第一層暴風雨外甲板 → 擊殺一層王開傳送門入第二層藍燈酒窖船艙 → 擊殺二層王開傳送門入第三層船長大廳。',
+        '<strong>一層機制（爆炸桶）</strong>：每 8 秒朝最遠玩家滾出爆炸桶，命中擊退並施加可疊層 <strong>-5% Max HP 上限</strong>（離開副本才復原）。',
+        '<strong>二層機制（海霧隱身與靈魂燈籠）</strong>：75% / 50% / 25% 隱身 20 秒，擊殺水手充能藍燈籠至 100% 即破霧（6 秒 +25% 易傷）；失敗回血 8%。',
+        '<strong>三層 50% HP 鎖血：1v1 鏡像分身決鬥</strong>：血量鎖定 50%（防秒殺），Boss 跳回高台停攻、凍結全隊並清除召喚物，全船變暗僅中央 1v1 場地打光；複製隨機一名玩家嘅<strong>屬性、技能與防具外觀</strong>進行 1v1 決鬥（敗陣者全技能鎖 30s、隊友鎖 3 招 30s）；結束後 Boss 跳回場中且船身變紅起火進入終局階段！',
+      ],
+    },
   };
 
   function resolveChestItem(id, fallbackName, fallbackCol) {
@@ -991,7 +1021,7 @@
     const bossHtml = g.bosses.map(b => `<div class="boss-chip">${b.img ? `<img class="boss-px" src="${encodeURI(b.img)}" alt="">` : ''}<div><strong>${b.name}</strong><br><small>${b.role}</small></div></div>`).join('');
     const mechHtml = g.mechanics.length ? `<ul class="mech-list">${g.mechanics.map(m => `<li>${m}</li>`).join('')}</ul>` : '';
 
-    const pool = tbl.pool || [];
+    const pool = g.hideDrops ? [] : (tbl.pool || []);
     const totalW = pool.reduce((s, it) => s + (it.weight || 0), 0) || 1;
     const rolls = tbl.rolls || 2;
     let dropRows = '';
@@ -1002,7 +1032,7 @@
       const qty = it.qty[0] === it.qty[1] ? `×${it.qty[0]}` : `×${it.qty[0]}–${it.qty[1]}`;
       dropRows += `<tr><td>${info.icon ? imgTag(info.icon, false) : `<span class="swatch" style="background:${info.col}"></span>`}<strong>${info.zh}</strong> <small>(${info.en})</small></td><td><span class="badge dark" style="color:${it.col || '#fff1b8'}">${it.rarity || 'COMMON'}</span></td><td>${qty}</td><td><strong>${(pAny * 100).toFixed(1)}%</strong> <small>(單抽 ${(p1 * 100).toFixed(1)}%)</small></td></tr>`;
     }
-    for (const it of (tbl.extraDrops || tbl.bonus || [])) {
+    for (const it of (g.hideDrops ? [] : (tbl.extraDrops || tbl.bonus || []))) {
       const info = resolveChestItem(it.id, it.name, it.col);
       const qty = it.qty[0] === it.qty[1] ? `×${it.qty[0]}` : `×${it.qty[0]}–${it.qty[1]}`;
       dropRows += `<tr><td>${info.icon ? imgTag(info.icon, false) : `<span class="swatch" style="background:${info.col}"></span>`}<strong>${info.zh}</strong> <small>(${info.en})</small> <span class="badge purple">獨立額外判定</span></td><td><span class="badge dark" style="color:${it.col || '#fff1b8'}">${it.rarity || 'EPIC'}</span></td><td>${qty}</td><td><strong>${(it.chance * 100).toFixed(1)}%</strong></td></tr>`;

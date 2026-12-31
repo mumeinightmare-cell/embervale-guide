@@ -373,12 +373,12 @@
 <script src="js/util.js?v=20261230l"></script>
 <script src="js/skills.js?v=20261231a"></script>
 <script src="assets/enemies/enemies_assets.js?v=20261230l"></script>
-<script src="js/materials.js?v=20261230n"></script>
-<script src="js/loot.js?v=20261230n"></script>
-<script src="js/recipes.js?v=20261230n"></script>
-<script src="js/crafting.js?v=20261231e"></script>
-<script src="js/dismantle.js?v=20261230n"></script>
-<script src="js/chest.js?v=20261230l"></script>
+<script src="js/materials.js?v=20261231c"></script>
+<script src="js/loot.js?v=20261231c"></script>
+<script src="js/recipes.js?v=20261231c"></script>
+<script src="js/crafting.js?v=20261231i"></script>
+<script src="js/dismantle.js?v=20261231c"></script>
+<script src="js/chest.js?v=20261231c"></script>
 
 <script>
 (() => {
@@ -445,6 +445,7 @@
         { id: 'treant', en: 'Treant (Lv.36–41)', src: 'assets/enemies/treant_forest/treant.png' },
         { id: 'flower_sprite', en: 'Flower Sprite (Lv.38–44 · Ranged + 25% Poison)', src: 'assets/enemies/treant_forest/flower_sprite.png' },
         { id: 'treant_elder', en: 'Treant Elder Field Boss ×3 (Lv.47 · 5s +30% ATK & 5% Heal · >50px Root 250 DMG)', src: 'assets/enemies/treant_forest/treant_elder.png' },
+        { id: 'ancient_world_treant', en: '👑 Ancient World Treant World Boss (Lv.56 · Immovable · 30%→75%→85% Skill Reflect · 20s Blood Mark 40% Grievous Wounds · 50% Blossoms · 30% Enrage Cone Stun)', src: 'assets/enemies/treant_forest/ancient_world_treant.png' },
       ],
     },
     {
@@ -679,6 +680,8 @@
     goblin: '★ Goblin 2pc Set: Main Stat ×1.15 & Auto-Dash 5px away when hit',
     goblin_captain: '★ Goblin Captain 3pc Set: +100 DEF & Party +5% ATK/DEF Aura',
     corrupted_treant: '★ Corrupted Treant 2pc Set: Skill cast summons 1 Sapling (max 1/player, 15px +3% ATK/DEF aura) + Heal +10 HP on every hit dealt + Regen 1% Max HP/s',
+    ancient_treant: '★ Purified Ancient Treant 2pc Set: Purified Sapling grants Party +5% ATK/DEF Aura + -45% DEF Shred / Corrode resistance',
+    spirit_treant: '★ Spirit Treant 2pc Set: 30% Skill Damage Reflect (never reflects True Damage or Fixed Damage)',
     magma_scale: '★ Magma Scale 2pc Set: -40% Burn Damage taken + every 5th attack primes the next hit to inflict 3s Burn + 6s Grievous Wound',
     sea_ore: '★ Sea Ore 2pc Set: 7.5% chance for enemy attacks to MISS + -45% debuff duration',
     sea_lord: '★ Sea Lord 2pc Set: Stacking -5% ATK/DEF/ASPD aura on attack/hit (-1% on Boss; stops if Boss clears debuffs)',
@@ -704,10 +707,12 @@
     { title: '🔮 Ironpeak Mine Endgame: Crystal Set (Lv.40)', setKey: 'crystal', filter: a => a.set === 'crystal' },
     { title: '👑 Goblin Forest Elite: Goblin Captain Set (Lv.42)', setKey: 'goblin_captain', extraSet: 'goblin', filter: a => a.set === 'goblin_captain' },
     { title: '🌳 Corrupted Forest Raid: Corrupted Treant Set (Lv.46)', setKey: 'corrupted_treant', filter: a => a.set === 'corrupted_treant' },
+    { title: '🌿 Purified Ancient Treant Set (Lv.50 · T3)', setKey: 'ancient_treant', filter: a => a.set === 'ancient_treant' },
     { title: '🌋 Obsidian Volcanic Rift: Magma Scale Set (Lv.53)', setKey: 'magma_scale', filter: a => a.set === 'magma_scale' },
     { title: '🌊 Abyssal Sea: Sea Ore Set (Lv.54 · T2)', setKey: 'sea_ore', filter: a => a.set === 'sea_ore' },
     { title: '🌊 Abyssal Sea: Sea Lord Set (Lv.57 · T4)', setKey: 'sea_lord', filter: a => a.set === 'sea_lord' },
     { title: '🌊 Abyssal Sea: Drop Armor Pieces (Lv.52 – Lv.55)', setKey: null, sortByLvl: true, filter: a => ['murloc_chainmail','murloc_heavy_armor','priest_cloak','abyssal_robe'].includes(a.id) },
+    { title: '👑 Grove World Boss: Spirit Treant Set (Lv.58 · T4)', setKey: 'spirit_treant', filter: a => a.set === 'spirit_treant' },
   ];
   const armorCatWrap = document.getElementById('armorCatWrap');
   for (const grp of ARMOR_GROUPS) {
@@ -717,7 +722,7 @@
     let rows = '';
     for (const a of pieces) {
       const b = a.bonus || {};
-      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.dr ? `+${Math.round(b.dr * 100)}% DR` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.moveSpeedBonus ? `Move SPD +${Math.round(a.moveSpeedBonus * 100)}%` : '', a.healMult > 1 ? `Heal ×${a.healMult}` : '', a.magDefShredOnHit ? `-${Math.round(a.magDefShredOnHit * 100)}% Mag DEF on hit` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% Skill DMG` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% Skill CD` : '', a.raceBonus ? `+${Math.round(a.raceBonus.pct * 100)}% vs ${a.raceBonus.race.toUpperCase()}` : ''].filter(Boolean).join(' / ');
+      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.dr ? `+${Math.round(b.dr * 100)}% DR` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.moveSpeedBonus ? `Move SPD +${Math.round(a.moveSpeedBonus * 100)}%` : '', a.moveSpdMult > 1 ? `Move SPD +${Math.round((a.moveSpdMult - 1) * 100)}%` : '', a.autoCleanseCd ? `Auto-cleanse 1 debuff every ${a.autoCleanseCd}s` : '', a.hitRootChance ? `${Math.round(a.hitRootChance * 100)}% Root attacker ${a.hitRootDur || 1.5}s on hit` : '', a.lowHpHealPct ? `Below 40% HP: auto-heal ${Math.round(a.lowHpHealPct * 100)}% HP (${a.lowHpHealCd || 45}s CD)` : '', a.healMult > 1 ? `Heal ×${a.healMult}` : '', a.magDefShredOnHit ? `-${Math.round(a.magDefShredOnHit * 100)}% Mag DEF on hit` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% Skill DMG` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% Skill CD` : '', a.raceBonus ? `+${Math.round(a.raceBonus.pct * 100)}% vs ${a.raceBonus.race.toUpperCase()}` : ''].filter(Boolean).join(' / ');
       rows += `<tr><td>${imgTag(a.icon, false)}<strong>${a.nameEn}</strong><br><code>${a.id}</code></td><td><span class="badge">${(a.slot || '').toUpperCase()}</span></td><td>${st}</td><td><small>${a.source}</small></td></tr>`;
     }
     armorCatWrap.innerHTML += `<h3>${grp.title}</h3>${banner}<div class="tbl-wrap"><table><thead><tr><th style="width:28%">Armor</th><th style="width:10%">Slot</th><th style="width:32%">Stats / Perks</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -726,7 +731,15 @@
     let accRows = '';
     for (const [id, ac] of Object.entries(CRAFTING.ACCESSORY_ITEMS)) {
       const fx = [];
-      if (ac.bonus && ac.bonus.fth) fx.push(`FTH +${ac.bonus.fth}`);
+      if (ac.bonus && ac.bonus.str && ac.bonus.dex && ac.bonus.mag && ac.bonus.fth) fx.push(`All Stats +${ac.bonus.str}`);
+      else {
+        if (ac.bonus && ac.bonus.str) fx.push(`STR +${ac.bonus.str}`);
+        if (ac.bonus && ac.bonus.dex) fx.push(`DEX +${ac.bonus.dex}`);
+        if (ac.bonus && ac.bonus.mag) fx.push(`MAG +${ac.bonus.mag}`);
+        if (ac.bonus && ac.bonus.fth) fx.push(`FTH +${ac.bonus.fth}`);
+      }
+      if (ac.luckDropChance) fx.push(`+${Math.round(ac.luckDropChance * 100)}% Luck (multiplicative ×${(1 + ac.luckDropChance).toFixed(2)} drop rate + independent ${Math.round(ac.luckDropChance * 100)}% +1 bonus drop qty)`);
+      if (ac.murlocDmgRed) fx.push(`-${Math.round(ac.murlocDmgRed * 100)}% DMG taken from Murloc / Sea enemies`);
       if (ac.dr) fx.push(`DR +${Math.round(ac.dr * 100)}%`);
       if (ac.healMult > 1) fx.push(`All Healing ×${ac.healMult}`);
       if (ac.healGrantDrPct) fx.push(`Receiving healing grants 1-hit ${Math.round(ac.healGrantDrPct * 100)}% DR`);
@@ -884,6 +897,22 @@
         { who: '👑 Boss: Infernal Seraph (Rare Boss-Only Drops)', items: ['seraph_feather', 'purifying_ember', 'infernal_bow', 'lost_necklace'], qty: '×1', chance: 'Feather 10% / Ember 5% / Infernal Bow 2.5% / Lost Necklace 0.5%', note: 'Infernal Bow is Boss-only (not in chest); Lost Necklace strict max 1 per player' },
       ],
     },
+    ghost_captain_raid: {
+      order: 6, titleEn: "GHOST CAPTAIN'S GALLEON (3-FLOOR RAID · 2–6P)", cap: 'Lv.60 Sync · 2–6 Players (3 Floors)', cmd: '!raid ghost / !solo ghost',
+      map: 'assets/dungeon/ghost_captain/ghost_ship_floor3_captain.jpg',
+      hideDrops: true,
+      bosses: [
+        { name: 'Floor 1 Mini Boss: Lv.59 Ghost Quartermaster (Storm Deck)', role: 'Every 8s rolls an Explosive Barrel at the farthest player (Knockback + stacking -5% Max HP until leaving raid); unlocks Floor 1 Portal', img: 'assets/dungeon/ghost_captain/boss_ghost_quartermaster.png' },
+        { name: 'Floor 2 Mini Boss: Lv.59 Ghost First Mate (Lantern Hold)', role: '75% / 50% / 25% Sea Fog Stealth (20s window) — defeat Cursed Sailors to charge Soul Lanterns & dispel fog (6s +25% Vuln); unlocks Floor 3 Portal', img: 'assets/dungeon/ghost_captain/boss_ghost_first_mate.png' },
+        { name: 'Floor 3 Final Boss: Lv.60 Ghost Captain Mord (DEF 800)', role: 'Leaps down from upper deck after 3s | Basic +30% DMG, Skills -80% DR | Every 5th cleave fires 550 DMG + 5s Burn (ignores Dodge) | ≥2 Debuffs: Orange Heal 10% + Cleanse + 30% ASPD (10s) | 50% HP Lock 1v1 Mirror Clone Duel', img: 'assets/dungeon/ghost_captain/boss_ghost_captain.png' },
+      ],
+      mechanics: [
+        '<strong>Linear 3-Floor Ship Progression</strong>: Floor 1 Storm Deck → kill F1 Boss to open portal to Floor 2 Blue-Lantern Hold → kill F2 Boss to open portal to Floor 3 Captain Chamber.',
+        '<strong>Floor 1 (Explosive Barrel)</strong>: Every 8s rolls an Explosive Barrel at the farthest player, dealing knockback and stacking <strong>-5% Max HP</strong> until exiting the raid.',
+        '<strong>Floor 2 (Sea Fog &amp; Soul Lanterns)</strong>: At 75% / 50% / 25% HP enters 20s Stealth; kill Cursed Sailors to charge the blue Soul Lanterns to 100% for 6s Free DPS (+25% Vuln).',
+        '<strong>Floor 3 (50% HP Lock · 1v1 Mirror Clone Duel)</strong>: Hard-locked at 50% HP (anti-one-shot). Boss leaps back up to the perch, freezes all players, removes all summons, and dims the ship except the center 1v1 square. Clones a random player\'s <strong>exact stats, skills &amp; armor look</strong> for a 1v1 Duel (if Clone wins: loser locked out of all skills for 30s + teammates lose 3 skills for 30s). After the duel, the ship turns crimson and catches fire (flames only, no smoke)!',
+      ],
+    },
   };
 
   function resolveChestItem(id, fallbackName, fallbackCol) {
@@ -902,7 +931,7 @@
     raidSubTabs.innerHTML += `<button class="sub-tab" data-raid="${bossId}">${g.titleEn} (${g.cap})</button>`;
     const bossHtml = g.bosses.map(b => `<div class="boss-chip">${b.img ? `<img class="boss-px" src="${b.img}" alt="">` : ''}<div><strong>${b.name}</strong><br><small>${b.role}</small></div></div>`).join('');
     const mechHtml = g.mechanics.length ? `<ul class="mech-list">${g.mechanics.map(m => `<li>${m}</li>`).join('')}</ul>` : '';
-    const pool = tbl.pool || [];
+    const pool = g.hideDrops ? [] : (tbl.pool || []);
     const totalW = pool.reduce((s, it) => s + (it.weight || 0), 0) || 1;
     const rolls = tbl.rolls || 2;
     let dropRows = '';
@@ -913,7 +942,7 @@
       const qty = it.qty[0] === it.qty[1] ? `×${it.qty[0]}` : `×${it.qty[0]}–${it.qty[1]}`;
       dropRows += `<tr><td>${info.icon ? imgTag(info.icon, false) : `<span class="swatch" style="background:${info.col}"></span>`}<strong>${info.en}</strong></td><td><span class="badge dark" style="color:${it.col || '#fff1b8'}">${it.rarity || 'COMMON'}</span></td><td>${qty}</td><td><strong>${(pAny * 100).toFixed(1)}%</strong> <small>(per roll ${(p1 * 100).toFixed(1)}%)</small></td></tr>`;
     }
-    for (const it of (tbl.extraDrops || tbl.bonus || [])) {
+    for (const it of (g.hideDrops ? [] : (tbl.extraDrops || tbl.bonus || []))) {
       const info = resolveChestItem(it.id, it.name, it.col);
       const qty = it.qty[0] === it.qty[1] ? `×${it.qty[0]}` : `×${it.qty[0]}–${it.qty[1]}`;
       dropRows += `<tr><td>${info.icon ? imgTag(info.icon, false) : `<span class="swatch" style="background:${info.col}"></span>`}<strong>${info.en}</strong> <span class="badge purple">Bonus Roll</span></td><td><span class="badge dark" style="color:${it.col || '#fff1b8'}">${it.rarity || 'EPIC'}</span></td><td>${qty}</td><td><strong>${(it.chance * 100).toFixed(1)}%</strong></td></tr>`;

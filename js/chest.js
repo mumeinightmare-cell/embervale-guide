@@ -106,6 +106,22 @@ const CHEST = (() => {
         { id: 'extra_raid_2',      name: 'EXTRA RAID ×2',     qty: [1, 1], chance: 0.01, rarity: 'TICKET', col: '#ff9d47', isRaidTicket: 2 },
       ],
     },
+    ghost_captain_raid: {
+      name: "GHOST CAPTAIN'S CHEST",
+      gold: [480, 820],
+      xpBonusPct: 0.45,
+      rolls: 2,
+      pool: [
+        { id: 'ghost_coin',        name: 'GHOST COIN',        qty: [2, 4], weight: 45, rarity: 'RARE',   col: '#38bdf8' },
+        { id: 'cursed_compass',    name: 'CURSED COMPASS',    qty: [1, 1], weight: 30, rarity: 'EPIC',   col: '#f59e0b' },
+        { id: 'purifying_ember',   name: 'PURIFYING EMBER',   qty: [1, 1], weight: 15, rarity: 'EPIC',   col: '#38bdf8' },
+        { id: 'sea_ore',           name: 'SEA ORE',           qty: [2, 4], weight: 10, rarity: 'RARE',   col: '#67e8f9' },
+      ],
+      extraDrops: [
+        { id: 'extra_raid_1',      name: 'EXTRA RAID ×1',     qty: [1, 1], chance: 0.03, rarity: 'TICKET', col: '#ffe066', isRaidTicket: 1 },
+        { id: 'extra_raid_2',      name: 'EXTRA RAID ×2',     qty: [1, 1], chance: 0.01, rarity: 'TICKET', col: '#ff9d47', isRaidTicket: 2 },
+      ],
+    },
   };
 
   function randInt(min, max) {
