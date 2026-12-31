@@ -149,11 +149,11 @@
 </main>
 
 <script src="js/util.js?v=20261230n"></script>
-<script src="js/materials.js?v=20261230n"></script>
-<script src="js/recipes.js?v=20261230n"></script>
+<script src="js/materials.js?v=20261231a"></script>
+<script src="js/recipes.js?v=20261231a"></script>
 <script src="js/skills.js?v=20261231a"></script>
-<script src="js/crafting.js?v=20261231e"></script>
-<script src="js/dismantle.js?v=20261231a"></script>
+<script src="js/crafting.js?v=20261231f"></script>
+<script src="js/dismantle.js?v=20261231b"></script>
 <script src="js/pov.js?v=20261231g"></script>
 <script>
 const SUPABASE_URL = 'https://fdkwzsplpjytbyzhihqt.supabase.co';
@@ -460,9 +460,12 @@ function renderHeroTab() {
   const hpPct = h.maxHp ? Math.min(100, Math.round(((h.hp || 0) / h.maxHp) * 100)) : 0;
   const gold = (h.inv && h.inv.gold) || 0;
 
+  const mainWpnId = h.gear?.weapon || h.weapon;
+  const offWpnId = h.gear?.offhand || (h.gear?.grip === 'dual' ? mainWpnId : null);
+  const gripNote = h.gear?.grip === 'dual' ? ' (Dual)' : h.gear?.grip === '2h' ? ' (2H)' : '';
   const gearSlots = [
-    ['Weapon', h.gear?.weapon || h.weapon],
-    ['Offhand', h.gear?.offhand],
+    ['Main Hand' + gripNote, mainWpnId],
+    ['Offhand', offWpnId],
     ['Head', h.gear?.head],
     ['Body', h.gear?.body],
     ['Legs', h.gear?.legs],

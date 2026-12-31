@@ -53,6 +53,23 @@ const DISMANTLE = (() => {
         { id: 'diamond', chance: 0.80, qty: [1, 1] },
       ],
     },
+    enemy_leather: {
+      kind: 'loot', nameZh: '強化皮革', nameEn: 'REINFORCED LEATHER',
+      aliases: ['enemy_leather', 'reinforced leather', '強化皮革'],
+      outputs: [{ id: 'leather', chance: 1.0, qty: [1, 1] }],
+    },
+    crystal_core: {
+      kind: 'loot', nameZh: '水晶核心', nameEn: 'CRYSTAL CORE',
+      aliases: ['crystal_core', 'crystal core', '水晶核心'],
+      inputQty: 3,
+      outputs: [{ id: 'crystal_powder', chance: 1.0, qty: [1, 1] }],
+    },
+    tidal_pearl: {
+      kind: 'loot', nameZh: '潮汐珍珠', nameEn: 'TIDAL PEARL',
+      aliases: ['tidal_pearl', 'tidal pearl', '潮汐珍珠'],
+      inputQty: 2,
+      outputs: [{ id: 'tidal_pearl_powder', chance: 1.0, qty: [1, 1] }],
+    },
 
     // ---- Weapons (武器分解) ----
     wood_club: {
@@ -112,6 +129,16 @@ const DISMANTLE = (() => {
         { id: 'sea_ore', chance: 1.0, qty: [2, 2] },
         { id: 'iron',    chance: 1.0, qty: [2, 2] },
       ],
+    },
+    rune_dagger: {
+      kind: 'weapon', nameZh: '符文小刀', nameEn: 'RUNE DAGGER',
+      aliases: ['rune_dagger', 'rune dagger', '符文小刀', '符文匕首'],
+      outputs: [{ id: 'rune_stone', chance: 1.0, qty: [1, 1] }],
+    },
+    shell_dagger: {
+      kind: 'weapon', nameZh: '貝殼小刀', nameEn: 'SHELL DAGGER',
+      aliases: ['shell_dagger', 'shell dagger', '貝殼小刀'],
+      outputs: [{ id: 'shell_powder', chance: 1.0, qty: [1, 1] }],
     },
 
     // ---- Armors (防具分解) ----
@@ -256,6 +283,9 @@ const DISMANTLE = (() => {
       if (hero.inv[r.id] <= 0) delete hero.inv[r.id];
       if (Array.isArray(hero.crafted) && !(hero.inv[r.id] > 0)) {
         hero.crafted = hero.crafted.filter(id => id !== r.id);
+      }
+      if (typeof LOOT !== 'undefined' && LOOT.isGlobalUniqueT7 && LOOT.isGlobalUniqueT7(r.id)) {
+        LOOT.releaseGlobalUniqueT7(r.id, hero.name);
       }
     } else {
       const have = hero.inv[r.id] || 0;
