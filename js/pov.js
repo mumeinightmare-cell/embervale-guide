@@ -70,12 +70,13 @@ window.POV_VIEW = (() => {
     treant_elder: 'assets/enemies/treant_forest/treant_elder.png',
     corrupted_treant: 'assets/enemies/treant_forest/corrupted_treant.png',
     flower_sprite: 'assets/enemies/treant_forest/flower_sprite.png',
-    corrupted_flower_sprite: 'assets/enemies/treant_forest/flower_sprite.png',
+    corrupted_flower_sprite: 'assets/enemies/treant_forest/corrupted_flower_sprite.png',
     ancient_world_treant: 'assets/enemies/treant_forest/ancient_world_treant.png',
     grove_blossom: 'assets/enemies/treant_forest/grove_blossom.png',
     withered_heart_treant: 'assets/dungeon/corrupted_forest/boss_ash_heart_treant.png',
     ash_heart_treant: 'assets/dungeon/corrupted_forest/boss_ash_heart_treant.png',
     treant_root: 'assets/dungeon/corrupted_forest/pillars/pillar_02_floating_obelisk.png',
+    pillar: 'assets/dungeon/corrupted_forest/pillars/pillar_02_floating_obelisk.png',
     // Obsidian Rift Volcano & Infernal Caldera Raid
     fire_lizard: 'assets/enemies/volcano/fire_lizard.png',
     fire_elemental: 'assets/enemies/volcano/fire_elemental.png',
@@ -106,6 +107,22 @@ window.POV_VIEW = (() => {
     sea_tentacle: 'assets/enemies/sea/sea_tentacle.png',
     sahuagin_baron: 'assets/enemies/sea/sahuagin_baron.png',
     kraken: 'assets/enemies/sea/kraken.png',
+  };
+
+  // Exact 24x24 spritesheet cell index matching in-game assets/敵人/哥布林.png (ENEMIES_ART)
+  const GOBLIN_SHEET_CELLS = {
+    goblin_peon: 0,
+    goblin_wizard_fire: 1,
+    goblin_mage: 1,
+    goblin_wizard_water: 2,
+    goblin_wizard_ice: 3,
+    goblin_wizard_wind: 4,
+    goblin_archer: 5,
+    goblin_captain: 6,
+    goblin_assassin: 7,
+    goblin_healer: 8,
+    goblin_priest: 8,
+    goblin_shield: 9,
   };
 
   const imgCache = new Map();
@@ -528,14 +545,20 @@ window.POV_VIEW = (() => {
 
     for (const m of planeMobs) {
       const sz = Math.max(12, Math.min(120, m.s || (m.b ? 38 : 16)));
-      const spr = getImg(MOB_SPRITES[m.t]);
+      const gobCell = GOBLIN_SHEET_CELLS[m.t];
+      const gobSheet = (gobCell != null) ? getImg('assets/enemies/goblin.png') : null;
+      const sprKey = MOB_SPRITES[m.t] || (String(m.t || '').startsWith('pillar') ? MOB_SPRITES.pillar : '');
+      const spr = gobSheet ? null : getImg(sprKey);
       // Shadow
       ctx.fillStyle = 'rgba(0,0,0,0.42)';
       ctx.beginPath();
       ctx.ellipse(m.x, m.y + 2, sz * 0.42, sz * 0.16, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      if (spr) {
+      if (gobSheet) {
+        const dh = sz * 1.2;
+        ctx.drawImage(gobSheet, gobCell * 24, 0, 24, 24, m.x - dh * 0.5, m.y - dh + 3, dh, dh);
+      } else if (spr) {
         const aspect = spr.naturalWidth / Math.max(1, spr.naturalHeight);
         const dh = sz * 1.15;
         const dw = dh * aspect;
