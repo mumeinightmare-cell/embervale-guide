@@ -49,16 +49,31 @@ const CRAFTING = (() => {
     if (!q) return null;
     const qNorm = q.replace(/[\s_-]+/g, '');
     if (RECIPES[q] && !RECIPES[q].hidden) return { id: q, ...RECIPES[q] };
+    // Pass 1: Exact ID or exact nameEn / nameZh match (prevents any alias on an earlier recipe from hijacking an exact name!)
     for (const [id, r] of Object.entries(RECIPES)) {
       if (r.hidden) continue;
       if (id.replace(/[\s_-]+/g, '') === qNorm ||
           (r.nameEn && (r.nameEn.toLowerCase() === q || r.nameEn.toLowerCase().replace(/[\s_-]+/g, '') === qNorm)) ||
-          (r.nameZh && (r.nameZh.toLowerCase() === q || r.nameZh.toLowerCase().replace(/[\s_-]+/g, '') === qNorm)) ||
-          (r.aliases && r.aliases.some(a => a.toLowerCase() === q || a.toLowerCase().replace(/[\s_-]+/g, '') === qNorm))) {
+          (r.nameZh && (r.nameZh.toLowerCase() === q || r.nameZh.toLowerCase().replace(/[\s_-]+/g, '') === qNorm))) {
+        return { id, ...r };
+      }
+    }
+    // Pass 2: Alias match
+    for (const [id, r] of Object.entries(RECIPES)) {
+      if (r.hidden) continue;
+      if (r.aliases && r.aliases.some(a => a.toLowerCase() === q || a.toLowerCase().replace(/[\s_-]+/g, '') === qNorm)) {
         return { id, ...r };
       }
     }
     return null;
+  }
+
+  function ownedMatCount(hero, mat) {
+    if (!hero) return 0;
+    let have = (hero.inv && hero.inv[mat]) || 0;
+    if (have <= 0 && hero.gear && Object.values(hero.gear).includes(mat)) have = 1;
+    else if (have <= 0 && Array.isArray(hero.crafted) && hero.crafted.includes(mat)) have = 1;
+    return have;
   }
 
   function maxCraftable(hero, recipeId) {
@@ -67,7 +82,7 @@ const CRAFTING = (() => {
     let lim = Infinity;
     for (const [mat, need] of Object.entries(r.cost || {})) {
       if (need <= 0) continue;
-      lim = Math.min(lim, Math.floor((hero.inv[mat] || 0) / need));
+      lim = Math.min(lim, Math.floor(ownedMatCount(hero, mat) / need));
     }
     return lim === Infinity ? 0 : lim;
   }
@@ -78,7 +93,7 @@ const CRAFTING = (() => {
     const missing = [];
     for (const [mat, need] of Object.entries(r.cost || {})) {
       const totalNeed = need * qty;
-      const have = hero.inv[mat] || 0;
+      const have = ownedMatCount(hero, mat);
       if (have < totalNeed) missing.push(`${mat}:${have}/${totalNeed}`);
     }
     return { ok: missing.length === 0, missing };
@@ -159,7 +174,17 @@ const CRAFTING = (() => {
     }
 
     for (const [mat, need] of Object.entries(r.cost || {})) {
-      hero.inv[mat] = (hero.inv[mat] || 0) - need * actual;
+      const totalCost = need * actual;
+      hero.inv[mat] = Math.max(0, (hero.inv[mat] || 0) - totalCost);
+      if (hero.inv[mat] <= 0) {
+        if (Array.isArray(hero.crafted)) hero.crafted = hero.crafted.filter(x => x !== mat);
+        if (hero.gear) {
+          for (const sl of ['head', 'body', 'legs', 'accessory', 'offhand']) {
+            if (hero.gear[sl] === mat) hero.gear[sl] = null;
+          }
+          if (hero.gear.weapon === mat) { hero.gear.weapon = null; hero.gear.grip = '1h'; }
+        }
+      }
     }
     if (!hero.gear) hero.gear = { weapon: null, grip: '1h', head: null, body: null, legs: null, accessory: null, potion: null };
     if (!hero.crafted) hero.crafted = [];

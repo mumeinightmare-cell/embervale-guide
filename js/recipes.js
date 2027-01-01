@@ -277,21 +277,21 @@ const CRAFT_RECIPES = {
   // 3pc Set Bonus: Skill cast summons 1 Sapling (max 1/player, no attack, 15px non-stackable +3% ATK & +3% DEF aura!)
   corrupted_treant_helm: {
     nameZh: '腐化古樹頭盔', nameEn: 'CORRUPTED TREANT HELM',
-    aliases: ['腐化古樹頭盔', '古樹頭盔', 'corrupted treant helm'],
+    aliases: ['腐化古樹頭盔', '腐化頭盔', 'corrupted treant helm'],
     kind: 'armor', slot: 'head', set: 'corrupted_treant', tier: 6, reqLvl: 46, icon: 'assets/armors/head/head_corrupted_treant.png',
     bonus: { hp: 95, def: 55 }, skillDmgBonus: 0.02, cdrBonus: 0.01,
     cost: { corrupted_wood: 12, corrupted_flower_petal: 8, magic_crystal: 8, enemy_leather: 8, gold: 30000 },
   },
   corrupted_treant_body: {
     nameZh: '腐化古樹胸甲', nameEn: 'CORRUPTED TREANT CHEST',
-    aliases: ['腐化古樹胸甲', '古樹胸甲', 'corrupted treant body', 'corrupted treant chest'],
+    aliases: ['腐化古樹胸甲', '腐化胸甲', 'corrupted treant body', 'corrupted treant chest'],
     kind: 'armor', slot: 'body', set: 'corrupted_treant', tier: 6, reqLvl: 46, icon: 'assets/armors/body/body_corrupted_treant.png',
     bonus: { hp: 145, def: 75 }, skillDmgBonus: 0.02, cdrBonus: 0.01,
     cost: { corrupted_wood: 20, corrupted_flower_petal: 12, magic_crystal: 12, enemy_leather: 12, gold: 30000 },
   },
   corrupted_treant_legs: {
     nameZh: '腐化古樹護腿', nameEn: 'CORRUPTED TREANT LEGS',
-    aliases: ['腐化古樹護腿', '古樹護腿', 'corrupted treant legs'],
+    aliases: ['腐化古樹護腿', '腐化護腿', 'corrupted treant legs'],
     kind: 'armor', slot: 'legs', set: 'corrupted_treant', tier: 6, reqLvl: 46, icon: 'assets/armors/legs/legs_corrupted_treant.png',
     bonus: { hp: 115, def: 62 }, skillDmgBonus: 0.02, cdrBonus: 0.01,
     cost: { corrupted_wood: 16, corrupted_flower_petal: 10, magic_crystal: 10, enemy_leather: 10, gold: 30000 },
