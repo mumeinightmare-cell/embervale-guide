@@ -929,8 +929,13 @@ function renderSkillsTab() {
     </div>`;
   }).join('');
 
+  const gbSk = (h.gearStats && (h.gearStats.str || h.gearStats.dex || h.gearStats.mag || h.gearStats.fth))
+    ? h.gearStats
+    : (typeof CRAFTING !== 'undefined' && CRAFTING.gearBonus ? CRAFTING.gearBonus(h) : { str: 0, dex: 0, mag: 0, fth: 0 });
+  const effSt = k => (st[k] || 5) + (gbSk[k] || 0);
+
   const groupsHtml = STAT_META.map(sm => {
-    const val = st[sm.key] || 5;
+    const val = effSt(sm.key);
     const list = Object.entries(SKILLS).filter(([, sk]) => sk.stat === sm.key).sort((a, b) => a[1].req - b[1].req);
     const rows = list.map(([sid, sk]) => {
       const unlocked = val >= sk.req;
@@ -972,7 +977,7 @@ function renderSkillsTab() {
     fth_90: 'Self & party members take -10% reduced damage',
   };
   const passivesHtml = (typeof PASSIVES !== 'undefined' ? PASSIVES : []).map(p => {
-    const unlocked = (st[p.stat] || 5) >= p.req;
+    const unlocked = effSt(p.stat) >= p.req;
     return `<div class="craft-row" style="${unlocked ? 'border-color:rgba(74,222,128,0.45);' : 'opacity:0.5;'}">
       <div style="display:flex;align-items:center;gap:10px;">
         ${p.icon ? `<img class="pixel-icon" src="${esc(p.icon)}" alt="">` : ''}
@@ -986,7 +991,9 @@ function renderSkillsTab() {
 
   const freePts = Math.max(0, Number(h.pts) || 0);
   const statAllocHtml = STAT_META.map(sm => {
-    const val = st[sm.key] || 5;
+    const baseVal = st[sm.key] || 5;
+    const bonusVal = gbSk[sm.key] || 0;
+    const totVal = baseVal + bonusVal;
     const dis = freePts <= 0 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : '';
     const mkBtn = (amt, lbl) => {
       const actual = Math.min(freePts, amt);
@@ -995,7 +1002,7 @@ function renderSkillsTab() {
     return `<div class="craft-row" style="margin-bottom:6px;">
       <div style="display:flex;align-items:center;gap:10px;">
         <strong style="color:${sm.col};min-width:130px;">${sm.label}</strong>
-        <span class="pill" style="font-size:14px;font-weight:800;color:#f8fafc;">${val}</span>
+        <span class="pill" style="font-size:14px;font-weight:800;color:#f8fafc;">${totVal}${bonusVal > 0 ? ` <small style="color:#4ade80;font-size:11px;">(+${bonusVal})</small>` : ''}</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:5px;">
         ${mkBtn(1, '+1')}
