@@ -10,7 +10,7 @@ const CRAFTING = (() => {
     superior_healing_potion: {
       nameZh: '特級回復藥水', nameEn: 'SUPERIOR HEALING POTION',
       aliases: ['superior healing potion', 'superior potion', 'superior pot', 'superior', '特級回復藥水', '特級回復藥', '特級紅水', '特紅水'],
-      kind: 'potion', icon: 'assets/素材/superior_healing_potion.png',
+      kind: 'potion', icon: 'assets/materials/superior_healing_potion.png',
       instantHealPct: 0.25, healPct: 0.10, durationSec: 10.0,
     },
   };
@@ -20,7 +20,7 @@ const CRAFTING = (() => {
   // Rule: Two-handing ANY weapon multiplies weapon attack x1.5.
   // Rule: Dual-wielding 2 of the same weapon multiplies weapon attack x2.0.
   // Rule: All shields give basic 20% damage reduction (unless overridden by specific shield).
-  // Modular gear data loaded from assets/武器/weapons_data.js, assets/飾品/accessories_data.js, assets/防具/armor_data.js
+  // Modular gear data loaded from assets/武器/weapons_data.js, assets/accessories/accessories_data.js, assets/防具/armor_data.js
   const WEAPON_ITEMS    = (typeof GAME_WEAPON_ITEMS    !== 'undefined') ? GAME_WEAPON_ITEMS    : {};
   const ACCESSORY_ITEMS = (typeof GAME_ACCESSORY_ITEMS !== 'undefined') ? GAME_ACCESSORY_ITEMS : {};
   const ARMOR_ITEMS     = (typeof GAME_ARMOR_ITEMS     !== 'undefined') ? GAME_ARMOR_ITEMS     : {};

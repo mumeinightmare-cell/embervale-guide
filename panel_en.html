@@ -148,13 +148,17 @@
   <div id="tab-world" style="display:none;"></div>
 </main>
 
-<script src="js/util.js?v=20261230n"></script>
-<script src="js/materials.js?v=20261231b"></script>
-<script src="js/recipes.js?v=20261231b"></script>
-<script src="js/skills.js?v=20261231a"></script>
-<script src="js/crafting.js?v=20261231i"></script>
-<script src="js/dismantle.js?v=20261231b"></script>
-<script src="js/pov.js?v=20261231h"></script>
+<script src="js/util.js?v=20261231j"></script>
+<script src="js/data/skills_data.js?v=20261231j"></script>
+<script src="js/data/weapons_data.js?v=20261231j"></script>
+<script src="js/data/armor_data.js?v=20261231j"></script>
+<script src="js/data/accessories_data.js?v=20261231j"></script>
+<script src="js/materials.js?v=20261231j"></script>
+<script src="js/recipes.js?v=20261231j"></script>
+<script src="js/skills.js?v=20261231j"></script>
+<script src="js/crafting.js?v=20261231j"></script>
+<script src="js/dismantle.js?v=20261231j"></script>
+<script src="js/pov.js?v=20261231j"></script>
 <script>
 const SUPABASE_URL = 'https://fdkwzsplpjytbyzhihqt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_xW_YXMmVMo6sRW-WL6lNjg_vJayq3LW';
@@ -208,15 +212,15 @@ function getItemMeta(id) {
       || (CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id])
       || (CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id])
       || (CRAFTING.POTION_ITEMS && CRAFTING.POTION_ITEMS[id]);
-    if (src) return { name: src.nameZh || src.zh || src.name || src.nameEn || id, icon: src.icon || '' };
+    if (src) return { name: src.nameEn || src.en || src.name || id, icon: src.icon || '' };
   }
   if (typeof MATERIALS !== 'undefined' && MATERIALS.LIST && MATERIALS.LIST[id]) {
     const m = MATERIALS.LIST[id];
-    return { name: m.zh || m.name || m.en || id, icon: m.icon || '' };
+    return { name: m.en || m.name || id, icon: m.icon || '' };
   }
   if (typeof CRAFT_RECIPES !== 'undefined' && CRAFT_RECIPES[id]) {
     const r = CRAFT_RECIPES[id];
-    return { name: r.nameEn || r.nameZh || id, icon: r.icon || '' };
+    return { name: r.nameEn || id, icon: r.icon || '' };
   }
   const basic = {
     gold: { name: 'Gold', icon: '' },
@@ -644,12 +648,22 @@ function renderHeroTab() {
         ` : ''}
         <div style="font-size:12px;color:var(--muted);margin-top:8px;">EXP: ${h.xp} / ${h.xpNeed} (${xpPct}%)</div>
         <div class="bar-bg"><div class="bar-fill" style="width:${xpPct}%;background:var(--blue);"></div></div>
-        <div class="stat-row">
-          <div class="stat-box"><div class="lbl" style="color:#f87171;">STR</div><div class="val">${h.stats.str}</div></div>
-          <div class="stat-box"><div class="lbl" style="color:#4ade80;">DEX</div><div class="val">${h.stats.dex}</div></div>
-          <div class="stat-box"><div class="lbl" style="color:#60a5fa;">MAG</div><div class="val">${h.stats.mag}</div></div>
-          <div class="stat-box"><div class="lbl" style="color:#fde047;">FTH</div><div class="val">${h.stats.fth}</div></div>
-        </div>
+        ${(() => {
+          const gb = (h.gearStats && (h.gearStats.str || h.gearStats.dex || h.gearStats.mag || h.gearStats.fth))
+            ? h.gearStats
+            : (typeof CRAFTING !== 'undefined' && CRAFTING.gearBonus ? CRAFTING.gearBonus(h) : { str: 0, dex: 0, mag: 0, fth: 0 });
+          const fmtSt = (k) => {
+            const b = gb[k] || 0;
+            const tot = (h.stats[k] || 5) + b;
+            return b > 0 ? `${tot} <small style="color:#4ade80;font-size:11px;">(+${b})</small>` : `${tot}`;
+          };
+          return `<div class="stat-row">
+          <div class="stat-box"><div class="lbl" style="color:#f87171;">STR</div><div class="val">${fmtSt('str')}</div></div>
+          <div class="stat-box"><div class="lbl" style="color:#4ade80;">DEX</div><div class="val">${fmtSt('dex')}</div></div>
+          <div class="stat-box"><div class="lbl" style="color:#60a5fa;">MAG</div><div class="val">${fmtSt('mag')}</div></div>
+          <div class="stat-box"><div class="lbl" style="color:#fde047;">FTH</div><div class="val">${fmtSt('fth')}</div></div>
+        </div>`;
+        })()}
         ${fullStatsHtml}
       </div>
 

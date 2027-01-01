@@ -370,15 +370,19 @@
   const PAL = { parch1:'#efe0b9', parch2:'#d9c393', parch3:'#b39a6b', hp:'#b5483a', fire1:'#fff1b8', fire2:'#f6c15b', fth:'#ffe175', ol:'#1c1714', wood2:'#7d5131' };
   const WEAPONS = {};
 </script>
-<script src="js/util.js?v=20261230l"></script>
-<script src="js/skills.js?v=20261231a"></script>
+<script src="js/util.js?v=20261231j"></script>
+<script src="js/data/skills_data.js?v=20261231j"></script>
+<script src="js/data/weapons_data.js?v=20261231j"></script>
+<script src="js/data/armor_data.js?v=20261231j"></script>
+<script src="js/data/accessories_data.js?v=20261231j"></script>
+<script src="js/skills.js?v=20261231j"></script>
 <script src="assets/enemies/enemies_assets.js?v=20261230l"></script>
-<script src="js/materials.js?v=20261231c"></script>
-<script src="js/loot.js?v=20261231c"></script>
-<script src="js/recipes.js?v=20261231c"></script>
-<script src="js/crafting.js?v=20261231i"></script>
-<script src="js/dismantle.js?v=20261231c"></script>
-<script src="js/chest.js?v=20261231c"></script>
+<script src="js/materials.js?v=20261231j"></script>
+<script src="js/loot.js?v=20261231j"></script>
+<script src="js/recipes.js?v=20261231j"></script>
+<script src="js/crafting.js?v=20261231j"></script>
+<script src="js/dismantle.js?v=20261231j"></script>
+<script src="js/chest.js?v=20261231j"></script>
 
 <script>
 (() => {
@@ -754,7 +758,7 @@
       if (ac.fireTerrainImmune) fx.push('Immune to Fire Terrain Damage');
       if (ac.retaliateBurnVuln) fx.push('When hit by enemy: inflicts 3s Burn (85 DPS) + 3s +15% Vulnerability');
       if (ac.scorchMarkOnHit) fx.push('Hits apply Scorch Mark (counts as burning; hits trigger +50% extra DMG)');
-      accRows += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(ac.icon, false)}<div><strong>${ac.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge purple">ACCESSORY</span></td><td>${fx.join(' | ')}</td><td><small>${ac.dropLocation || 'Boss / Rare Drop'}</small></td></tr>`;
+      accRows += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(ac.icon, false)}<div><strong>${ac.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge purple">ACCESSORY</span></td><td>${fx.join(' | ')}</td><td><small>${ac.dropLocationEn || ac.dropLocation || 'Boss / Rare Drop'}</small></td></tr>`;
     }
     document.getElementById('accCatWrap').innerHTML = `<div class="tbl-wrap"><table><thead><tr><th style="width:26%">Accessory</th><th style="width:12%">Slot</th><th style="width:34%">Unique Perks</th><th>Drop Location</th></tr></thead><tbody>${accRows}</tbody></table></div>`;
   }
@@ -889,7 +893,7 @@
         '<strong>Walkable Ring &amp; 10s Countdown (2–10P)</strong>: Standard <code>!team</code> caps at 6 players; use <code>!team10</code> (or <code>!raidteam</code>) to form a 10-player Large Raid team. Players scatter around the two dark-crimson rings on entry; Boss rises from the central caldera after 10s.',
         '<strong>120° Cone Basic &amp; 5s Fire Pillar</strong>: Basic deals 50% Phys + 50% Fire Mag DMG + 3s <strong>Hellfire (5% Max HP/s)</strong>; every <strong>5s</strong> shoots a Fire Pillar dealing <strong>fixed 50% Max HP DMG + 3s Stun</strong>; all hits apply <strong>Weapon Seal</strong>.',
         '<strong>80 / 60 / 40 / 20% Charge Interrupt (Max 4×)</strong>: <strong>5s Pre + 10s Charge (15s window)</strong> — Boss becomes Invincible, clears debuffs &amp; player active buffs (keeps set/weapon perks &amp; Tonic), unlocks 1 Pillar &amp; spawns <strong>Players × 3 Infernal Bats</strong> (each hit adds unlimited stacking Bat Mark +12% DMG/stack). Breaking the pillar triggers <strong>5s FREE DPS</strong>; failing deals <strong>fixed 95% Max HP DMG</strong> to all players!',
-        '<strong>Exclusive Command <code>!pillar</code> / <code>!打柱</code> / <code>!破柱</code></strong>: During the 15s charge window (5s Pre + 10s Charge), any member can type <code>!pillar</code> (optionally <code>!pillar 1-4</code>) to shatter the unlocked Obsidian Magma Pillar, interrupting the charge for <strong>5s FREE DPS</strong>.',
+        '<strong>Exclusive Command <code>!pillar</code></strong>: During the 15s charge window (5s Pre + 10s Charge), any member can type <code>!pillar</code> (optionally <code>!pillar 1-4</code>) to shatter the unlocked Obsidian Magma Pillar, interrupting the charge for <strong>5s FREE DPS</strong>.',
       ],
       mobDrops: [
         { who: 'Add: Infernal Bat (25 HP Fixed DMG)', items: ['infernal_bat_wing'], qty: '×1', chance: '45%', note: 'Personal Loot' },
