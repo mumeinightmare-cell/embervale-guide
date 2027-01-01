@@ -149,13 +149,13 @@
 </main>
 
 <script src="js/util.js?v=20261231j"></script>
-<script src="js/data/skills_data.js?v=20261231j"></script>
-<script src="js/data/weapons_data.js?v=20261231j"></script>
-<script src="js/data/armor_data.js?v=20261231j"></script>
-<script src="js/data/accessories_data.js?v=20261231j"></script>
+<script src="js/data/skills_data.js?v=20270101a"></script>
+<script src="js/data/weapons_data.js?v=20270101a"></script>
+<script src="js/data/armor_data.js?v=20270101a"></script>
+<script src="js/data/accessories_data.js?v=20270101a"></script>
 <script src="js/materials.js?v=20261231j"></script>
 <script src="js/recipes.js?v=20261231j"></script>
-<script src="js/skills.js?v=20261231j"></script>
+<script src="js/skills.js?v=20270101a"></script>
 <script src="js/crafting.js?v=20261231j"></script>
 <script src="js/dismantle.js?v=20261231j"></script>
 <script src="js/pov.js?v=20261231j"></script>
@@ -978,7 +978,7 @@ function renderSkillsTab() {
         ${p.icon ? `<img class="pixel-icon" src="${esc(p.icon)}" alt="">` : ''}
         <div>
           <div style="font-weight:700;color:${unlocked ? '#4ade80' : 'var(--muted)'};">${unlocked ? '✅' : '🔒'} ${esc(p.n || p.zh)} (${p.stat.toUpperCase()} ${p.req})</div>
-          <div style="font-size:12px;color:var(--muted);">${esc(PASSIVE_EN[p.id] || p.desc)}</div>
+          <div style="font-size:12px;color:var(--muted);">${esc(p.descEn || PASSIVE_EN[p.id] || p.desc)}</div>
         </div>
       </div>
     </div>`;

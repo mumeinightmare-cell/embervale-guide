@@ -66,12 +66,12 @@ const SKILL_SYS = (() => {
   // ---------- Dual-Stat 60 Extra Passives (4C2 = 6 Combinations — ALL LIVE!) ----------
   // Unlocked automatically whenever BOTH listed stats reach >= 60!
   const DUAL_PASSIVES = [
-    { id: 'str_dex_60', stats: ['str', 'dex'], req: 60, n: 'OVERPOWERED COMBO', zh: '雙修：力敏蓄勢', icon: 'assets/skills/dual_str_dex_60.png', desc: '每 5 次攻擊後，下一次攻擊或主動技能傷害提升至 250%（觸發後 7 秒 CD）', implemented: true },
-    { id: 'str_mag_60', stats: ['str', 'mag'], req: 60, n: 'SPELLBLADE INFUSION', zh: '雙修：魔武轉化', icon: 'assets/skills/dual_str_mag_60.png', desc: '普攻與非 MAG 主動技自動轉化為 70% 物理 ＋ 30% 魔法傷害（總面板不變，30% 走魔抗）', implemented: true },
-    { id: 'str_fth_60', stats: ['str', 'fth'], req: 60, n: 'AEGIS GUARDIAN', zh: '雙修：聖盾護佑', icon: 'assets/skills/dual_str_fth_60.png', desc: '為血量最低隊友吸收最多 300 HP 傷害並嘲諷攻擊者到自己（副本 2 次／Boss 戰限 1 次；主世界 60 秒 CD）', implemented: true },
-    { id: 'dex_mag_60', stats: ['dex', 'mag'], req: 60, n: 'PHASE BLINK', zh: '雙修：奧術閃步', icon: 'assets/skills/dual_dex_mag_60.png', desc: '受擊後自動閃現離開目標 30–50px（絕不穿牆或回前區），5 秒內延長攻擊距離仍可命中原目標 ＋ 50% 閃避（20 秒 CD）', implemented: true },
-    { id: 'dex_fth_60', stats: ['dex', 'fth'], req: 60, n: 'BLESSED RUSH', zh: '雙修：聖光疾行', icon: 'assets/skills/dual_dex_fth_60.png', desc: '進入戰鬥首 20 秒獲得 +75% 閃避與 +50% 攻速並隨時間遞減（副本 Boss 戰前必定刷新）', implemented: true },
-    { id: 'mag_fth_60', stats: ['mag', 'fth'], req: 60, n: 'ARCANE BARRIER', zh: '雙修：神聖奧盾', icon: 'assets/skills/dual_mag_fth_60.png', desc: '戰鬥期間每 10 秒刷新 1 層可完全抵擋 1 次敵人攻擊的護盾', implemented: true },
+    { id: 'str_dex_60', stats: ['str', 'dex'], req: 60, n: 'OVERPOWERED COMBO', zh: '雙修：力敏蓄勢', icon: 'assets/skills/dual_str_dex_60.png', desc: '每 5 次攻擊後，下一次攻擊或主動技能傷害提升至 250%（觸發後 7 秒 CD）', descEn: 'Every 5th hit empowers your next basic attack or active skill to 250% DMG (7s CD after proc).', implemented: true },
+    { id: 'str_mag_60', stats: ['str', 'mag'], req: 60, n: 'SPELLBLADE INFUSION', zh: '雙修：魔武轉化', icon: 'assets/skills/dual_str_mag_60.png', desc: '普攻與非 MAG 主動技自動轉化為 70% 物理 ＋ 30% 魔法傷害（總面板不變，30% 走魔抗）', descEn: 'Basic attacks & non-MAG skills convert to 70% Physical + 30% Magic damage (30% scales vs Magic DEF).', implemented: true },
+    { id: 'str_fth_60', stats: ['str', 'fth'], req: 60, n: 'AEGIS GUARDIAN', zh: '雙修：聖盾護佑', icon: 'assets/skills/dual_str_fth_60.png', desc: '為血量最低隊友吸收最多 300 HP 傷害並嘲諷攻擊者到自己（副本 2 次／Boss 戰限 1 次；主世界 60 秒 CD）', descEn: 'Absorbs up to 300 HP for the lowest-HP ally and taunts the attacker (2x per Raid / 1x per Boss; 60s CD in Overworld).', implemented: true },
+    { id: 'dex_mag_60', stats: ['dex', 'mag'], req: 60, n: 'PHASE BLINK', zh: '雙修：奧術閃步', icon: 'assets/skills/dual_dex_mag_60.png', desc: '受擊後自動閃現離開目標 30–50px（絕不穿牆或回前區），5 秒內延長攻擊距離仍可命中原目標 ＋ 50% 閃避（20 秒 CD）', descEn: 'On taking damage, blink 30-50px away safely (never clips walls), extending attack range to hit original target + 50% Dodge for 5s (20s CD).', implemented: true },
+    { id: 'dex_fth_60', stats: ['dex', 'fth'], req: 60, n: 'BLESSED RUSH', zh: '雙修：聖光疾行', icon: 'assets/skills/dual_dex_fth_60.png', desc: '進入戰鬥首 20 秒獲得 +75% 閃避與 +50% 攻速並隨時間遞減（副本 Boss 戰前必定刷新）', descEn: 'On entering combat, gain +75% Dodge & +50% Attack Speed decaying over 20s (always refreshes before Raid Bosses).', implemented: true },
+    { id: 'mag_fth_60', stats: ['mag', 'fth'], req: 60, n: 'ARCANE BARRIER', zh: '雙修：神聖奧盾', icon: 'assets/skills/dual_mag_fth_60.png', desc: '戰鬥期間每 10 秒刷新 1 層可完全抵擋 1 次敵人攻擊的護盾', descEn: 'During combat, refreshes 1 barrier stack every 10s that fully blocks 1 incoming enemy hit.', implemented: true },
   ];
   function hasDualPassive(hero, id) {
     const dp = DUAL_PASSIVES.find(x => x.id === id);
