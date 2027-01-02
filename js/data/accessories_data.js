@@ -103,13 +103,13 @@ const GAME_ACCESSORY_ITEMS = {
       dropLocationEn: 'Abyssal Sea Craft (Camo Cloth ×5 + Abyssal Scale ×45 + Sea Ore ×5 + Tidal Pearl Powder ×5 + 18,000G)',
     },
     cursed_compass_charm: {
-      nameZh: '黑鬍子的詛咒羅盤', nameEn: "BLACKBEARD'S CURSED COMPASS",
-      aliases: ['黑鬍子的詛咒羅盤', '詛咒羅盤飾品', 'cursed compass charm', 'cursed_compass_charm'],
+      nameZh: '指向未知大陸的羅盤', nameEn: 'COMPASS TO UNCHARTED LANDS',
+      aliases: ['指向未知大陸的羅盤', '未知大陸羅盤', '黑鬍子的詛咒羅盤', '詛咒羅盤飾品', 'compass to uncharted lands', 'cursed compass charm', 'cursed_compass_charm'],
       slot: 'accessory', icon: 'assets/accessories/cursed_compass_charm.png',
-      bonus: { str: 3, dex: 3, mag: 3, fth: 3 },
+      bonus: { str: 2, dex: 2, mag: 2, fth: 2 },
       citrusCleanseCd: 45, // When active debuffs >= 2: heal 8% Max HP + cleanse ALL debuffs (45s CD)
       citrusHealPct: 0.08,
-      dropLocation: '幽靈船長副本合成（詛咒羅盤×8 + 靈魂燈核×3 + 冥界金幣×30 + 屬性水晶×10 + 90,000G）',
-      dropLocationEn: 'Ghost Captain Raid Craft (Cursed Compass ×8 + Soul Lantern Core ×3 + Ghost Coin ×30 + Elemental Crystal ×10 + 90,000G)',
+      dropLocation: '幽靈船長莫德直掉 0.25% / 合成（永北羅盤×2 + 機械部份×1 + 酋長徽章×2 + 冥界金幣×10 + 90,000G）',
+      dropLocationEn: 'Ghost Captain Mord 0.25% drop / Craft (Eternal North Compass ×2 + Mechanical Part ×1 + Warlord Crest ×2 + Ghost Coin ×10 + 90,000G)',
     },
   };

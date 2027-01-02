@@ -400,11 +400,18 @@
       <button class="sub-tab" data-iview="materials">📦 素材清單</button>
     </div>
     <div id="potionsSection">
-      <h2>🧪 藥水與精煉素材合成表（!craft &lt;名稱&gt; [數量|all]）</h2>
+      <h2>🧪 藥水與道具合成表（!craft &lt;名稱&gt; [數量|all]）</h2>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th>成品</th><th>類型</th><th>所需材料</th><th>效果／用途</th></tr></thead>
-          <tbody id="craftBody"></tbody>
+          <tbody id="potionCraftBody"></tbody>
+        </table>
+      </div>
+      <h2 style="margin-top:18px;">⚗️ 精煉素材合成表（!craft &lt;名稱&gt; [數量|all]）</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>精煉素材</th><th>類型</th><th>所需材料</th><th>用途</th></tr></thead>
+          <tbody id="refinedCraftBody"></tbody>
         </table>
       </div>
     </div>
@@ -771,14 +778,22 @@
   };
   const SLOT_ZH = { head: '頭盔', body: '上身', legs: '下身', accessory: '飾品' };
   const SLOT_ORD = { head: 1, body: 2, legs: 3, accessory: 4 };
-  const allArmors = [];
-  for (const [id, a] of Object.entries(CRAFTING.ARMOR_ITEMS)) allArmors.push({ id, ...a, source: a.set === 'leather' ? '新手商人購買' : '怪物／副本掉落' });
+  const armorMap = new Map();
+  for (const [id, a] of Object.entries(CRAFTING.ARMOR_ITEMS)) {
+    armorMap.set(id, { id, ...a, source: a.set === 'leather' ? '新手商人購買' : '怪物／副本掉落' });
+  }
   for (const [id, r] of Object.entries(CRAFTING.RECIPES)) {
     if (r.kind === 'armor') {
       const cStr = Object.entries(r.cost || {}).map(([k, v]) => k === 'gold' ? `💰 ${v}G` : `${(MATERIALS.get(k)?.zh || k.toUpperCase())}×${v}`).join(' + ');
-      allArmors.push({ id, ...r, source: '合成：' + cStr });
+      if (armorMap.has(id)) {
+        const prev = armorMap.get(id);
+        armorMap.set(id, { ...r, ...prev, bonus: { ...(r.bonus || {}), ...(prev.bonus || {}) }, source: `${prev.source} ／ 合成：${cStr}` });
+      } else {
+        armorMap.set(id, { id, ...r, source: '合成：' + cStr });
+      }
     }
   }
+  const allArmors = [...armorMap.values()];
   const ARMOR_GROUPS = [
     { title: '🧥 新手村：普通皮革套裝（Lv.1）', setKey: null, filter: a => a.set === 'leather' },
     { title: '🦴 新手村／沼澤：骨頭套裝（Lv.10 – Lv.20）', setKey: 'bone', filter: a => a.set === 'bone' },
@@ -807,7 +822,7 @@
     let rows = '';
     for (const a of pieces) {
       const b = a.bonus || {};
-      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.dr ? `+${Math.round(b.dr * 100)}% DR` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.moveSpeedBonus ? `跑速 +${Math.round(a.moveSpeedBonus * 100)}%` : '', a.moveSpdMult > 1 ? `跑速 +${Math.round((a.moveSpdMult - 1) * 100)}%` : '', a.autoCleanseCd ? `每 ${a.autoCleanseCd}s 自動淨化 1 負面` : '', a.hitRootChance ? `被擊 ${Math.round(a.hitRootChance * 100)}% 定身敵人 ${a.hitRootDur || 1.5}s` : '', a.lowHpHealPct ? `血量 <40% 自動回 ${Math.round(a.lowHpHealPct * 100)}% HP (${a.lowHpHealCd || 45}s CD)` : '', a.healMult > 1 ? `治療 ×${a.healMult}` : '', a.magDefShredOnHit ? `命中 -${Math.round(a.magDefShredOnHit * 100)}% 魔防` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% 技能傷害` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% 技能 CD` : '', a.raceBonus ? `對 ${a.raceBonus.race.toUpperCase()} 類 +${Math.round(a.raceBonus.pct * 100)}% 傷` : ''].filter(Boolean).join(' / ');
+      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.dr ? `+${Math.round(b.dr * 100)}% DR` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.adaptiveTopStats ? '主能力＋副能力 +2（前 3 屬性同分則 3 項各 +1）' : '', a.hastePct ? `+${Math.round(a.hastePct * 100)}% 攻速 Haste` : '', a.basicAtkBonus ? `普攻傷害 +${Math.round(a.basicAtkBonus * 100)}%` : '', a.dotDmgRed ? `DOT 傷害 -${Math.round(a.dotDmgRed * 100)}%` : '', a.moveSpeedBonus ? `跑速 +${Math.round(a.moveSpeedBonus * 100)}%` : '', a.moveSpdMult > 1 ? `跑速 +${Math.round((a.moveSpdMult - 1) * 100)}%` : '', a.autoCleanseCd ? `每 ${a.autoCleanseCd}s 自動淨化 1 負面` : '', a.hitRootChance ? `被擊 ${Math.round(a.hitRootChance * 100)}% 定身敵人 ${a.hitRootDur || 1.5}s` : '', a.lowHpHealPct ? `血量 <40% 自動回 ${Math.round(a.lowHpHealPct * 100)}% HP (${a.lowHpHealCd || 45}s CD)` : '', a.healMult > 1 ? `治療 ×${a.healMult}` : '', a.magDefShredOnHit ? `命中 -${Math.round(a.magDefShredOnHit * 100)}% 魔防` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% 技能傷害` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% 技能 CD` : '', a.raceBonus ? `對 ${a.raceBonus.race.toUpperCase()} 類 +${Math.round(a.raceBonus.pct * 100)}% 傷` : ''].filter(Boolean).join(' / ');
       rows += `<tr><td>${imgTag(a.icon, false)}<strong>${a.nameZh}</strong><br><code>${a.id}</code></td><td><span class="badge">${SLOT_ZH[a.slot] || a.slot}</span></td><td>${st}</td><td><small>${a.source}</small></td></tr>`;
     }
     armorCatWrap.innerHTML += `<h3>${grp.title}</h3>${banner}<div class="tbl-wrap"><table><thead><tr><th style="width:28%">防具</th><th style="width:10%">部位</th><th style="width:32%">屬性／特效</th><th>取得方式</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -829,6 +844,7 @@
       if (ac.healMult > 1) fx.push(`全治療效果 ×${ac.healMult}`);
       if (ac.healGrantDrPct) fx.push(`受到治療後獲得 1 次 ${Math.round(ac.healGrantDrPct * 100)}% 傷害減免（下次受擊消耗）`);
       if (ac.debuffCleanseExceed2Cd) fx.push(`身上 Debuff 超過 2 個時，清除除首兩個以外的所有多餘 Debuff（${ac.debuffCleanseExceed2Cd}s CD）`);
+      if (ac.citrusCleanseCd) fx.push(`身上 Debuff ≥ 2 個時，自動回復 ${Math.round((ac.citrusHealPct || 0.08) * 100)}% 最大 HP 並清除全部負面狀態（${ac.citrusCleanseCd}s CD）`);
       if (ac.onHitHealPct) fx.push(`每次受敵人攻擊回復 ${Math.round(ac.onHitHealPct * 100)}% 最大 HP（完整吃治療加成）`);
       if (ac.thornReflect) fx.push(`受擊反彈 ${Math.round(ac.thornReflect * 100)}% 傷害`);
       if (ac.poisonOnHit) fx.push(`普攻 ${Math.round(ac.poisonOnHit * 100)}% 附帶毒／流血`);
@@ -845,12 +861,15 @@
   }
 
   // ==================== 4. MATERIALS, POTIONS & DISMANTLE ====================
-  const craftBody = document.getElementById('craftBody');
+  const potionCraftBody = document.getElementById('potionCraftBody');
+  const refinedCraftBody = document.getElementById('refinedCraftBody');
   for (const [id, r] of Object.entries(CRAFTING.RECIPES)) {
-    if (r.kind !== 'potion' && r.kind !== 'item') continue;
-    const costStr = Object.entries(r.cost || {}).map(([k, v]) => `${matLabel(k)} ×${v}`).join(' + ');
-    let eff = '精煉合成素材（用於高階武器／防具）';
+    if (r.hidden) continue;
+    if (r.kind !== 'potion' && r.kind !== 'item' && r.kind !== 'material') continue;
+    const costStr = Object.entries(r.cost || {}).map(([k, v]) => k === 'gold' ? `💰 ${v.toLocaleString()}G` : `${matLabel(k)} ×${v}`).join(' + ');
+    let eff = '精煉合成素材（用於高階武器／防具／飾品）';
     let tag = '精煉素材';
+    const isPotRow = (r.kind === 'potion' || id === 'cooling_tonic' || id === 'lava_eel_bait' || id === 'crystal_bomb');
     if (r.kind === 'potion') {
       tag = '藥水';
       eff = `${r.instantHealPct ? `立即回 ${Math.round(r.instantHealPct * 100)}% ＋ ` : ''}${r.durationSec}秒回 ${Math.round(r.healPct * 100)}% 血（共用 10s CD・0 Gold）`;
@@ -860,14 +879,19 @@
     } else if (id === 'lava_eel_bait') {
       tag = '野王誘餌';
       eff = '於火山裂谷輸入 !summon lava_eel 消耗 1 個，召喚 Lv.54 熔岩鰻野王（限時 2 分鐘・5 分鐘 CD・召喚方優先集火）';
+    } else if (id === 'crystal_bomb') {
+      tag = '道具（預留）';
+      eff = '結晶炸彈道具（目前可合成保存於背包，待道具欄開放後實裝）';
     }
-    craftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(r.icon, false)}<div><strong>${r.nameZh}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge">${tag}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
+    const rowHtml = `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(r.icon, false)}<div><strong>${r.nameZh}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge">${tag}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
+    if (isPotRow && potionCraftBody) potionCraftBody.innerHTML += rowHtml;
+    else if (refinedCraftBody) refinedCraftBody.innerHTML += rowHtml;
   }
-  if (CRAFTING.POTION_ITEMS) {
+  if (CRAFTING.POTION_ITEMS && potionCraftBody) {
     for (const [id, p] of Object.entries(CRAFTING.POTION_ITEMS)) {
       if (CRAFTING.RECIPES[id]) continue;
       const eff = `${p.instantHealPct ? `立即回 ${Math.round(p.instantHealPct * 100)}% ＋ ` : ''}${p.durationSec}秒回 ${Math.round(p.healPct * 100)}% 血（共用 10s CD）`;
-      craftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(p.icon, false)}<div><strong>${p.nameZh}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge red">特級藥水</span></td><td><small>（尚未開放合成配方）</small></td><td>${eff}</td></tr>`;
+      potionCraftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(p.icon, false)}<div><strong>${p.nameZh}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge red">特級藥水</span></td><td><small>（尚未開放合成配方）</small></td><td>${eff}</td></tr>`;
     }
   }
 

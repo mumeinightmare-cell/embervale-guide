@@ -321,11 +321,18 @@
       <button class="sub-tab" data-iview="materials">📦 Materials</button>
     </div>
     <div id="potionsSection">
-      <h2>🧪 Potions &amp; Refined Materials (!craft &lt;name&gt; [qty|all])</h2>
+      <h2>🧪 Potions &amp; Utility Crafting (!craft &lt;name&gt; [qty|all])</h2>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th>Item</th><th>Type</th><th>Recipe Cost</th><th>Effect / Usage</th></tr></thead>
-          <tbody id="craftBody"></tbody>
+          <tbody id="potionCraftBody"></tbody>
+        </table>
+      </div>
+      <h2 style="margin-top:18px;">⚗️ Refined Materials Crafting (!craft &lt;name&gt; [qty|all])</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Material</th><th>Type</th><th>Recipe Cost</th><th>Usage</th></tr></thead>
+          <tbody id="refinedCraftBody"></tbody>
         </table>
       </div>
     </div>
@@ -693,14 +700,22 @@
     spectral_captain: '★ Spectral Captain 2pc Set: Basic hits stack Pirate Frenzy (+3% ASPD/stack up to +15%, 4s decay) | 3pc Set: Phantom Shroud blocks 1 CC/KB on combat start (20s CD) + +12% Basic ATK DMG vs Bosses',
   };
   const SLOT_ORD = { head: 1, body: 2, legs: 3, accessory: 4 };
-  const allArmors = [];
-  for (const [id, a] of Object.entries(CRAFTING.ARMOR_ITEMS)) allArmors.push({ id, ...a, source: a.set === 'leather' ? 'Starter Trader Shop' : 'Monster / Raid Drop' });
+  const armorMap = new Map();
+  for (const [id, a] of Object.entries(CRAFTING.ARMOR_ITEMS)) {
+    armorMap.set(id, { id, ...a, source: a.set === 'leather' ? 'Starter Trader Shop' : 'Monster / Raid Drop' });
+  }
   for (const [id, r] of Object.entries(CRAFTING.RECIPES)) {
     if (r.kind === 'armor') {
       const cStr = Object.entries(r.cost || {}).map(([k, v]) => k === 'gold' ? `💰 ${v}G` : `${(MATERIALS.get(k)?.en || k.toUpperCase())}×${v}`).join(' + ');
-      allArmors.push({ id, ...r, source: 'Craft: ' + cStr });
+      if (armorMap.has(id)) {
+        const prev = armorMap.get(id);
+        armorMap.set(id, { ...r, ...prev, bonus: { ...(r.bonus || {}), ...(prev.bonus || {}) }, source: `${prev.source} / Craft: ${cStr}` });
+      } else {
+        armorMap.set(id, { id, ...r, source: 'Craft: ' + cStr });
+      }
     }
   }
+  const allArmors = [...armorMap.values()];
   const ARMOR_GROUPS = [
     { title: '🧥 Starter Village: Leather Set (Lv.1)', setKey: null, filter: a => a.set === 'leather' },
     { title: '🦴 Starter / Swamp: Bone Set (Lv.10 – Lv.20)', setKey: 'bone', filter: a => a.set === 'bone' },
@@ -729,7 +744,7 @@
     let rows = '';
     for (const a of pieces) {
       const b = a.bonus || {};
-      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.dr ? `+${Math.round(b.dr * 100)}% DR` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.moveSpeedBonus ? `Move SPD +${Math.round(a.moveSpeedBonus * 100)}%` : '', a.moveSpdMult > 1 ? `Move SPD +${Math.round((a.moveSpdMult - 1) * 100)}%` : '', a.autoCleanseCd ? `Auto-cleanse 1 debuff every ${a.autoCleanseCd}s` : '', a.hitRootChance ? `${Math.round(a.hitRootChance * 100)}% Root attacker ${a.hitRootDur || 1.5}s on hit` : '', a.lowHpHealPct ? `Below 40% HP: auto-heal ${Math.round(a.lowHpHealPct * 100)}% HP (${a.lowHpHealCd || 45}s CD)` : '', a.healMult > 1 ? `Heal ×${a.healMult}` : '', a.magDefShredOnHit ? `-${Math.round(a.magDefShredOnHit * 100)}% Mag DEF on hit` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% Skill DMG` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% Skill CD` : '', a.raceBonus ? `+${Math.round(a.raceBonus.pct * 100)}% vs ${a.raceBonus.race.toUpperCase()}` : ''].filter(Boolean).join(' / ');
+      const st = [a.reqLvl ? `Lv.${a.reqLvl}` : '', b.hp ? `+${b.hp} HP` : '', b.def ? `+${b.def} DEF` : '', b.dr ? `+${Math.round(b.dr * 100)}% DR` : '', b.atk ? `+${b.atk} ATK` : '', b.str ? `+${b.str} STR` : '', b.dex ? `+${b.dex} DEX` : '', b.mag ? `+${b.mag} MAG` : '', b.fth ? `+${b.fth} FTH` : '', a.adaptiveTopStats ? 'Main + Sub Stat +2 (if top 3 stats tied: all 3 +1)' : '', a.hastePct ? `+${Math.round(a.hastePct * 100)}% Haste` : '', a.basicAtkBonus ? `+${Math.round(a.basicAtkBonus * 100)}% Basic ATK DMG` : '', a.dotDmgRed ? `-${Math.round(a.dotDmgRed * 100)}% DOT DMG taken` : '', a.moveSpeedBonus ? `Move SPD +${Math.round(a.moveSpeedBonus * 100)}%` : '', a.moveSpdMult > 1 ? `Move SPD +${Math.round((a.moveSpdMult - 1) * 100)}%` : '', a.autoCleanseCd ? `Auto-cleanse 1 debuff every ${a.autoCleanseCd}s` : '', a.hitRootChance ? `${Math.round(a.hitRootChance * 100)}% Root attacker ${a.hitRootDur || 1.5}s on hit` : '', a.lowHpHealPct ? `Below 40% HP: auto-heal ${Math.round(a.lowHpHealPct * 100)}% HP (${a.lowHpHealCd || 45}s CD)` : '', a.healMult > 1 ? `Heal ×${a.healMult}` : '', a.magDefShredOnHit ? `-${Math.round(a.magDefShredOnHit * 100)}% Mag DEF on hit` : '', a.skillDmgBonus ? `+${Math.round(a.skillDmgBonus * 100)}% Skill DMG` : '', a.cdrBonus ? `-${Math.round(a.cdrBonus * 100)}% Skill CD` : '', a.raceBonus ? `+${Math.round(a.raceBonus.pct * 100)}% vs ${a.raceBonus.race.toUpperCase()}` : ''].filter(Boolean).join(' / ');
       rows += `<tr><td>${imgTag(a.icon, false)}<strong>${a.nameEn}</strong><br><code>${a.id}</code></td><td><span class="badge">${(a.slot || '').toUpperCase()}</span></td><td>${st}</td><td><small>${a.source}</small></td></tr>`;
     }
     armorCatWrap.innerHTML += `<h3>${grp.title}</h3>${banner}<div class="tbl-wrap"><table><thead><tr><th style="width:28%">Armor</th><th style="width:10%">Slot</th><th style="width:32%">Stats / Perks</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -751,6 +766,7 @@
       if (ac.healMult > 1) fx.push(`All Healing ×${ac.healMult}`);
       if (ac.healGrantDrPct) fx.push(`Receiving healing grants 1-hit ${Math.round(ac.healGrantDrPct * 100)}% DR`);
       if (ac.debuffCleanseExceed2Cd) fx.push(`When >2 debuffs active, cleanse all except first 2 (${ac.debuffCleanseExceed2Cd}s CD)`);
+      if (ac.citrusCleanseCd) fx.push(`When >=2 debuffs active: auto-heal ${Math.round((ac.citrusHealPct || 0.08) * 100)}% Max HP & cleanse all debuffs (${ac.citrusCleanseCd}s CD)`);
       if (ac.onHitHealPct) fx.push(`Heal ${Math.round(ac.onHitHealPct * 100)}% Max HP whenever hit (scales with healing bonuses)`);
       if (ac.thornReflect) fx.push(`Reflect ${Math.round(ac.thornReflect * 100)}% DMG`);
       if (ac.poisonOnHit) fx.push(`${Math.round(ac.poisonOnHit * 100)}% Poison/Bleed on hit`);
@@ -767,12 +783,15 @@
   }
 
   // 4. Materials, Potions & Dismantle
-  const craftBody = document.getElementById('craftBody');
+  const potionCraftBody = document.getElementById('potionCraftBody');
+  const refinedCraftBody = document.getElementById('refinedCraftBody');
   for (const [id, r] of Object.entries(CRAFTING.RECIPES)) {
-    if (r.kind !== 'potion' && r.kind !== 'item') continue;
-    const costStr = Object.entries(r.cost || {}).map(([k, v]) => `${matLabel(k)} ×${v}`).join(' + ');
-    let eff = 'Refined material for high-tier crafting';
+    if (r.hidden) continue;
+    if (r.kind !== 'potion' && r.kind !== 'item' && r.kind !== 'material') continue;
+    const costStr = Object.entries(r.cost || {}).map(([k, v]) => k === 'gold' ? `💰 ${v.toLocaleString()}G` : `${matLabel(k)} ×${v}`).join(' + ');
+    let eff = 'Refined material for high-tier gear crafting';
     let tag = 'Refined';
+    const isPotRow = (r.kind === 'potion' || id === 'cooling_tonic' || id === 'lava_eel_bait' || id === 'crystal_bomb');
     if (r.kind === 'potion') {
       tag = 'Potion';
       eff = `${r.instantHealPct ? `Instant +${Math.round(r.instantHealPct * 100)}% HP + ` : ''}+${Math.round(r.healPct * 100)}% HP over ${r.durationSec}s (Shared 10s CD · 0 Gold)`;
@@ -782,14 +801,19 @@
     } else if (id === 'lava_eel_bait') {
       tag = 'Boss Bait';
       eff = 'Consumed by !summon lava_eel in Volcanic Rift to summon Lv.54 Lava Eel (2m limit · 5m CD · summoner auto-focuses boss)';
+    } else if (id === 'crystal_bomb') {
+      tag = 'Utility (Reserved)';
+      eff = 'Crystal Bomb item (craftable & saved in bag; usable once Utility Slot launches)';
     }
-    craftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(r.icon, false)}<div><strong>${r.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge">${tag}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
+    const rowHtml = `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(r.icon, false)}<div><strong>${r.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge">${tag}</span></td><td>${costStr}</td><td>${eff}</td></tr>`;
+    if (isPotRow && potionCraftBody) potionCraftBody.innerHTML += rowHtml;
+    else if (refinedCraftBody) refinedCraftBody.innerHTML += rowHtml;
   }
-  if (CRAFTING.POTION_ITEMS) {
+  if (CRAFTING.POTION_ITEMS && potionCraftBody) {
     for (const [id, p] of Object.entries(CRAFTING.POTION_ITEMS)) {
       if (CRAFTING.RECIPES[id]) continue;
       const eff = `${p.instantHealPct ? `Instant +${Math.round(p.instantHealPct * 100)}% HP + ` : ''}+${Math.round(p.healPct * 100)}% HP over ${p.durationSec}s (Shared 10s CD)`;
-      craftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(p.icon, false)}<div><strong>${p.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge red">Superior Potion</span></td><td><small>(Recipe not opened yet)</small></td><td>${eff}</td></tr>`;
+      potionCraftBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${imgTag(p.icon, false)}<div><strong>${p.nameEn}</strong><br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge red">Superior Potion</span></td><td><small>(Recipe not opened yet)</small></td><td>${eff}</td></tr>`;
     }
   }
   const findDisIcon = id => {

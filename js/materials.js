@@ -181,7 +181,7 @@ const MATERIALS = (() => {
     spectral_captain_helm:    { zh: '冥艦船長三角帽', en: 'SPECTRAL CAPTAIN TRICORNE', category: 'armor',  col: '#2dd4bf', icon: 'assets/armors/head/head_spectral_captain.png' },
     spectral_captain_coat:    { zh: '冥艦船長大衣', en: 'SPECTRAL CAPTAIN COAT',    category: 'armor',     col: '#2dd4bf', icon: 'assets/armors/body/body_spectral_captain.png' },
     spectral_captain_legs:    { zh: '冥艦船長長靴', en: 'SPECTRAL CAPTAIN BOOTS',   category: 'armor',     col: '#2dd4bf', icon: 'assets/armors/legs/legs_spectral_captain.png' },
-    cursed_compass_charm:     { zh: '黑鬍子的詛咒羅盤', en: "BLACKBEARD'S CURSED COMPASS", category: 'accessory', col: '#f59e0b', icon: 'assets/accessories/cursed_compass_charm.png' },
+    cursed_compass_charm:     { zh: '指向未知大陸的羅盤', en: 'COMPASS TO UNCHARTED LANDS', category: 'accessory', col: '#f59e0b', icon: 'assets/accessories/cursed_compass_charm.png' },
   };
 
   function get(id) { return LIST[id] || null; }

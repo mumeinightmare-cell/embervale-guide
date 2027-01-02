@@ -525,9 +525,9 @@ const CRAFT_RECIPES = {
   },
   cursed_compass_charm: {
     kind: 'accessory', accessoryId: 'cursed_compass_charm', tier: 10,
-    nameZh: '黑鬍子的詛咒羅盤', nameEn: "BLACKBEARD'S CURSED COMPASS",
-    aliases: ['黑鬍子的詛咒羅盤', '詛咒羅盤飾品', 'cursed compass charm', 'cursed_compass_charm'],
-    cost: { cursed_compass: 8, soul_lantern_core: 3, ghost_coin: 30, elemental_crystal: 10, gold: 90000 },
+    nameZh: '指向未知大陸的羅盤', nameEn: 'COMPASS TO UNCHARTED LANDS',
+    aliases: ['指向未知大陸的羅盤', '未知大陸羅盤', '黑鬍子的詛咒羅盤', '詛咒羅盤飾品', 'compass to uncharted lands', 'cursed compass charm', 'cursed_compass_charm'],
+    cost: { eternal_north_compass: 2, mechanical_part: 1, warlord_crest: 2, ghost_coin: 10, gold: 90000 },
     icon: 'assets/accessories/cursed_compass_charm.png',
   },
 };
