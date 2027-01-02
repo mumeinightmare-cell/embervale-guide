@@ -10,9 +10,9 @@ window.POV_VIEW = (() => {
   };
 
   const POV_MAPS = {
-    overworld: { src: 'assets/maps/expanded_world_live.jpg', x: -710, y: -785, w: 2678, h: 1395, zh: '擴展大世界', en: 'Overworld' },
-    blood_cult: { src: 'assets/maps/blood_cult_map.jpg', x: 2000, y: -300, w: 720, h: 480, zh: '鮮血教團領地', en: 'Blood Cult Sanctum' },
-    sea_realm: { src: 'assets/maps/sea_realm_map.jpg', x: 3200, y: -300, w: 1080, h: 600, zh: '深淵海域', en: 'Abyssal Sea' },
+    overworld: { src: 'assets/maps/expanded_world_live.jpg?v=20270102v4', x: -710, y: -785, w: 3955, h: 1395, zh: '擴展大世界', en: 'Overworld' },
+    blood_cult: { src: 'assets/maps/blood_cult_map.jpg', x: 5000, y: -300, w: 720, h: 480, zh: '鮮血教團領地', en: 'Blood Cult Sanctum' },
+    sea_realm: { src: 'assets/maps/sea_realm_map.jpg', x: 6200, y: -300, w: 1080, h: 600, zh: '深淵海域', en: 'Abyssal Sea' },
     'raid:swamp_ruins': { src: 'assets/dungeon/swamp_ruins/starter_dungeon_map.png', x: 0, y: 0, w: 512, h: 320, zh: '沼澤遺跡副本', en: 'Swamp Ruins Raid' },
     'raid:mine_cavern': { src: 'assets/dungeon/mine_cavern/mine_dungeon_map.png', x: 0, y: 0, w: 768, h: 432, zh: '鐵峰礦洞副本', en: 'Ironpeak Cavern Raid' },
     'raid:goblin_town': { src: 'assets/dungeon/goblin_town/goblin_town_custom.png', x: 0, y: 0, w: 768, h: 384, zh: '哥布林城鎮副本', en: 'Goblin Town Raid' },
@@ -29,16 +29,23 @@ window.POV_VIEW = (() => {
       { x: -465, y: -589, zh: '👑 遠古森靈巨樹 Lv.56', en: '👑 Ancient World Treant Lv.56', col: '#4ade80' },
       { x: 825,  y: -210, zh: '👑 礦石蠍王 Lv.26',     en: '👑 Ore Scorpion Lv.26',         col: '#f59e0b' },
       { x: 1113, y: -480, zh: '👑 熔岩鰻 (!summon)',    en: '👑 Lava Eel (!summon)',         col: '#fb923c' },
+      { x: 3006, y: -167, zh: '👑 無頭劍士 Lv.60',     en: '👑 Headless Swordsman Lv.60',   col: '#10b981' },
     ],
     blood_cult: [
-      { x: 2634, y: -60,  zh: '👑 鮮血大惡魔 Lv.62',    en: '👑 Arch Blood Demon Lv.62',     col: '#f87171' },
+      { x: 5634, y: -60,  zh: '👑 鮮血大惡魔 Lv.62',    en: '👑 Arch Blood Demon Lv.62',     col: '#f87171' },
     ],
     sea_realm: [
-      { x: 3372, y: 32,   zh: '👑 克拉肯 Kraken Lv.58', en: '👑 Kraken Lv.58',               col: '#38bdf8' },
+      { x: 6372, y: 32,   zh: '👑 克拉肯 Kraken Lv.58', en: '👑 Kraken Lv.58',               col: '#38bdf8' },
     ],
   };
 
   const MOB_SPRITES = {
+    // Plague Mire (Lv.54-60)
+    wraith: 'assets/maps/plague_mire/wraith.png',
+    banshee: 'assets/maps/plague_mire/banshee.png',
+    specter: 'assets/maps/plague_mire/specter.png',
+    death_knight: 'assets/maps/plague_mire/death_knight.png',
+    headless_swordsman: 'assets/maps/plague_mire/headless_swordsman.png',
     // Starter / Swamp
     slime: 'assets/enemies/starter/slime.png',
     skeleton: 'assets/enemies/starter/skeleton.png',
