@@ -419,7 +419,8 @@
     </div>
     <div id="materialsSection" class="hidden">
       <h2>📦 全遊戲素材與物品登錄清單（MATERIALS）</h2>
-      <div class="tbl-wrap">
+      <div id="matTabWrap"></div>
+      <div class="tbl-wrap" style="display:none;">
         <table>
           <thead><tr><th>名稱（含 PNG）</th><th>ID</th><th>分類</th><th>備註</th></tr></thead>
           <tbody id="matBody"></tbody>
@@ -709,7 +710,7 @@
     { key: 'shield',    short: '🛡️ 盾牌',        title: '🛡️ 盾牌類（可合成盾減傷上限 35%）' },
     { key: 'other',     short: '🔨 其他',        title: '🔨 其他類（棒類／骨手／工具）' },
   ];
-  const DAGGER_IDS = new Set(['goblin_daggers', 'spider_fang_dagger', 'warlord_fang_daggers', 'shell_dagger', 'rune_dagger']);
+  const DAGGER_IDS = new Set(['goblin_daggers', 'spider_fang_dagger', 'corrupted_thorn_dagger', 'warlord_fang_daggers', 'shell_dagger', 'rune_dagger']);
   const classifyWeapon = (id, w) => w.isShield ? 'shield' : DAGGER_IDS.has(id) ? 'dagger' : w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? (w.stat === 'fth' ? 'fth_staff' : 'mag_staff') : ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id) ? 'other' : 'sword';
   const weapBuckets = { sword: [], dagger: [], twohand: [], bow: [], mag_staff: [], fth_staff: [], shield: [], other: [] };
   for (const [id, w] of Object.entries(CRAFTING.WEAPON_ITEMS)) { if (w.hidden) continue; weapBuckets[classifyWeapon(id, w)].push([id, w]); }
@@ -886,10 +887,51 @@
     disBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${ic ? imgTag(ic, false) : ''}<div><strong>${r.nameZh || id}</strong>${qtyNote}<br><code style="white-space:nowrap;">${id}</code></div></div></td><td><span class="badge">${r.kind}</span></td><td>${(r.outputs || []).map(fmtDrop).join('<br>')}</td></tr>`;
   }
 
-  const matBody = document.getElementById('matBody');
+  const MAT_CATS = [
+    { key: 'monster',        short: '🐾 Monster 怪物',         title: '🐾 怪物與野外 Boss 素材（不含武器／防具）' },
+    { key: 'raid',           short: '🏰 Raid 副本',            title: '🏰 副本專屬素材（不含武器／防具）' },
+    { key: 'refined_gather', short: '⚗️ Refined + Gather',     title: '⚗️ 精煉、採集、藥水與消耗素材' },
+    { key: 'dismantle',      short: '♻️ Dismantle 分解',       title: '♻️ 分解專屬素材' },
+    { key: 'armor',          short: '🛡️ Armor 防具/飾品',      title: '🛡️ 防具與飾品（優先歸類：包含怪物／副本掉落防具）' },
+    { key: 'weapon',         short: '⚔️ Weapon 武器/盾牌',     title: '⚔️ 武器與盾牌（優先歸類：包含怪物／副本掉落武器）' },
+  ];
+  const classifyMat = (id, m) => {
+    const isWpn = m.category === 'weapon' || !!(CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id]) || (CRAFT_RECIPES[id] && CRAFT_RECIPES[id].kind === 'weapon');
+    if (isWpn) return 'weapon';
+    const isArm = m.category === 'armor' || m.category === 'accessory' || !!(CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id]) || !!(CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id]) || (CRAFT_RECIPES[id] && (CRAFT_RECIPES[id].kind === 'armor' || CRAFT_RECIPES[id].kind === 'accessory'));
+    if (isArm) return 'armor';
+    if (m.category === 'dismantle') return 'dismantle';
+    if (m.category === 'raid' || ['ghost_coin', 'cursed_compass', 'soul_lantern_core'].includes(id)) return 'raid';
+    if (['refined', 'ore', 'wood', 'fish', 'potion', 'alchemy', 'utility', 'consumable'].includes(m.category)) return 'refined_gather';
+    return 'monster';
+  };
+  const matBuckets = { monster: [], raid: [], refined_gather: [], dismantle: [], armor: [], weapon: [] };
   for (const [id, m] of Object.entries(MATERIALS.LIST)) {
-    const note = m.questOnly ? '<span class="badge quest">任務限定掉落</span>' : m.category === 'alchemy' ? '<span class="badge">煉金素材</span>' : '—';
-    matBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${m.icon ? imgTag(m.icon, false) : `<span class="swatch" style="background:${m.col}"></span>`}<div><strong>${m.zh}</strong><br><small style="color:#6b5c49;">${m.en}</small></div></div></td><td><code style="white-space:nowrap;">${id}</code></td><td><span class="badge">${m.category}</span></td><td>${note}</td></tr>`;
+    matBuckets[classifyMat(id, m)].push([id, m]);
+  }
+  const matTabWrap = document.getElementById('matTabWrap');
+  if (matTabWrap) {
+    let mtTabs = '<div class="sub-tabs" id="matSubTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">';
+    let mtPanels = '';
+    MAT_CATS.forEach((cat, idx) => {
+      const list = matBuckets[cat.key];
+      mtTabs += `<button type="button" class="sub-tab${idx === 0 ? ' active' : ''}" data-mcat="${cat.key}">${cat.short} (${list.length})</button>`;
+      let rows = '';
+      for (const [id, m] of list) {
+        const note = m.questOnly ? '<span class="badge quest">任務限定掉落</span>' : m.category === 'alchemy' ? '<span class="badge">煉金素材</span>' : '—';
+        rows += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${m.icon ? imgTag(m.icon, false) : `<span class="swatch" style="background:${m.col}"></span>`}<div><strong>${m.zh}</strong><br><small style="color:#6b5c49;">${m.en}</small></div></div></td><td><code style="white-space:nowrap;">${id}</code></td><td><span class="badge">${m.category}</span></td><td>${note}</td></tr>`;
+      }
+      mtPanels += `<div class="mat-cat-panel" data-mcat="${cat.key}" style="${idx === 0 ? '' : 'display:none;'}"><h3 style="margin:6px 0 8px;">${cat.title}（${list.length} 項）</h3><div class="tbl-wrap"><table><thead><tr><th>名稱（含 PNG）</th><th>ID</th><th>分類</th><th>備註</th></tr></thead><tbody>${rows || '<tr><td colspan="4">—</td></tr>'}</tbody></table></div></div>`;
+    });
+    mtTabs += '</div>';
+    matTabWrap.innerHTML = mtTabs + mtPanels;
+    matTabWrap.querySelectorAll('#matSubTabs .sub-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.mcat;
+        matTabWrap.querySelectorAll('#matSubTabs .sub-tab').forEach(b => b.classList.toggle('active', b === btn));
+        matTabWrap.querySelectorAll('.mat-cat-panel').forEach(p => { p.style.display = (p.dataset.mcat === k) ? '' : 'none'; });
+      });
+    });
   }
 
   // ==================== 5. RAIDS & BOSSES ====================

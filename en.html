@@ -340,7 +340,8 @@
     </div>
     <div id="materialsSection" class="hidden">
       <h2>📦 Full Materials Registry</h2>
-      <div class="tbl-wrap">
+      <div id="matTabWrap"></div>
+      <div class="tbl-wrap" style="display:none;">
         <table>
           <thead><tr><th>Name (with PNG)</th><th>ID</th><th>Category</th><th>Notes</th></tr></thead>
           <tbody id="matBody"></tbody>
@@ -633,7 +634,7 @@
     { key: 'shield',    short: '🛡️ Shields',        title: '🛡️ Shields (Craftable Cap 35% DR)' },
     { key: 'other',     short: '🔨 Clubs/Tools',    title: '🔨 Clubs & Tools' },
   ];
-  const DAGGER_IDS = new Set(['goblin_daggers', 'spider_fang_dagger', 'warlord_fang_daggers', 'shell_dagger', 'rune_dagger']);
+  const DAGGER_IDS = new Set(['goblin_daggers', 'spider_fang_dagger', 'corrupted_thorn_dagger', 'warlord_fang_daggers', 'shell_dagger', 'rune_dagger']);
   const classifyWeapon = (id, w) => w.isShield ? 'shield' : DAGGER_IDS.has(id) ? 'dagger' : w.baseType === 'twohand' ? 'twohand' : w.baseType === 'bow' ? 'bow' : w.baseType === 'staff' ? (w.stat === 'fth' ? 'fth_staff' : 'mag_staff') : ['wood_club','tooth_club','bone_hand','miner_pickaxe'].includes(id) ? 'other' : 'sword';
   const weapBuckets = { sword: [], dagger: [], twohand: [], bow: [], mag_staff: [], fth_staff: [], shield: [], other: [] };
   for (const [id, w] of Object.entries(CRAFTING.WEAPON_ITEMS)) { if (w.hidden) continue; weapBuckets[classifyWeapon(id, w)].push([id, w]); }
@@ -805,10 +806,51 @@
     const ico = findDisIcon(id);
     disBody.innerHTML += `<tr><td><div style="display:flex;align-items:center;gap:8px;">${ico ? imgTag(ico, false) : ''}<div><strong>${r.nameEn || id}</strong>${qtyNote}<br><code>${id}</code></div></div></td><td><span class="badge">${r.kind}</span></td><td>${(r.outputs || []).map(fmtDrop).join('<br>')}</td></tr>`;
   }
-  const matBody = document.getElementById('matBody');
+  const MAT_CATS = [
+    { key: 'monster',        short: '🐾 Monster',          title: '🐾 Monster & World Boss Materials (Non-Gear)' },
+    { key: 'raid',           short: '🏰 Raid',             title: '🏰 Raid Materials (Non-Gear)' },
+    { key: 'refined_gather', short: '⚗️ Refined + Gather', title: '⚗️ Refined, Gathering & Consumable Materials' },
+    { key: 'dismantle',      short: '♻️ Dismantle',        title: '♻️ Dismantle-Exclusive Materials' },
+    { key: 'armor',          short: '🛡️ Armor & Acc',      title: '🛡️ Armor & Accessories (Priority over Monster/Raid)' },
+    { key: 'weapon',         short: '⚔️ Weapons & Shields',title: '⚔️ Weapons & Shields (Priority over Monster/Raid)' },
+  ];
+  const classifyMat = (id, m) => {
+    const isWpn = m.category === 'weapon' || !!(CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id]) || (CRAFT_RECIPES[id] && CRAFT_RECIPES[id].kind === 'weapon');
+    if (isWpn) return 'weapon';
+    const isArm = m.category === 'armor' || m.category === 'accessory' || !!(CRAFTING.ARMOR_ITEMS && CRAFTING.ARMOR_ITEMS[id]) || !!(CRAFTING.ACCESSORY_ITEMS && CRAFTING.ACCESSORY_ITEMS[id]) || (CRAFT_RECIPES[id] && (CRAFT_RECIPES[id].kind === 'armor' || CRAFT_RECIPES[id].kind === 'accessory'));
+    if (isArm) return 'armor';
+    if (m.category === 'dismantle') return 'dismantle';
+    if (m.category === 'raid' || ['ghost_coin', 'cursed_compass', 'soul_lantern_core'].includes(id)) return 'raid';
+    if (['refined', 'ore', 'wood', 'fish', 'potion', 'alchemy', 'utility', 'consumable'].includes(m.category)) return 'refined_gather';
+    return 'monster';
+  };
+  const matBuckets = { monster: [], raid: [], refined_gather: [], dismantle: [], armor: [], weapon: [] };
   for (const [id, m] of Object.entries(MATERIALS.LIST)) {
-    const note = m.questOnly ? '<span class="badge quest">Quest Only</span>' : m.category === 'alchemy' ? '<span class="badge">Alchemy Reserved</span>' : '—';
-    matBody.innerHTML += `<tr><td>${m.icon ? imgTag(m.icon, false) : `<span class="swatch" style="background:${m.col}"></span>`}<strong>${m.en}</strong></td><td><code>${id}</code></td><td><span class="badge">${m.category}</span></td><td>${note}</td></tr>`;
+    matBuckets[classifyMat(id, m)].push([id, m]);
+  }
+  const matTabWrap = document.getElementById('matTabWrap');
+  if (matTabWrap) {
+    let mtTabs = '<div class="sub-tabs" id="matSubTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">';
+    let mtPanels = '';
+    MAT_CATS.forEach((cat, idx) => {
+      const list = matBuckets[cat.key];
+      mtTabs += `<button type="button" class="sub-tab${idx === 0 ? ' active' : ''}" data-mcat="${cat.key}">${cat.short} (${list.length})</button>`;
+      let rows = '';
+      for (const [id, m] of list) {
+        const note = m.questOnly ? '<span class="badge quest">Quest Only</span>' : m.category === 'alchemy' ? '<span class="badge">Alchemy Reserved</span>' : '—';
+        rows += `<tr><td>${m.icon ? imgTag(m.icon, false) : `<span class="swatch" style="background:${m.col}"></span>`}<strong>${m.en}</strong></td><td><code>${id}</code></td><td><span class="badge">${m.category}</span></td><td>${note}</td></tr>`;
+      }
+      mtPanels += `<div class="mat-cat-panel" data-mcat="${cat.key}" style="${idx === 0 ? '' : 'display:none;'}"><h3 style="margin:6px 0 8px;">${cat.title} (${list.length})</h3><div class="tbl-wrap"><table><thead><tr><th>Name (with PNG)</th><th>ID</th><th>Category</th><th>Notes</th></tr></thead><tbody>${rows || '<tr><td colspan="4">—</td></tr>'}</tbody></table></div></div>`;
+    });
+    mtTabs += '</div>';
+    matTabWrap.innerHTML = mtTabs + mtPanels;
+    matTabWrap.querySelectorAll('#matSubTabs .sub-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.mcat;
+        matTabWrap.querySelectorAll('#matSubTabs .sub-tab').forEach(b => b.classList.toggle('active', b === btn));
+        matTabWrap.querySelectorAll('.mat-cat-panel').forEach(p => { p.style.display = (p.dataset.mcat === k) ? '' : 'none'; });
+      });
+    });
   }
 
   // 5. Raids & Bosses
