@@ -508,7 +508,7 @@ const CRAFTING = (() => {
             if (have < 2) { floater(hero.x, hero.y - 24, 'NEED 2X ' + w1.nameEn + ' (' + have + ')', PAL.hp); return true; }
           }
           if (!hero.gear) hero.gear = { weapon: null, offhand: null, grip: '1h', head: null, body: null, legs: null, accessory: null, potion: null };
-          hero.gear.weapon = w1.id; hero.gear.offhand = null; hero.gear.grip = 'dual';
+          hero.gear.weapon = w1.id; hero.gear.offhand = w1.id; hero.gear.grip = 'dual';
         } else {
           for (const wi of [w1, w2]) {
             if (!wi.free) {
@@ -556,7 +556,7 @@ const CRAFTING = (() => {
 
     if (!hero.gear) hero.gear = { weapon: null, offhand: null, grip: '1h', head: null, body: null, legs: null, accessory: null, potion: null };
     hero.gear.weapon = w.id;
-    hero.gear.offhand = null;
+    hero.gear.offhand = (grip === 'dual') ? w.id : null;
     hero.gear.grip = grip;
     if (w.baseType && WEAPONS[w.baseType] && hero.weapon !== w.baseType) {
       hero.weapon = w.baseType;

@@ -769,11 +769,13 @@ function renderBagTab() {
     const cmd = '!equip ' + id;
     const clickAttr = isWeapon ? `clickWeaponCard('${esc(id)}', ${Number(qty) || 1})` : `copyCmd('${esc(cmd)}')`;
     const borderCss = isPicked ? 'border-color:#f5c26b;box-shadow:0 0 0 1px #f5c26b;' : (dualBlocked ? 'opacity:0.45;border-color:rgba(248,113,113,0.4);' : (isEq ? 'border-color:rgba(74,222,128,0.65);' : ''));
+    const canDualSame = isWeapon && isWeaponDualOk(id) && ((Number(qty) || 0) >= 2 || (typeof CRAFTING !== 'undefined' && CRAFTING.WEAPON_ITEMS && CRAFTING.WEAPON_ITEMS[id] && CRAFTING.WEAPON_ITEMS[id].free));
+    const dualQuickBtn = canDualSame ? `<button class="cmd-pill" style="padding:1px 6px;font-size:10px;margin-left:4px;border-color:rgba(245,194,107,0.65);color:#fde047;" onclick="event.stopPropagation();copyCmd('!equip 2 ${esc(id)}')" title="One-click Dual-Wield x2">Dual ×2</button>` : '';
     return `<div class="item-card" style="${borderCss}cursor:${dualBlocked ? 'not-allowed' : 'pointer'};" onclick="${clickAttr}" title="${dualBlocked ? 'Cannot dual-wield this weapon type' : (isWeapon ? 'Click to equip weapon' : 'Click to run/copy ' + esc(cmd))}">
       ${m.icon ? `<img src="${esc(m.icon)}" alt="">` : `<div class="pixel-icon" style="display:flex;align-items:center;justify-content:center;font-size:14px;">⚔️</div>`}
       <div class="item-meta">
         <div class="item-name" title="${esc(m.name)}">${esc(m.name)}</div>
-        <div class="item-sub">${dualBlocked ? `<span style="color:#f87171;font-weight:700;">🚫 No Dual</span> · x${qty}` : (isPicked ? `<span style="color:var(--gold);font-weight:700;">LEFT HAND (Click again = ×2) · x${qty}</span>` : (isEq ? `<span style="color:var(--green);font-weight:700;">EQUIPPED</span> <span style="color:var(--gold);font-weight:700;">x${qty}</span>` : `<span style="color:var(--muted);">x${qty}</span>`))}</div>
+        <div class="item-sub">${dualBlocked ? `<span style="color:#f87171;font-weight:700;">🚫 No Dual</span> · x${qty}` : (isPicked ? `<span style="color:var(--gold);font-weight:700;">LEFT HAND (Click again = ×2) · x${qty}</span>` : (isEq ? `<span style="color:var(--green);font-weight:700;">EQUIPPED</span> <span style="color:var(--gold);font-weight:700;">x${qty}</span>` : `<span style="color:var(--muted);">x${qty}</span>`))}${dualQuickBtn}</div>
       </div>
     </div>`;
   }).join('') + `</div>` : `<div style="color:var(--muted);font-size:13px;padding:6px 0 12px;">${emptyTxt}</div>`;
