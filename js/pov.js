@@ -522,9 +522,18 @@ window.POV_VIEW = (() => {
     ctx.scale(sc, sc);
     ctx.translate(-cx, -cy);
 
-    // 1) Map background
-    if (mapImg) {
-      ctx.drawImage(mapImg, mapCfg.x, mapCfg.y, mapCfg.w, mapCfg.h);
+    // 1) Map background (viewport-cropped 9-arg drawImage to prevent >8192px GPU stalls on 3955px world map!)
+    if (mapImg && mapImg.naturalWidth > 0) {
+      const halfW = (W * 0.5) / sc + 24, halfH = (H * 0.5) / sc + 24;
+      const vx0 = Math.max(mapCfg.x, cx - halfW), vy0 = Math.max(mapCfg.y, cy - halfH);
+      const vx1 = Math.min(mapCfg.x + mapCfg.w, cx + halfW), vy1 = Math.min(mapCfg.y + mapCfg.h, cy + halfH);
+      if (vx1 > vx0 && vy1 > vy0) {
+        const sx = ((vx0 - mapCfg.x) / mapCfg.w) * mapImg.naturalWidth;
+        const sy = ((vy0 - mapCfg.y) / mapCfg.h) * mapImg.naturalHeight;
+        const sw = ((vx1 - vx0) / mapCfg.w) * mapImg.naturalWidth;
+        const sh = ((vy1 - vy0) / mapCfg.h) * mapImg.naturalHeight;
+        ctx.drawImage(mapImg, sx, sy, sw, sh, vx0, vy0, vx1 - vx0, vy1 - vy0);
+      }
     } else {
       ctx.fillStyle = '#111827';
       ctx.fillRect(mapCfg.x, mapCfg.y, mapCfg.w, mapCfg.h);
