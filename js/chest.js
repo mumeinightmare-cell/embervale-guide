@@ -119,8 +119,9 @@ const CHEST = (() => {
         { id: 'sea_ore',           name: 'SEA ORE',           qty: [2, 4], weight: 10, rarity: 'RARE',   col: '#67e8f9' },
       ],
       extraDrops: [
-        { id: 'extra_raid_1',      name: 'EXTRA RAID ×1',     qty: [1, 1], chance: 0.03, rarity: 'TICKET', col: '#ffe066', isRaidTicket: 1 },
-        { id: 'extra_raid_2',      name: 'EXTRA RAID ×2',     qty: [1, 1], chance: 0.01, rarity: 'TICKET', col: '#ff9d47', isRaidTicket: 2 },
+        { id: 'spectral_captain_coat', name: 'SPECTRAL CAPTAIN COAT', qty: [1, 1], chance: 0.02, rarity: 'EPIC', col: '#2dd4bf' },
+        { id: 'extra_raid_1',          name: 'EXTRA RAID ×1',         qty: [1, 1], chance: 0.03, rarity: 'TICKET', col: '#ffe066', isRaidTicket: 1 },
+        { id: 'extra_raid_2',          name: 'EXTRA RAID ×2',         qty: [1, 1], chance: 0.01, rarity: 'TICKET', col: '#ff9d47', isRaidTicket: 2 },
       ],
     },
   };

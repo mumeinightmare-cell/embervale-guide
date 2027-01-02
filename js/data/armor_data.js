@@ -129,6 +129,25 @@ const GAME_ARMOR_ITEMS = {
       slot: 'legs', set: 'spirit_treant', tier: 9, gearTier: 'T4', reqLvl: 58, icon: 'assets/armors/legs/legs_spirit_treant.png',
       bonus: { hp: 165, def: 82 }, moveSpdMult: 1.10, lowHpHealPct: 0.15, lowHpHealCd: 45,
     },
+    // ---- Ghost Captain Raid (Lv.60, 2-6P) Armor Set: Spectral Captain (T4) ----
+    spectral_captain_helm: {
+      nameZh: '冥艦船長三角帽', nameEn: 'SPECTRAL CAPTAIN TRICORNE',
+      aliases: ['冥艦船長三角帽', '船長三角帽', '三角帽', 'spectral captain helm', 'spectral_captain_helm'],
+      slot: 'head', set: 'spectral_captain', tier: 10, gearTier: 'T4', reqLvl: 60, icon: 'assets/armors/head/head_spectral_captain.png',
+      bonus: { hp: 210, def: 75 }, adaptiveTopStats: true, // Main+Sub +2 (or top-3 tie +1 each)
+    },
+    spectral_captain_coat: {
+      nameZh: '冥艦船長大衣', nameEn: 'SPECTRAL CAPTAIN COAT',
+      aliases: ['冥艦船長大衣', '船長大衣', '大衣', 'spectral captain coat', 'spectral_captain_coat'],
+      slot: 'body', set: 'spectral_captain', tier: 10, gearTier: 'T4', reqLvl: 60, icon: 'assets/armors/body/body_spectral_captain.png',
+      bonus: { hp: 310, def: 113 }, hastePct: 0.05, basicAtkBonus: 0.15,
+    },
+    spectral_captain_legs: {
+      nameZh: '冥艦船長長靴', nameEn: 'SPECTRAL CAPTAIN BOOTS',
+      aliases: ['冥艦船長長靴', '船長長靴', '長靴', 'spectral captain legs', 'spectral captain boots', 'spectral_captain_legs'],
+      slot: 'legs', set: 'spectral_captain', tier: 10, gearTier: 'T4', reqLvl: 60, icon: 'assets/armors/legs/legs_spectral_captain.png',
+      bonus: { hp: 230, def: 80 }, moveSpeedBonus: 0.20, dotDmgRed: 0.30,
+    },
   };
 
   // ---------- Armor Set Definitions ----------
@@ -148,6 +167,8 @@ const GAME_SET_BONUSES = {
     magma_scale:      { reqPieces: 2, burnRes: 0.40, magmaPrimeHits: 5, name: 'MAGMA SCALE 2PC (-40% BURN DMG & 5TH HIT PRIMES 3S BURN+6S WOUND)' },
     sea_ore:          { reqPieces: 2, seaOreMissChance: 0.075, debuffDurMult: 0.55, name: 'SEA ORE 2PC (7.5% ENEMY MISS & -45% DEBUFF TIMER)' },
     sea_lord:         { reqPieces: 2, seaLordAuraStack: true, name: 'SEA LORD 2PC (STACKING -5% ATK/DEF/ASPD AURA; -1% ON BOSS)' },
+    spectral_captain: { reqPieces: 2, pirateFrenzySet: true, name: 'SPECTRAL CAPTAIN 2PC (PIRATE FRENZY +3% ASPD/HIT UP TO +15%)' },
+    spectral_captain_3pc: { reqPieces: 3, phantomShroudSet: true, bossBasicBonus: 0.12, name: 'SPECTRAL CAPTAIN 3PC (PHANTOM SHROUD CC BLOCK 20S CD & +12% BOSS BASIC DMG)' },
   };
 
   // ---------- Crafting Recipes (loaded from dedicated js/recipes.js) ----------

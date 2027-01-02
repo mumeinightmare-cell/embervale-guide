@@ -431,10 +431,11 @@ const LOOT = (() => {
     ghost_captain_mord: {
       gold: [750, 1100],
       drops: [
-        { id: 'ghost_coin',        chance: 1.00, qty: [3, 3] },
-        { id: 'cursed_compass',    chance: 0.12, qty: [1, 1] },
-        { id: 'soul_lantern_core', chance: 0.06, qty: [1, 1] },
-        { id: 'purifying_ember',   chance: 0.08, qty: [1, 1] },
+        { id: 'ghost_coin',            chance: 1.00, qty: [3, 3] },
+        { id: 'cursed_compass',        chance: 0.12, qty: [1, 1] },
+        { id: 'soul_lantern_core',     chance: 0.06, qty: [1, 1] },
+        { id: 'purifying_ember',       chance: 0.08, qty: [1, 1] },
+        { id: 'ghost_captain_cutlass', chance: 0.01, qty: [1, 1] },
       ],
     },
     // Grove World Boss (Lv.56 Ancient World Treant): 100% 3~5 Ancient Spirit Wood split evenly + Soul/Spirit Treant Set/Luck Charm

@@ -168,10 +168,20 @@ const MATERIALS = (() => {
     ancient_treant_legs:      { zh: '古樹護腿',     en: 'ANCIENT TREANT LEGS',      category: 'armor',     col: '#86efac', icon: 'assets/armors/legs/legs_ancient_treant.png' },
     grove_luck_charm:         { zh: '森靈四葉草護符', en: 'GROVE LUCK CHARM',       category: 'accessory', col: '#4ade80', icon: 'assets/accessories/grove_luck_charm.png' },
     murloc_cloak:             { zh: '魚人斗篷',     en: 'MURLOC CLOAK',             category: 'accessory', col: '#38bdf8', icon: 'assets/accessories/murloc_cloak.png' },
-    // Ghost Captain Raid Materials (幽靈船長副本素材)
+    // Ghost Captain Raid Materials & Gear (幽靈船長副本素材與裝備)
     ghost_coin:               { zh: '冥界金幣',     en: 'GHOST COIN',               category: 'boss',      col: '#2dd4bf', icon: 'assets/materials/ghost_coin.png' },
     cursed_compass:           { zh: '詛咒羅盤',     en: 'CURSED COMPASS',           category: 'boss',      col: '#f59e0b', icon: 'assets/materials/cursed_compass.png' },
     soul_lantern_core:        { zh: '靈魂燈核',     en: 'SOUL LANTERN CORE',        category: 'boss',      col: '#22d3ee', icon: 'assets/materials/soul_lantern_core.png' },
+    eternal_north_compass:    { zh: '永北羅盤',     en: 'ETERNAL NORTH COMPASS',    category: 'refined',   col: '#38bdf8', icon: 'assets/materials/eternal_north_compass.png' },
+    mechanical_part:          { zh: '機械部份',     en: 'MECHANICAL PART',          category: 'refined',   col: '#94a3b8', icon: 'assets/materials/mechanical_part.png' },
+    premium_tech_leather:     { zh: '優質科技皮',   en: 'PREMIUM TECH LEATHER',     category: 'refined',   col: '#c084fc', icon: 'assets/materials/premium_tech_leather.png' },
+    ghost_captain_cutlass:    { zh: '幽靈船長彎刀', en: 'GHOST CAPTAIN CUTLASS',    category: 'weapon',    col: '#2dd4bf', icon: 'assets/weapons/1h/1h_ghost_captain_cutlass.png' },
+    cursed_flintlock:         { zh: '詛咒火槍',     en: 'CURSED FLINTLOCK',         category: 'weapon',    col: '#38bdf8', icon: 'assets/weapons/1h/1h_cursed_flintlock.png' },
+    soul_lantern_staff:       { zh: '索魂提燈',     en: 'SOUL LANTERN STAFF',       category: 'weapon',    col: '#22d3ee', icon: 'assets/weapons/staff/staff_soul_lantern.png' },
+    spectral_captain_helm:    { zh: '冥艦船長三角帽', en: 'SPECTRAL CAPTAIN TRICORNE', category: 'armor',  col: '#2dd4bf', icon: 'assets/armors/head/head_spectral_captain.png' },
+    spectral_captain_coat:    { zh: '冥艦船長大衣', en: 'SPECTRAL CAPTAIN COAT',    category: 'armor',     col: '#2dd4bf', icon: 'assets/armors/body/body_spectral_captain.png' },
+    spectral_captain_legs:    { zh: '冥艦船長長靴', en: 'SPECTRAL CAPTAIN BOOTS',   category: 'armor',     col: '#2dd4bf', icon: 'assets/armors/legs/legs_spectral_captain.png' },
+    cursed_compass_charm:     { zh: '黑鬍子的詛咒羅盤', en: "BLACKBEARD'S CURSED COMPASS", category: 'accessory', col: '#f59e0b', icon: 'assets/accessories/cursed_compass_charm.png' },
   };
 
   function get(id) { return LIST[id] || null; }

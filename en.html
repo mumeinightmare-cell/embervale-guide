@@ -689,6 +689,7 @@
     magma_scale: '★ Magma Scale 2pc Set: -40% Burn Damage taken + every 5th attack primes the next hit to inflict 3s Burn + 6s Grievous Wound',
     sea_ore: '★ Sea Ore 2pc Set: 7.5% chance for enemy attacks to MISS + -45% debuff duration',
     sea_lord: '★ Sea Lord 2pc Set: Stacking -5% ATK/DEF/ASPD aura on attack/hit (-1% on Boss; stops if Boss clears debuffs)',
+    spectral_captain: '★ Spectral Captain 2pc Set: Basic hits stack Pirate Frenzy (+3% ASPD/stack up to +15%, 4s decay) | 3pc Set: Phantom Shroud blocks 1 CC/KB on combat start (20s CD) + +12% Basic ATK DMG vs Bosses',
   };
   const SLOT_ORD = { head: 1, body: 2, legs: 3, accessory: 4 };
   const allArmors = [];
@@ -717,6 +718,7 @@
     { title: '🌊 Abyssal Sea: Sea Lord Set (Lv.57 · T4)', setKey: 'sea_lord', filter: a => a.set === 'sea_lord' },
     { title: '🌊 Abyssal Sea: Drop Armor Pieces (Lv.52 – Lv.55)', setKey: null, sortByLvl: true, filter: a => ['murloc_chainmail','murloc_heavy_armor','priest_cloak','abyssal_robe'].includes(a.id) },
     { title: '👑 Grove World Boss: Spirit Treant Set (Lv.58 · T4)', setKey: 'spirit_treant', filter: a => a.set === 'spirit_treant' },
+    { title: "🏴‍☠️ Ghost Captain Raid: Spectral Captain Set (Lv.60 · T4)", setKey: 'spectral_captain', filter: a => a.set === 'spectral_captain' },
   ];
   const armorCatWrap = document.getElementById('armorCatWrap');
   for (const grp of ARMOR_GROUPS) {

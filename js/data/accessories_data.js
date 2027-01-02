@@ -79,7 +79,7 @@ const GAME_ACCESSORY_ITEMS = {
     heart_emblem: {
       nameZh: '心臟徽章', nameEn: 'HEART EMBLEM',
       aliases: ['心臟徽章', 'heart emblem', 'heart_emblem'],
-      slot: 'accessory', gearTier: 'T4', icon: 'assets/accessories/heart_emblem.png',
+      slot: 'accessory', icon: 'assets/accessories/heart_emblem.png',
       onHitHealPct: 0.01,
       dropLocation: '深淵海域合成（屬性水晶×20 + 深淵海怪之心×1 + 雷核×1 + 黑曜神核×2 + 熔岩鰻心臟×1 + 酋長徽章×2 + 75,000G）',
       dropLocationEn: 'Abyssal Sea Craft (Elemental Crystal ×20 + Abyssal Heart ×1 + Thunder Core ×1 + Obsidian Core ×2 + Lava Eel Heart ×1 + Warlord Crest ×2 + 75,000G)',
@@ -87,7 +87,7 @@ const GAME_ACCESSORY_ITEMS = {
     grove_luck_charm: {
       nameZh: '森靈四葉草護符', nameEn: 'GROVE LUCK CHARM',
       aliases: ['森靈四葉草護符', '四葉草護符', '森靈護符', 'grove luck charm', 'grove_luck_charm'],
-      slot: 'accessory', gearTier: 'T4', icon: 'assets/accessories/grove_luck_charm.png',
+      slot: 'accessory', icon: 'assets/accessories/grove_luck_charm.png',
       bonus: { str: 2, dex: 2, mag: 2, fth: 2 },
       luckDropChance: 0.03, // +3% Luck: multiplicative drop chance & 3% independent +1 drop qty!
       dropLocation: '古樹樹精林野外 Boss「遠古森靈巨樹 (Lv.56)」— 0.05% 極稀有掉落',
@@ -96,10 +96,20 @@ const GAME_ACCESSORY_ITEMS = {
     murloc_cloak: {
       nameZh: '魚人斗篷', nameEn: 'MURLOC CLOAK',
       aliases: ['魚人斗篷', 'murloc cloak', 'murloc_cloak'],
-      slot: 'accessory', gearTier: 'T3', icon: 'assets/accessories/murloc_cloak.png',
+      slot: 'accessory', icon: 'assets/accessories/murloc_cloak.png',
       bonus: { dex: 5 },
       murlocDmgRed: 0.25, // -25% damage taken from Murloc / Sea enemies
       dropLocation: '深淵海域合成（迷彩布料×5 + 深海鱗片×45 + 海礦石×5 + 潮汐珍珠粉末×5 + 18,000G）',
       dropLocationEn: 'Abyssal Sea Craft (Camo Cloth ×5 + Abyssal Scale ×45 + Sea Ore ×5 + Tidal Pearl Powder ×5 + 18,000G)',
+    },
+    cursed_compass_charm: {
+      nameZh: '黑鬍子的詛咒羅盤', nameEn: "BLACKBEARD'S CURSED COMPASS",
+      aliases: ['黑鬍子的詛咒羅盤', '詛咒羅盤飾品', 'cursed compass charm', 'cursed_compass_charm'],
+      slot: 'accessory', icon: 'assets/accessories/cursed_compass_charm.png',
+      bonus: { str: 3, dex: 3, mag: 3, fth: 3 },
+      citrusCleanseCd: 45, // When active debuffs >= 2: heal 8% Max HP + cleanse ALL debuffs (45s CD)
+      citrusHealPct: 0.08,
+      dropLocation: '幽靈船長副本合成（詛咒羅盤×8 + 靈魂燈核×3 + 冥界金幣×30 + 屬性水晶×10 + 90,000G）',
+      dropLocationEn: 'Ghost Captain Raid Craft (Cursed Compass ×8 + Soul Lantern Core ×3 + Ghost Coin ×30 + Elemental Crystal ×10 + 90,000G)',
     },
   };

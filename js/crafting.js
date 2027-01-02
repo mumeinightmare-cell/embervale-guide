@@ -658,7 +658,14 @@ const CRAFTING = (() => {
       stat: item.stat,
       base: baseAtk,
       mult: item.mult,
+      dexMult: item.dexMult || 0,
       magMult: item.magMult || 0,
+      allStatMult: item.allStatMult || 0,
+      armorPen: sealed ? 0 : (item.armorPen || 0),
+      weaponClass: item.weaponClass || item.baseType,
+      ghostCutlass5thShot: sealed ? false : !!item.ghostCutlass5thShot,
+      fullSalvoCd: sealed ? 0 : (item.fullSalvoCd || 0),
+      soulLanternEffect: sealed ? false : !!item.soulLanternEffect,
       spd: item.spd,
       range: item.range,
       defDr,
@@ -699,7 +706,7 @@ const CRAFTING = (() => {
 
   /** Total armor/gear/accessory stat bonuses + active set bonuses + boss-race damage bonuses (effects never scale down in Lv-sync!). */
   function gearBonus(hero) {
-    const out = { atk: 0, def: 0, hp: 0, str: 0, dex: 0, mag: 0, fth: 0, dr: 0, cdrBonus: 0, skillDmgBonus: 0, hitDashPx: 0, poisonOnHit: 0, firstStrikeMult: 1.0, healMult: 1.0, regenPct: 0, onHitFlatHeal: 0, onHitHealPct: 0, healGrantDrPct: 0, debuffCleanseExceed2Cd: 0, lowHpShieldPct: 0, lowHpShieldCd: 60, mainStatMult: 1.0, captainTeamAura: false, saplingAuraSet: false, thornReflect: 0, meleeRootChance: 0, meleeRootDur: 0, rangedBlockChance: 0, crystalOverload: false, burnRes: 0, magmaPrimeHits: 0, seaOreMissChance: 0, debuffDurMult: 1.0, magDefShredOnHit: 0, seaLordAuraStack: false, moveSpeedBonus: 0, fireTerrainImmune: false, scorchMarkOnHit: false, retaliateBurnVuln: null, raceDmg: {} };
+    const out = { atk: 0, def: 0, hp: 0, str: 0, dex: 0, mag: 0, fth: 0, dr: 0, cdrBonus: 0, skillDmgBonus: 0, hitDashPx: 0, poisonOnHit: 0, firstStrikeMult: 1.0, healMult: 1.0, regenPct: 0, onHitFlatHeal: 0, onHitHealPct: 0, healGrantDrPct: 0, debuffCleanseExceed2Cd: 0, citrusCleanseCd: 0, citrusHealPct: 0, lowHpShieldPct: 0, lowHpShieldCd: 60, mainStatMult: 1.0, captainTeamAura: false, saplingAuraSet: false, thornReflect: 0, meleeRootChance: 0, meleeRootDur: 0, rangedBlockChance: 0, crystalOverload: false, burnRes: 0, magmaPrimeHits: 0, seaOreMissChance: 0, debuffDurMult: 1.0, magDefShredOnHit: 0, seaLordAuraStack: false, moveSpeedBonus: 0, hastePct: 0, basicAtkBonus: 0, dotDmgRed: 0, pirateFrenzySet: false, phantomShroudSet: false, bossBasicBonus: 0, fireTerrainImmune: false, scorchMarkOnHit: false, retaliateBurnVuln: null, raceDmg: {} };
     if (!hero || !hero.gear) return out;
     if ((hero.coolingTonicT || 0) > 0) out.def += 25;
     // Flat DEF & stat bonuses from equipped weapon / shield (e.g. Sea Ore Shield +25 DEF, Rune Dagger +8 MAG)
@@ -732,6 +739,20 @@ const CRAFTING = (() => {
         out.mag += r.bonus.mag || 0;
         out.fth += r.bonus.fth || 0;
       }
+      if (r.adaptiveTopStats && hero && hero.stats) {
+        // Spectral Captain Tricorne: Main Stat + Sub Stat +2; if top 3 stats have equal points, all 3 stats +1!
+        const bs = (hero._preSync && hero._preSync.stats) ? hero._preSync.stats : hero.stats;
+        const ranked = ['str', 'dex', 'mag', 'fth'].map(k => ({ k, v: bs[k] || 5 })).sort((a, b) => b.v - a.v);
+        if (ranked[0].v === ranked[1].v && ranked[1].v === ranked[2].v) {
+          out[ranked[0].k] += 1; out[ranked[1].k] += 1; out[ranked[2].k] += 1;
+        } else {
+          out[ranked[0].k] += 2; out[ranked[1].k] += 2;
+        }
+      }
+      if (r.hastePct) out.hastePct += r.hastePct;
+      if (r.basicAtkBonus) out.basicAtkBonus += r.basicAtkBonus;
+      if (r.dotDmgRed) out.dotDmgRed = Math.max(out.dotDmgRed, r.dotDmgRed);
+      if (r.citrusCleanseCd) { out.citrusCleanseCd = out.citrusCleanseCd > 0 ? Math.min(out.citrusCleanseCd, r.citrusCleanseCd) : r.citrusCleanseCd; out.citrusHealPct = Math.max(out.citrusHealPct, r.citrusHealPct || 0.08); }
       if (r.dr) out.dr += r.dr;
       if (r.cdrBonus) out.cdrBonus += r.cdrBonus;
       if (r.skillDmgBonus) out.skillDmgBonus += r.skillDmgBonus;
@@ -784,6 +805,9 @@ const CRAFTING = (() => {
         if (sb.skillReflectPct) out.skillReflectPct = Math.max(out.skillReflectPct || 0, sb.skillReflectPct);
         if (sb.purifiedSaplingAura) { out.saplingAuraSet = true; out.purifiedSaplingAura = Math.max(out.purifiedSaplingAura || 0, sb.purifiedSaplingAura); }
         if (sb.defShredRes) out.defShredRes = Math.max(out.defShredRes || 0, sb.defShredRes);
+        if (sb.pirateFrenzySet) out.pirateFrenzySet = true;
+        if (sb.phantomShroudSet) out.phantomShroudSet = true;
+        if (sb.bossBasicBonus) out.bossBasicBonus += sb.bossBasicBonus;
       }
     }
     return out;

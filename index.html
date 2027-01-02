@@ -766,6 +766,7 @@
     magma_scale: '★ 熔岩鱗甲 2 件套：灼燒傷害減免 40% ＋ 每 5 次攻擊後，下一次攻擊附帶 3 秒灼燒＋6 秒重創（回復減半）',
     sea_ore: '★ 海礦套裝 2 件套：7.5% 令敵人攻擊 MISS ＋ 玩家所有 Debuff 持續時間 -45%',
     sea_lord: '★ 深海領主 2 件套：攻擊目標／被攻擊時，對對方施加可疊層光環（-5% 攻傷／防禦／攻速；對 Boss 改為 -1%，Boss 清除負面後不再施加）',
+    spectral_captain: '★ 冥艦船長 2 件套：普攻命中疊加「海盜狂熱」（每層 +3% 攻速，最高 5 層＝+15%，4 秒重置）｜3 件套：進戰獲得幽靈護幕（抵擋 1 次控制／擊退，20s CD）＋對 Boss 普攻傷害 +12%',
   };
   const SLOT_ZH = { head: '頭盔', body: '上身', legs: '下身', accessory: '飾品' };
   const SLOT_ORD = { head: 1, body: 2, legs: 3, accessory: 4 };
@@ -795,6 +796,7 @@
     { title: '🌊 深淵海域：深海領主套裝（Lv.57・T4）', setKey: 'sea_lord', filter: a => a.set === 'sea_lord' },
     { title: '🌊 深淵海域：海區散件防具（Lv.52 – Lv.55）', setKey: null, sortByLvl: true, filter: a => ['murloc_chainmail','murloc_heavy_armor','priest_cloak','abyssal_robe'].includes(a.id) },
     { title: '👑 古樹野王：靈樹套裝（Lv.58・T4）', setKey: 'spirit_treant', filter: a => a.set === 'spirit_treant' },
+    { title: '🏴‍☠️ 幽靈船長副本：冥艦船長套裝（Lv.60・T4）', setKey: 'spectral_captain', filter: a => a.set === 'spectral_captain' },
   ];
   const armorCatWrap = document.getElementById('armorCatWrap');
   for (const grp of ARMOR_GROUPS) {
