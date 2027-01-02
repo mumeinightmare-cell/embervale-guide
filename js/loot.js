@@ -439,6 +439,51 @@ const LOOT = (() => {
         { id: 'cursed_compass_charm',  chance: 0.0025, qty: [1, 1] },
       ],
     },
+    // Plague Mire (毒霧遺址, Lv.54-60 — Reserved until map opens)
+    wraith: {
+      gold: [75, 110],
+      drops: [
+        { id: 'soul_remnant',       chance: 0.45,   qty: [1, 1] },
+        { id: 'toxic_mist_essence', chance: 0.25,   qty: [1, 1] },
+        { id: 'soul_devour_ring',   chance: 0.0009, qty: [1, 1] },
+      ],
+    },
+    banshee: {
+      gold: [85, 120],
+      drops: [
+        { id: 'soul_remnant',         chance: 0.45,  qty: [1, 1] },
+        { id: 'banshee_wail_crystal', chance: 0.15,  qty: [1, 1] },
+        { id: 'shadow_cloth',         chance: 0.05,  qty: [1, 1] },
+        { id: 'banshee_staff',        chance: 0.007, qty: [1, 1] },
+      ],
+    },
+    specter: {
+      gold: [85, 120],
+      drops: [
+        { id: 'toxic_mist_essence',   chance: 0.40,  qty: [1, 1] },
+        { id: 'shadow_cloth',         chance: 0.15,  qty: [1, 1] },
+        { id: 'plague_shadow_dagger', chance: 0.012, qty: [1, 1] },
+      ],
+    },
+    death_knight: {
+      gold: [200, 280],
+      drops: [
+        { id: 'necrotic_black_iron', chance: 0.65,  qty: [1, 1] },
+        { id: 'toxic_mist_essence',  chance: 0.50,  qty: [2, 2] },
+        { id: 'death_knight_shield', chance: 0.025, qty: [1, 1] },
+        { id: 'plague_undead_body',  chance: 0.015, qty: [1, 1] },
+      ],
+    },
+    headless_swordsman: {
+      gold: [750, 1050],
+      drops: [
+        { id: 'headless_soul_shard',  chance: 0.10,  qty: [1, 1] },
+        { id: 'necrotic_black_iron',  chance: 1.00,  qty: [3, 3] },
+        { id: 'headless_greatsword',  chance: 0.01,  qty: [1, 1] },
+        { id: 'headless_knight_helm', chance: 0.008, qty: [1, 1] },
+        { id: 'plague_ward_charm',    chance: 0.003, qty: [1, 1] },
+      ],
+    },
     // Grove World Boss (Lv.56 Ancient World Treant): 100% 3~5 Ancient Spirit Wood split evenly + Soul/Spirit Treant Set/Luck Charm
     ancient_world_treant: {
       gold: [650, 950],

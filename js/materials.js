@@ -182,6 +182,24 @@ const MATERIALS = (() => {
     spectral_captain_coat:    { zh: '冥艦船長大衣', en: 'SPECTRAL CAPTAIN COAT',    category: 'armor',     col: '#2dd4bf', icon: 'assets/armors/body/body_spectral_captain.png' },
     spectral_captain_legs:    { zh: '冥艦船長長靴', en: 'SPECTRAL CAPTAIN BOOTS',   category: 'armor',     col: '#2dd4bf', icon: 'assets/armors/legs/legs_spectral_captain.png' },
     cursed_compass_charm:     { zh: '指向未知大陸的羅盤', en: 'COMPASS TO UNCHARTED LANDS', category: 'accessory', col: '#f59e0b', icon: 'assets/accessories/cursed_compass_charm.png' },
+    // Plague Mire (毒霧遺址, Lv.54-60 — Reserved until map opens)
+    soul_remnant:             { zh: '靈魂殘渣',     en: 'SOUL REMNANT',             category: 'monster',   col: '#34d399', icon: 'assets/materials/soul_remnant.png' },
+    toxic_mist_essence:       { zh: '毒霧精華',     en: 'TOXIC MIST ESSENCE',       category: 'monster',   col: '#4ade80', icon: 'assets/materials/toxic_mist_essence.png' },
+    banshee_wail_crystal:     { zh: '女妖哀嚎結晶', en: 'BANSHEE WAIL CRYSTAL',     category: 'monster',   col: '#86efac', icon: 'assets/materials/banshee_wail_crystal.png' },
+    shadow_cloth:             { zh: '暗影布片',     en: 'SHADOW CLOTH',             category: 'monster',   col: '#a855f7', icon: 'assets/materials/shadow_cloth.png' },
+    necrotic_black_iron:      { zh: '死靈黑鐵',     en: 'NECROTIC BLACK IRON',      category: 'monster',   col: '#94a3b8', icon: 'assets/materials/necrotic_black_iron.png' },
+    headless_soul_shard:      { zh: '無頭劍士靈魂碑片', en: 'HEADLESS SOUL SHARD',  category: 'boss',      col: '#10b981', icon: 'assets/materials/headless_soul_shard.png' },
+    plague_shadow_dagger:     { zh: '劇毒影刃',     en: 'PLAGUE SHADOW DAGGER',     category: 'weapon',    col: '#4ade80', icon: 'assets/weapons/1h/1h_plague_shadow_dagger.png' },
+    banshee_staff:            { zh: '女妖魔導杖',   en: 'BANSHEE MAGE STAFF',       category: 'weapon',    col: '#86efac', icon: 'assets/weapons/staff/staff_banshee.png' },
+    headless_greatsword:      { zh: '斬首幽魂巨劍', en: 'HEADLESS GREATSWORD',      category: 'weapon',    col: '#10b981', icon: 'assets/weapons/2h/2h_headless_greatsword.png' },
+    death_knight_shield:      { zh: '死靈騎士骨盾', en: 'DEATH KNIGHT BONE SHIELD', category: 'weapon',    col: '#cbd5e1', icon: 'assets/weapons/shield/shield_death_knight.png' },
+    plague_undead_helm:       { zh: '毒霧亡靈頭盔', en: 'PLAGUE UNDEAD HELM',       category: 'armor',     col: '#4ade80', icon: 'assets/armors/head/head_plague_undead.png' },
+    plague_undead_body:       { zh: '毒霧亡靈胸甲', en: 'PLAGUE UNDEAD CHEST',      category: 'armor',     col: '#4ade80', icon: 'assets/armors/body/body_plague_undead.png' },
+    plague_undead_legs:       { zh: '毒霧亡靈護腿', en: 'PLAGUE UNDEAD LEGS',       category: 'armor',     col: '#4ade80', icon: 'assets/armors/legs/legs_plague_undead.png' },
+    headless_knight_helm:     { zh: '無頭騎士頭盔', en: 'HEADLESS KNIGHT HELM',     category: 'armor',     col: '#10b981', icon: 'assets/armors/head/head_headless_knight.png' },
+    plague_ward_charm:        { zh: '毒霧抗體護符', en: 'PLAGUE WARD CHARM',        category: 'accessory', col: '#4ade80', icon: 'assets/accessories/plague_ward_charm.png' },
+    soul_devour_ring:         { zh: '噬魂指環',     en: 'SOUL DEVOURER RING',       category: 'accessory', col: '#2dd4bf', icon: 'assets/accessories/soul_devour_ring.png' },
+    black_swordsman_earring:  { zh: '黑劍士耳環',   en: 'BLACK SWORDSMAN EARRING',  category: 'accessory', col: '#f43f5e', icon: 'assets/accessories/black_swordsman_earring.png' },
   };
 
   function get(id) { return LIST[id] || null; }

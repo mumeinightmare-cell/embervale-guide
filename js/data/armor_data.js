@@ -148,6 +148,31 @@ const GAME_ARMOR_ITEMS = {
       slot: 'legs', set: 'spectral_captain', tier: 10, gearTier: 'T4', reqLvl: 60, icon: 'assets/armors/legs/legs_spectral_captain.png',
       bonus: { hp: 230, def: 80 }, moveSpeedBonus: 0.20, dotDmgRed: 0.30,
     },
+    // ---- Plague Mire (毒霧遺址, Lv.58-60 — LIVE!) ----
+    plague_undead_helm: {
+      nameZh: '毒霧亡靈頭盔', nameEn: 'PLAGUE UNDEAD HELM',
+      aliases: ['毒霧亡靈頭盔', 'plague undead helm', 'plague_undead_helm'],
+      slot: 'head', set: 'plague_undead', setGroup: 'plague_undead_3pc', tier: 9, gearTier: 'T3', reqLvl: 58, icon: 'assets/armors/head/head_plague_undead.png',
+      bonus: { hp: 190, def: 76 },
+    },
+    plague_undead_body: {
+      nameZh: '毒霧亡靈胸甲', nameEn: 'PLAGUE UNDEAD CHEST',
+      aliases: ['毒霧亡靈胸甲', '死靈重甲', 'plague undead body', 'plague undead chest', 'plague_undead_body'],
+      slot: 'body', set: 'plague_undead', setGroup: 'plague_undead_3pc', tier: 9, gearTier: 'T3', reqLvl: 58, icon: 'assets/armors/body/body_plague_undead.png',
+      bonus: { hp: 280, def: 116 },
+    },
+    plague_undead_legs: {
+      nameZh: '毒霧亡靈護腿', nameEn: 'PLAGUE UNDEAD LEGS',
+      aliases: ['毒霧亡靈護腿', 'plague undead legs', 'plague_undead_legs'],
+      slot: 'legs', set: 'plague_undead', setGroup: 'plague_undead_3pc', tier: 9, gearTier: 'T3', reqLvl: 58, icon: 'assets/armors/legs/legs_plague_undead.png',
+      bonus: { hp: 210, def: 80 },
+    },
+    headless_knight_helm: {
+      nameZh: '無頭騎士頭盔', nameEn: 'HEADLESS KNIGHT HELM',
+      aliases: ['無頭騎士頭盔', 'headless knight helm', 'headless_knight_helm'],
+      slot: 'head', set: 'headless_knight', tier: 10, gearTier: 'T4', reqLvl: 60, icon: 'assets/armors/head/head_headless_knight.png',
+      bonus: { hp: 240, def: 84, str: 5 },
+    },
   };
 
   // ---------- Armor Set Definitions ----------
@@ -169,6 +194,8 @@ const GAME_SET_BONUSES = {
     sea_lord:         { reqPieces: 2, seaLordAuraStack: true, name: 'SEA LORD 2PC (STACKING -5% ATK/DEF/ASPD AURA; -1% ON BOSS)' },
     spectral_captain: { reqPieces: 2, pirateFrenzySet: true, name: 'SPECTRAL CAPTAIN 2PC (PIRATE FRENZY +3% ASPD/HIT UP TO +15%)' },
     spectral_captain_3pc: { reqPieces: 3, phantomShroudSet: true, bossBasicBonus: 0.12, name: 'SPECTRAL CAPTAIN 3PC (PHANTOM SHROUD CC BLOCK 20S CD & +12% BOSS BASIC DMG)' },
+    plague_undead:        { reqPieces: 2, bonusVsPoisonBleed: 0.12, name: 'PLAGUE UNDEAD 2PC (+12% DMG VS POISONED/BLEEDING)' },
+    plague_undead_3pc:    { reqPieces: 3, toxicTerrainImmune: true, onHitHealCut: 0.10, name: 'PLAGUE UNDEAD 3PC (TOXIC TERRAIN IMMUNE & -10% ENEMY HEAL ON HIT)' },
   };
 
   // ---------- Crafting Recipes (loaded from dedicated js/recipes.js) ----------

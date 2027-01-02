@@ -666,6 +666,12 @@ const CRAFTING = (() => {
       ghostCutlass5thShot: sealed ? false : !!item.ghostCutlass5thShot,
       fullSalvoCd: sealed ? 0 : (item.fullSalvoCd || 0),
       soulLanternEffect: sealed ? false : !!item.soulLanternEffect,
+      plagueVenomChance: sealed ? 0 : (item.plagueVenomChance || 0),
+      plagueWeakenChance: sealed ? 0 : (item.plagueWeakenChance || 0),
+      bansheeSummonSilenceChance: sealed ? 0 : (item.bansheeSummonSilenceChance || 0),
+      executeThreshold: sealed ? 0 : (item.executeThreshold || 0),
+      executeBonus: sealed ? 0 : (item.executeBonus || 0),
+      lowHpBoneShield: sealed ? false : !!item.lowHpBoneShield,
       spd: item.spd,
       range: item.range,
       defDr,
@@ -766,6 +772,11 @@ const CRAFTING = (() => {
       if (r.debuffCleanseExceed2Cd) out.debuffCleanseExceed2Cd = out.debuffCleanseExceed2Cd > 0 ? Math.min(out.debuffCleanseExceed2Cd, r.debuffCleanseExceed2Cd) : r.debuffCleanseExceed2Cd;
       if (r.lowHpShieldPct) { out.lowHpShieldPct = Math.max(out.lowHpShieldPct, r.lowHpShieldPct); out.lowHpShieldCd = r.lowHpShieldCd || 60; }
       if (r.fireTerrainImmune) out.fireTerrainImmune = true;
+      if (r.toxicTerrainImmune) out.toxicPoolImmune = true;
+      if (r.plagueDebuffDurMult) out.plagueDebuffDurMult = Math.min(out.plagueDebuffDurMult || 1.0, r.plagueDebuffDurMult);
+      if (r.executeThresholdRed) out.executeThresholdRed = Math.max(out.executeThresholdRed || 0, r.executeThresholdRed);
+      if (r.soulDevourRing) out.soulDevourRing = true;
+      if (r.blackKnightSummon) out.blackKnightSummon = true;
       if (r.scorchMarkOnHit) out.scorchMarkOnHit = true;
       if (r.retaliateBurnVuln) out.retaliateBurnVuln = r.retaliateBurnVuln;
       if (r.magDefShredOnHit) out.magDefShredOnHit = Math.max(out.magDefShredOnHit, r.magDefShredOnHit);
@@ -808,6 +819,9 @@ const CRAFTING = (() => {
         if (sb.pirateFrenzySet) out.pirateFrenzySet = true;
         if (sb.phantomShroudSet) out.phantomShroudSet = true;
         if (sb.bossBasicBonus) out.bossBasicBonus += sb.bossBasicBonus;
+        if (sb.bonusVsPoisonBleed) out.bonusVsPoisonBleed = (out.bonusVsPoisonBleed || 0) + sb.bonusVsPoisonBleed;
+        if (sb.toxicTerrainImmune) out.toxicPoolImmune = true;
+        if (sb.onHitHealCut) out.onHitHealCut = Math.max(out.onHitHealCut || 0, sb.onHitHealCut);
       }
     }
     return out;

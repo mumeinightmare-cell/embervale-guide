@@ -530,4 +530,37 @@ const CRAFT_RECIPES = {
     cost: { eternal_north_compass: 2, mechanical_part: 1, warlord_crest: 2, ghost_coin: 10, gold: 90000 },
     icon: 'assets/accessories/cursed_compass_charm.png',
   },
+
+  // ---- Plague Mire (毒霧遺址, Lv.54-60 — LIVE!) ----
+  plague_undead_helm: {
+    kind: 'armor', slot: 'head', set: 'plague_undead', setGroup: 'plague_undead_3pc', tier: 9, gearTier: 'T3', reqLvl: 58,
+    nameZh: '毒霧亡靈頭盔', nameEn: 'PLAGUE UNDEAD HELM',
+    aliases: ['毒霧亡靈頭盔', 'plague undead helm'],
+    cost: { necrotic_black_iron: 12, toxic_mist_essence: 15, shadow_cloth: 8, gold: 45000 },
+    bonus: { hp: 190, def: 76 },
+    icon: 'assets/armors/head/head_plague_undead.png',
+  },
+  plague_undead_body: {
+    kind: 'armor', slot: 'body', set: 'plague_undead', setGroup: 'plague_undead_3pc', tier: 9, gearTier: 'T3', reqLvl: 58,
+    nameZh: '毒霧亡靈胸甲', nameEn: 'PLAGUE UNDEAD CHEST',
+    aliases: ['毒霧亡靈胸甲', 'plague undead body', 'plague undead chest'],
+    cost: { necrotic_black_iron: 20, toxic_mist_essence: 25, shadow_cloth: 12, gold: 60000 },
+    bonus: { hp: 280, def: 116 },
+    icon: 'assets/armors/body/body_plague_undead.png',
+  },
+  plague_undead_legs: {
+    kind: 'armor', slot: 'legs', set: 'plague_undead', setGroup: 'plague_undead_3pc', tier: 9, gearTier: 'T3', reqLvl: 58,
+    nameZh: '毒霧亡靈護腿', nameEn: 'PLAGUE UNDEAD LEGS',
+    aliases: ['毒霧亡靈護腿', 'plague undead legs'],
+    cost: { necrotic_black_iron: 16, toxic_mist_essence: 18, shadow_cloth: 10, gold: 50000 },
+    bonus: { hp: 210, def: 80 },
+    icon: 'assets/armors/legs/legs_plague_undead.png',
+  },
+  black_swordsman_earring: {
+    kind: 'accessory', accessoryId: 'black_swordsman_earring', tier: 10,
+    nameZh: '黑劍士耳環', nameEn: 'BLACK SWORDSMAN EARRING',
+    aliases: ['黑劍士耳環', 'black swordsman earring', 'black_swordsman_earring'],
+    cost: { headless_soul_shard: 50, necrotic_black_iron: 20, shadow_cloth: 15, toxic_mist_essence: 20, gold: 100000 },
+    icon: 'assets/accessories/black_swordsman_earring.png',
+  },
 };

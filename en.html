@@ -229,10 +229,11 @@
   <section class="panel hidden" data-page-sec="world">
     <h2>🗺️ Embervale Continent Map (V2 16-Bit SNES · World Boss Locations Marked)</h2>
     <div style="position:relative;margin-bottom:14px;">
-      <img class="map-img" src="assets/maps/expanded_world_live.jpg" alt="Embervale World Map" style="display:block;margin:0;">
-      <span style="position:absolute;left:9.1%;top:14.1%;transform:translate(-15%,-50%);background:rgba(10,18,14,0.88);color:#4ade80;border:1.5px solid #4ade80;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.6);">👑 Ancient World Treant Lv.56</span>
-      <span style="position:absolute;left:57.3%;top:41.2%;transform:translate(-50%,-50%);background:rgba(20,14,8,0.88);color:#f59e0b;border:1.5px solid #f59e0b;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.6);">👑 Ore Scorpion Lv.26</span>
-      <span style="position:absolute;left:68.1%;top:21.9%;transform:translate(-50%,-50%);background:rgba(24,10,8,0.88);color:#fb923c;border:1.5px solid #fb923c;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.6);">👑 Lava Eel Lv.52 (!summon)</span>
+      <img class="map-img" src="assets/maps/expanded_world_live.jpg?v=20270102v3" alt="Embervale World Map" style="display:block;margin:0;">
+      <span style="position:absolute;left:6.2%;top:14.1%;transform:translate(-15%,-50%);background:rgba(10,18,14,0.88);color:#4ade80;border:1.5px solid #4ade80;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.6);">👑 Ancient World Treant Lv.56</span>
+      <span style="position:absolute;left:38.8%;top:41.2%;transform:translate(-50%,-50%);background:rgba(20,14,8,0.88);color:#f59e0b;border:1.5px solid #f59e0b;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.6);">👑 Ore Scorpion Lv.26</span>
+      <span style="position:absolute;left:46.1%;top:21.9%;transform:translate(-50%,-50%);background:rgba(24,10,8,0.88);color:#fb923c;border:1.5px solid #fb923c;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.6);">👑 Lava Eel Lv.52 (!summon)</span>
+      <span style="position:absolute;left:93.5%;top:44.3%;transform:translate(-85%,-50%);background:rgba(8,24,18,0.88);color:#10b981;border:1.5px solid #10b981;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.6);">👑 Headless Swordsman Lv.60</span>
     </div>
 
     <h3 style="margin-top:8px;">🩸 Blood Cult Sanctum Map (Lv.56 – Lv.62 · !blood)</h3>
@@ -255,6 +256,7 @@
       <div class="card-mini"><h4>🌋 Region 5: Obsidian Volcanic Rift (Lv.48 – Lv.54)</h4><small>Command: <code>!lava [top|mid|bot]</code> / <code>!tp lava</code>. Regional ×3 Terrain Burn (mitigate via <code>!use cooling_tonic</code>); summon Lv.54 Lava Eel via <code>!summon lava_eel</code>.</small></div>
       <div class="card-mini"><h4>🩸 Region 6: Blood Cult Sanctum (Lv.56 – Lv.62)</h4><small>Command: <code>!blood [top|mid|bot]</code> / <code>!tp blood</code> (enter via North Dark Abyss Portal). Open endgame hunting zone with 3 Lv.61 Blood Bishops &amp; Lv.62 Arch Blood Demon.</small></div>
       <div class="card-mini"><h4>🌊 Region 7: Abyssal Sea (Lv.52 – Lv.58)</h4><small>Command: <code>!sea</code> / <code>!tp sea</code> (enter via Campfire Blue Sea Portal). Open seabed zone — NE reef crystals allow <code>!mine</code> for Raw Sea Ore; random 5-murloc packs, 3 Sahuagin Barons &amp; Lv.58 Kraken.</small></div>
+      <div class="card-mini"><h4>☠️ Region 8: Plague Mire Ruins (Lv.54 – Lv.60)</h4><small>Command: <code>!mire [top|mid|bot]</code> / <code>!tp mire</code> (Eastern continent extension past the Volcano road). Southern miasma pools inflict toxic terrain damage (negated by Plague Ward Charm or Plague Undead 3pc); Lv.60 Headless Swordsman guards the Gothic Chapel plaza.</small></div>
     </div>
 
     <h2>🐾 Regional Bestiary &amp; Drop Tables (Low → High Level)</h2>
@@ -497,6 +499,16 @@
         { id: 'kraken',           en: 'Kraken World Boss (Lv.58 · AoE 48px · Drops Tidal Pearl, Sea Demon Core & 5% Kraken Heart Charm)', src: 'assets/enemies/sea/kraken.png' },
       ],
     },
+    {
+      title: '☠️ Region 8: Plague Mire Ruins (Lv.54 – Lv.60 · !mire / !tp mire · Toxic Swamp Pools)',
+      mobs: [
+        { id: 'wraith',             en: 'Soul Wraith (Lv.54–56 · 35% Phys DR · 5% Lifesteal & -10% ASPD 3s)', src: 'assets/maps/plague_mire/wraith.png' },
+        { id: 'banshee',            en: 'Wailing Banshee (Lv.55–57 · Ranged 70px AoE · 20% Skill Silence 3s)', src: 'assets/maps/plague_mire/banshee.png' },
+        { id: 'specter',            en: 'Shadow Specter (Lv.55–57 · Fast Melee · 25% Poison 4s & -15% DEF)', src: 'assets/maps/plague_mire/specter.png' },
+        { id: 'death_knight',       en: 'Death Knight Elite (Lv.57–59 · KB Immune · 40% Bleed · 35% DR Bone Shield <30% HP)', src: 'assets/maps/plague_mire/death_knight.png' },
+        { id: 'headless_swordsman', en: 'Headless Swordsman World Boss (Lv.60 · Gothic Chapel Plaza · Execute Cleave & Toxic Zones)', src: 'assets/maps/plague_mire/headless_swordsman.png' },
+      ],
+    },
   ];
 
   const splitMobLabel = (label, extraNote) => {
@@ -698,13 +710,16 @@
     sea_ore: '★ Sea Ore 2pc Set: 7.5% chance for enemy attacks to MISS + -45% debuff duration',
     sea_lord: '★ Sea Lord 2pc Set: Stacking -5% ATK/DEF/ASPD aura on attack/hit (-1% on Boss; stops if Boss clears debuffs)',
     spectral_captain: '★ Spectral Captain 2pc Set: Basic hits stack Pirate Frenzy (+3% ASPD/stack up to +15%, 4s decay) | 3pc Set: Phantom Shroud blocks 1 CC/KB on combat start (20s CD) + +12% Basic ATK DMG vs Bosses',
+    plague_undead: '★ Plague Undead 2pc Set: +12% DMG vs Poisoned/Bleeding targets | 3pc Set: Immune to toxic pool damage + -10% enemy healing on hit',
   };
   const SLOT_ORD = { head: 1, body: 2, legs: 3, accessory: 4 };
   const armorMap = new Map();
   for (const [id, a] of Object.entries(CRAFTING.ARMOR_ITEMS)) {
+    if (a.hidden) continue;
     armorMap.set(id, { id, ...a, source: a.set === 'leather' ? 'Starter Trader Shop' : 'Monster / Raid Drop' });
   }
   for (const [id, r] of Object.entries(CRAFTING.RECIPES)) {
+    if (r.hidden) continue;
     if (r.kind === 'armor') {
       const cStr = Object.entries(r.cost || {}).map(([k, v]) => k === 'gold' ? `💰 ${v}G` : `${(MATERIALS.get(k)?.en || k.toUpperCase())}×${v}`).join(' + ');
       if (armorMap.has(id)) {
@@ -720,7 +735,7 @@
     { title: '🧥 Starter Village: Leather Set (Lv.1)', setKey: null, filter: a => a.set === 'leather' },
     { title: '🦴 Starter / Swamp: Bone Set (Lv.10 – Lv.20)', setKey: 'bone', filter: a => a.set === 'bone' },
     { title: '🛡️ Ironpeak Mine: Iron Set (Lv.15)', setKey: 'iron', filter: a => a.set === 'iron' },
-    { title: '👑 Boss Helmets & Unique Pieces (Lv.17 – Lv.36)', setKey: null, sortByLvl: true, filter: a => ['slime_king_helm','skeleton_king_helm','miner_helm','obsidian_scorpion_helm'].includes(a.id) },
+    { title: '👑 Boss Helmets & Unique Pieces (Lv.17 – Lv.60)', setKey: null, sortByLvl: true, filter: a => ['slime_king_helm','skeleton_king_helm','miner_helm','obsidian_scorpion_helm','headless_knight_helm'].includes(a.id) },
     { title: '🥾 Goblin Town Raid: Reinforced Leather Set (Lv.25)', setKey: 'enemy_leather', filter: a => a.set === 'enemy_leather' },
     { title: '🌲 Goblin Forest: Goblin Class Pieces (Lv.32 – Lv.36 · Shares 2pc)', setKey: 'goblin', sortByLvl: true, filter: a => a.setGroup === 'goblin' && a.set !== 'goblin_captain' },
     { title: '🕷️ Ironpeak Mine: Carapace Set (Lv.33)', setKey: 'carapace', filter: a => a.set === 'carapace' },
@@ -735,6 +750,7 @@
     { title: '🌊 Abyssal Sea: Drop Armor Pieces (Lv.52 – Lv.55)', setKey: null, sortByLvl: true, filter: a => ['murloc_chainmail','murloc_heavy_armor','priest_cloak','abyssal_robe'].includes(a.id) },
     { title: '👑 Grove World Boss: Spirit Treant Set (Lv.58 · T4)', setKey: 'spirit_treant', filter: a => a.set === 'spirit_treant' },
     { title: "🏴‍☠️ Ghost Captain Raid: Spectral Captain Set (Lv.60 · T4)", setKey: 'spectral_captain', filter: a => a.set === 'spectral_captain' },
+    { title: '☠️ Plague Mire: Plague Undead Set (Lv.58 · T3)', setKey: 'plague_undead', filter: a => a.set === 'plague_undead' },
   ];
   const armorCatWrap = document.getElementById('armorCatWrap');
   for (const grp of ARMOR_GROUPS) {
@@ -752,6 +768,7 @@
   if (CRAFTING.ACCESSORY_ITEMS) {
     let accRows = '';
     for (const [id, ac] of Object.entries(CRAFTING.ACCESSORY_ITEMS)) {
+      if (ac.hidden) continue;
       const fx = [];
       if (ac.bonus && ac.bonus.str && ac.bonus.dex && ac.bonus.mag && ac.bonus.fth) fx.push(`All Stats +${ac.bonus.str}`);
       else {

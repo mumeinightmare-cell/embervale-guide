@@ -112,4 +112,37 @@ const GAME_ACCESSORY_ITEMS = {
       dropLocation: '幽靈船長莫德直掉 0.25% / 合成（永北羅盤×2 + 機械部份×1 + 酋長徽章×2 + 冥界金幣×10 + 90,000G）',
       dropLocationEn: 'Ghost Captain Mord 0.25% drop / Craft (Eternal North Compass ×2 + Mechanical Part ×1 + Warlord Crest ×2 + Ghost Coin ×10 + 90,000G)',
     },
+    plague_ward_charm: {
+      nameZh: '毒霧抗體護符', nameEn: 'PLAGUE WARD CHARM',
+      aliases: ['毒霧抗體護符', 'plague ward charm', 'plague_ward_charm'],
+      slot: 'accessory', icon: 'assets/accessories/plague_ward_charm.png',
+      bonus: { mag: 3, dex: 3 },
+      plagueDebuffDurMult: 0.50, // -50% poison / bleed / heal-cut duration
+      toxicTerrainImmune: true,  // Immune to toxic pool damage
+      executeThresholdRed: 0.10, // Reduces enemy execute threshold by 10% (e.g. 30% -> 20%)
+      desc: 'MAG +3｜DEX +3｜中毒／流血／減療時間 -50%，免疫毒池扣血，處決門檻 -10%（30%→20%）',
+      descEn: 'MAG +3 | DEX +3 | -50% Poison/Bleed/Heal-Cut duration, immune to toxic pools, -10% enemy execute threshold (30%→20%)',
+      dropLocation: '毒霧遺址野外 Boss「無頭劍士 (Lv.60)」— 0.3% 掉落',
+      dropLocationEn: 'Plague Mire World Boss — Headless Swordsman Lv.60 (0.3% drop)',
+    },
+    soul_devour_ring: {
+      nameZh: '噬魂指環', nameEn: 'SOUL DEVOURER RING',
+      aliases: ['噬魂指環', 'soul devourer ring', 'soul_devour_ring'],
+      slot: 'accessory', icon: 'assets/accessories/soul_devour_ring.png',
+      soulDevourRing: true,
+      desc: '擊殺同區敵人疊層（普通+1／精英+2／野王與副本王+10，上限1000層，換裝保留層數）；攻擊其他地區敵人時下一次主動技能傷害 +100%，並對命中目標施加 50% 易傷 30 秒（Boss 為 30% 易傷 10 秒）',
+      descEn: 'Gain stacks killing enemies in a region (+1 normal / +2 elite / +10 boss, max 1000, persisted across swaps). Attacking an enemy from another region empowers your next active skill +100% DMG and inflicts +50% Vulnerability for 30s (Boss: +30% for 10s).',
+      dropLocation: '毒霧遺址「噬魂幽魂 (wraith)」— 0.09% 極稀有掉落',
+      dropLocationEn: 'Plague Mire — Soul Wraith (0.09% ultra-rare drop)',
+    },
+    black_swordsman_earring: {
+      nameZh: '黑劍士耳環', nameEn: 'BLACK SWORDSMAN EARRING',
+      aliases: ['黑劍士耳環', 'black swordsman earring', 'black_swordsman_earring'],
+      slot: 'accessory', icon: 'assets/accessories/black_swordsman_earring.png',
+      blackKnightSummon: true,
+      desc: '常駐召喚「黑騎士」：單人時優先嘲諷吸怪；組隊時仇恨順位為「主點 STR 隊友 > 黑騎士 > 召喚者」；若召喚者自身主點 STR，黑騎士自動切換為雙手劍狂戰士 DPS 形態！',
+      descEn: 'Summons a Black Knight: Solo taunts enemies over you; Party aggro priority: STR ally > Black Knight > Summoner; if Summoner main stat is STR, switches to 2H Berserker DPS form!',
+      dropLocation: '毒霧遺址合成（無頭劍士靈魂碑片×50 + 死靈黑鐵×20 + 暗影布片×15 + 毒霧精華×20 + 100,000G）',
+      dropLocationEn: 'Plague Mire Craft (Headless Soul Shard ×50 + Necrotic Black Iron ×20 + Shadow Cloth ×15 + Toxic Mist Essence ×20 + 100,000G)',
+    },
   };
