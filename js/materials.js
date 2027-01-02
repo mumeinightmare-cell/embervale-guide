@@ -168,6 +168,10 @@ const MATERIALS = (() => {
     ancient_treant_legs:      { zh: '古樹護腿',     en: 'ANCIENT TREANT LEGS',      category: 'armor',     col: '#86efac', icon: 'assets/armors/legs/legs_ancient_treant.png' },
     grove_luck_charm:         { zh: '森靈四葉草護符', en: 'GROVE LUCK CHARM',       category: 'accessory', col: '#4ade80', icon: 'assets/accessories/grove_luck_charm.png' },
     murloc_cloak:             { zh: '魚人斗篷',     en: 'MURLOC CLOAK',             category: 'accessory', col: '#38bdf8', icon: 'assets/accessories/murloc_cloak.png' },
+    // Ghost Captain Raid Materials (幽靈船長副本素材)
+    ghost_coin:               { zh: '冥界金幣',     en: 'GHOST COIN',               category: 'boss',      col: '#2dd4bf', icon: 'assets/materials/ghost_coin.png' },
+    cursed_compass:           { zh: '詛咒羅盤',     en: 'CURSED COMPASS',           category: 'boss',      col: '#f59e0b', icon: 'assets/materials/cursed_compass.png' },
+    soul_lantern_core:        { zh: '靈魂燈核',     en: 'SOUL LANTERN CORE',        category: 'boss',      col: '#22d3ee', icon: 'assets/materials/soul_lantern_core.png' },
   };
 
   function get(id) { return LIST[id] || null; }

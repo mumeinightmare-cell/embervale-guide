@@ -433,6 +433,7 @@ const LOOT = (() => {
       drops: [
         { id: 'ghost_coin',        chance: 1.00, qty: [3, 3] },
         { id: 'cursed_compass',    chance: 0.12, qty: [1, 1] },
+        { id: 'soul_lantern_core', chance: 0.06, qty: [1, 1] },
         { id: 'purifying_ember',   chance: 0.08, qty: [1, 1] },
       ],
     },

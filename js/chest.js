@@ -112,9 +112,10 @@ const CHEST = (() => {
       xpBonusPct: 0.45,
       rolls: 2,
       pool: [
-        { id: 'ghost_coin',        name: 'GHOST COIN',        qty: [2, 4], weight: 45, rarity: 'RARE',   col: '#38bdf8' },
-        { id: 'cursed_compass',    name: 'CURSED COMPASS',    qty: [1, 1], weight: 30, rarity: 'EPIC',   col: '#f59e0b' },
-        { id: 'purifying_ember',   name: 'PURIFYING EMBER',   qty: [1, 1], weight: 15, rarity: 'EPIC',   col: '#38bdf8' },
+        { id: 'ghost_coin',        name: 'GHOST COIN',        qty: [2, 4], weight: 40, rarity: 'RARE',   col: '#2dd4bf' },
+        { id: 'cursed_compass',    name: 'CURSED COMPASS',    qty: [1, 1], weight: 28, rarity: 'EPIC',   col: '#f59e0b' },
+        { id: 'soul_lantern_core', name: 'SOUL LANTERN CORE', qty: [1, 1], weight: 12, rarity: 'EPIC',   col: '#22d3ee' },
+        { id: 'purifying_ember',   name: 'PURIFYING EMBER',   qty: [1, 1], weight: 10, rarity: 'EPIC',   col: '#38bdf8' },
         { id: 'sea_ore',           name: 'SEA ORE',           qty: [2, 4], weight: 10, rarity: 'RARE',   col: '#67e8f9' },
       ],
       extraDrops: [
